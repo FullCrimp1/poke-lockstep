@@ -1,0 +1,96 @@
+[
+ {
+  "name": "pin-ee-sheer-force",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                let hurt = u32::from(self.st(t.0, t.1).hurt.saturating_sub(1));\n                self.emergency_exit_if_crossed(t, hurt + cur);\n",
+  "new": "                let hurt = u32::from(self.st(t.0, t.1).hurt.saturating_sub(1));\n                if !sheer_force {\n                    self.emergency_exit_if_crossed(t, hurt + cur);\n                }\n"
+ },
+ {
+  "name": "pin-future-sight-endure",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        if self.mon(target.0, target.1).fainted() || target == source {\n            return;\n        }\n        let dex = Dex::get();",
+  "new": "        if self.mon(target.0, target.1).fainted() || target == source {\n            return;\n        }\n        let one_turn = &mut self.st_mut(target.0, target.1).volatiles.one_turn;\n        one_turn.remove(OneTurn::PROTECT);\n        one_turn.remove(OneTurn::ENDURE);\n        let dex = Dex::get();"
+ },
+ {
+  "name": "pin-no-retreat-trapped",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "            self.st_mut(side, pokemon).volatiles.set_no_retreat(true);\n            self.add_volatile(target, \"trapped\", target);\n",
+  "new": "            self.st_mut(side, pokemon).volatiles.set_no_retreat(true);\n"
+ },
+ {
+  "name": "pin-no-retreat-alone",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "            let alone = id == \"trapped\" && source == target;\n",
+  "new": "            let alone = false;\n"
+ },
+ {
+  "name": "pin-no-retreat-traps-itself",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "        let trapping = volatiles.lingering.ingrain()",
+  "new": "        let trapping = volatiles.no_retreat\n            || volatiles.lingering.ingrain()"
+ },
+ {
+  "name": "pin-check-fainted-bench",
+  "file": "crates/engine/src/turn/switching.rs",
+  "old": "            if self.bench(side).is_empty() {\n                continue;\n            }\n            for slot in 0..self.active_per_side() {",
+  "new": "            for slot in 0..self.active_per_side() {"
+ },
+ {
+  "name": "pin-self-switch-bench",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            && (!self.bench(side).is_empty() || data.script == Script::RevivalBlessing)",
+  "new": "",
+  "note": "not observable: with no one to switch in, runAction clears the flag before any request, and nothing reads a selfSwitch user's flag in between (Emergency Exit and Eject Pack check canSwitch first)"
+ },
+ {
+  "name": "pin-destiny-bond-source-hp",
+  "file": "crates/engine/src/turn/switching.rs",
+  "old": "                        .filter(|&(s, p)| bonded && s != side && !future && self.mon(s, p).hp > 0)\n",
+  "new": "                        .filter(|&(s, _)| bonded && s != side && !future)\n",
+  "note": "not observable: a foe at 0 HP is already in the faint queue, and faint() on it does nothing (faintQueued), so Destiny Bond's extra check changes nothing in Champions"
+ },
+ {
+  "name": "pin-struggle-zero-recoil",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            if total > 0 || struggle_zero {\n",
+  "new": "            if total > 0 {\n                let _ = struggle_zero;\n"
+ },
+ {
+  "name": "pin-check-win-no-faints",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        if no_faints {\n            self.check_win(None);\n        }\n",
+  "new": "        let _ = no_faints;\n",
+  "note": "not observable in Champions: runMove already ends with checkWin(), and the other actions process their faints with a win check, so no action leaves a side at 0 Pokémon with the queue empty and no check yet"
+ },
+ {
+  "name": "pin-pursuit-activation-update",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                        if !passing {\n                            self.update(); // eachEvent('Update')\n                        }\n",
+  "new": "                        let _ = passing;\n"
+ },
+ {
+  "name": "pin-bench-queued-switch",
+  "file": "crates/engine/src/turn/mod.rs",
+  "old": "                && !self.mon(side, i).fainted()\n                && !self.switch_queued(side, i)\n",
+  "new": "                && !self.mon(side, i).fainted()\n"
+ },
+ {
+  "name": "pin-drag-queued-switch",
+  "file": "crates/engine/src/turn/switching.rs",
+  "old": "            .filter(|&p| !self.mon(side, p).fainted() && !self.switch_queued(side, p))\n",
+  "new": "            .filter(|&p| !self.mon(side, p).fainted())\n",
+  "note": "not reached in gen 9: a drag (Roar, Dragon Tail, Red Card, Eject) never runs while a switch action is still queued (switches run first; a mid-turn switch request inserts its switch at once)"
+ },
+ {
+  "name": "pin-pursuit-activation-baton-pass",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                        if !passing {\n",
+  "new": "                        if true {\n                            let _ = passing;\n"
+ },
+ {
+  "name": "called-two-turn-fainted-target",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                            if self.mon(defender.0, defender.1).fainted() {\n                                self.rng.sample(self.active_per_side()) as i8 + 1\n",
+  "new": "                            if false {\n                                self.rng.sample(self.active_per_side()) as i8 + 1\n"
+ }
+]

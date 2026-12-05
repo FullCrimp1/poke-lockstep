@@ -1,0 +1,7 @@
+[
+ {
+  "name": "leppaberry-stays",
+  "old": "                    if self.try_add_volatile_abilities((side, pokemon), \"leppaberry\")\n                        && !self.st(side, pokemon).volatiles.leppa_berry\n",
+  "new": "                    if false\n                        && !self.st(side, pokemon).volatiles.leppa_berry\n"
+ }
+]

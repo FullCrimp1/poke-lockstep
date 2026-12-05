@@ -1,0 +1,391 @@
+[
+ {
+  "name": "ignore-ability",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                || data.effects.ignore_ability && caller_slot.is_none()\n",
+  "new": ""
+ },
+ {
+  "name": "ignore-ability-called",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "data.effects.ignore_ability && caller_slot.is_none()",
+  "new": "data.effects.ignore_ability"
+ },
+ {
+  "name": "chloroblast-recoil",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        } else if data.effects.chloroblast_recoil {",
+  "new": "        } else if false {"
+ },
+ {
+  "name": "chloroblast-rock-head",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            self.deal_recoil(side, user, round_fraction(max_hp, 1, 2).max(1));",
+  "new": "            self.deal_damage(side, user, round_fraction(max_hp, 1, 2).max(1));"
+ },
+ {
+  "name": "brine-half",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Script::Brine if 2 * u32::from(target_mon.hp) <= u32::from(target_mon.max_hp())",
+  "new": "Script::Brine if 2 * u32::from(target_mon.hp) < u32::from(target_mon.max_hp())"
+ },
+ {
+  "name": "brine-always",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Script::Brine if 2 * u32::from(target_mon.hp) <= u32::from(target_mon.max_hp())",
+  "new": "Script::Brine if true"
+ },
+ {
+  "name": "se-boost-neutral",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Script::SuperEffectiveBoost if effectiveness > 0",
+  "new": "Script::SuperEffectiveBoost if effectiveness >= 0"
+ },
+ {
+  "name": "se-boost-none",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            Script::SuperEffectiveBoost if effectiveness > 0 => Some(5461),\n",
+  "new": ""
+ },
+ {
+  "name": "psyblade-grounded",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Script::Psyblade if terrain == Terrain::Electric =>",
+  "new": "Script::Psyblade if terrain == Terrain::Electric && user_grounded =>"
+ },
+ {
+  "name": "psyblade-none",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Script::Psyblade if terrain == Terrain::Electric =>",
+  "new": "Script::Psyblade if false =>"
+ },
+ {
+  "name": "crush-grip-top",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    120\n",
+  "new": "                    100\n"
+ },
+ {
+  "name": "triple-kick-power",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Script::TripleAxel => base * u32::from(hit_number),",
+  "new": "Script::TripleAxel => 20 * u32::from(hit_number),"
+ },
+ {
+  "name": "judgment-plate",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                .filter(|_| !self.ignoring_item(side, user))\n                .filter(|&id| self.dex().item(id).z_crystal.is_none())\n                .and_then(|id| self.dex().item(id).extra.get(key))",
+  "new": "                .filter(|_| false)\n                .filter(|&id| self.dex().item(id).z_crystal.is_none())\n                .and_then(|id| self.dex().item(id).extra.get(key))"
+ },
+ {
+  "name": "revelation-dance-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            Some(\n                self.types(side, user)\n                    .first()\n                    .copied()\n                    .unwrap_or(Type::Unknown),\n            )",
+  "new": "            Some(data.move_type)"
+ },
+ {
+  "name": "revelation-dance-unknown",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    .unwrap_or(Type::Unknown),",
+  "new": "                    .unwrap_or(Type::Normal),"
+ },
+ {
+  "name": "photon-geyser-physical",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            physical = stat(stat::ATK) > stat(stat::SPA);",
+  "new": "            physical = false;"
+ },
+ {
+  "name": "photon-geyser-unboosted",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    self.st(side, user).boosts[i - 1],\n                )\n            };\n            physical",
+  "new": "                    0,\n                )\n            };\n            physical"
+ },
+ {
+  "name": "storm-rain",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            (Script::RainAccuracy | Script::StormAccuracy, Weather::Rain)\n            | (Script::SnowAccuracy, Weather::Snow | Weather::Hail) => {",
+  "new": "            (Script::RainAccuracy , Weather::Rain)\n            | (Script::SnowAccuracy, Weather::Snow | Weather::Hail) => {"
+ },
+ {
+  "name": "storm-sun",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            (Script::RainAccuracy, Weather::Sun) => 50,",
+  "new": "            (Script::RainAccuracy | Script::StormAccuracy, Weather::Sun) => 50,"
+ },
+ {
+  "name": "false-swipe",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                OnDamage::FalseSwipe => damage >= hp,",
+  "new": "                OnDamage::FalseSwipe => false,"
+ },
+ {
+  "name": "false-swipe-after-sash",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "handlers.push(self.handler(target, -20, 0, OnDamage::FalseSwipe));",
+  "new": "handlers.push(self.handler(target, -50, 0, OnDamage::FalseSwipe));"
+ },
+ {
+  "name": "dream-eater-awake",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            hit.retain(|&(s, p)| {\n                (self.mon(s, p).status == Status::Sleep\n                    || self.has_ability(s, p, Ability::Comatose))\n                    && !(gen4 && self.st(s, p).volatiles.substitute > 0)\n            });\n",
+  "new": ""
+ },
+ {
+  "name": "hyperspace-fury-anyone",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    species.name == \"Hoopa-Unbound\"",
+  "new": "                    true"
+ },
+ {
+  "name": "dark-void-anyone",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    species.base_species == \"Darkrai\" || action.has(Action::BOUNCED)",
+  "new": "                    true"
+ },
+ {
+  "name": "dark-void-bounced",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    species.base_species == \"Darkrai\" || action.has(Action::BOUNCED)",
+  "new": "                    species.base_species == \"Darkrai\""
+ },
+ {
+  "name": "present-no-heal",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            0..2 => 0,\n",
+  "new": "            0..2 => 40,\n"
+ },
+ {
+  "name": "present-odds",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            2..6 => 40,\n                6..9 => 80,",
+  "new": "            2..7 => 40,\n            7..9 => 80,"
+ },
+ {
+  "name": "present-heal-damages",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            let heals =\n                data.script == Script::PollenPuff && t.0 == side || no_power || present_heal;",
+  "new": "            let heals =\n                data.script == Script::PollenPuff && t.0 == side || no_power ;"
+ },
+ {
+  "name": "present-heal-fraction",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Some((1, 4))\n",
+  "new": "            Some((1, 2))\n"
+ },
+ {
+  "name": "present-infiltrates",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": " || present == Some(0) {",
+  "new": " {"
+ },
+ {
+  "name": "incinerate-gem",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                && [\"isBerry\", \"isGem\"][..if self.rules.generation <= 5 { 1 } else { 2 }]\n                    .iter()\n                    .any(|k| {",
+  "new": "                && [\"isBerry\"][..if self.rules.generation <= 5 { 1 } else { 2 }]\n                    .iter()\n                    .any(|k| {"
+ },
+ {
+  "name": "incinerate-any",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                && [\"isBerry\", \"isGem\"][..if self.rules.generation <= 5 { 1 } else { 2 }]\n                    .iter()\n                    .any(|k| {\n                    self.dex().item(item).extra.get(*k) == Some(&serde_json::Value::Bool(true))\n                })",
+  "new": "                && true"
+ },
+ {
+  "name": "relic-song-sheer-force",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if data.script == Script::RelicSong\n                && !sheer_force\n",
+  "new": "            if data.script == Script::RelicSong\n"
+ },
+ {
+  "name": "relic-song-transformed",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                && !sheer_force\n                && self.st(side, user).transform.species.is_none()\n",
+  "new": "                && !sheer_force\n"
+ },
+ {
+  "name": "relic-song-none",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    self.forme_change(side, user, forme);\n                }\n            }\n            // Magician",
+  "new": "                    let _ = forme;\n                }\n            }\n            // Magician"
+ },
+ {
+  "name": "shadow-force-visible",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "\"fly\" | \"bounce\" | \"dig\" | \"dive\" | \"phantomforce\" | \"shadowforce\"",
+  "new": "\"fly\" | \"bounce\" | \"dig\" | \"dive\" | \"phantomforce\""
+ },
+ {
+  "name": "echoed-voice-restart-same-turn",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                } else if field.echoed_voice != 2 {",
+  "new": "                } else {"
+ },
+ {
+  "name": "echoed-voice-cap",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "(field.echoed_voice_multiplier + 1).min(5);",
+  "new": "(field.echoed_voice_multiplier + 1).min(6);"
+ },
+ {
+  "name": "echoed-voice-power",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                base * u32::from(self.field.echoed_voice_multiplier)",
+  "new": "                base"
+ },
+ {
+  "name": "echoed-voice-duration",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    self.field.echoed_voice = self.field.echoed_voice.saturating_sub(1);",
+  "new": "                    self.field.echoed_voice = self.field.echoed_voice.saturating_sub(2);"
+ },
+ {
+  "name": "fury-cutter-cap",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "(u32::from(data.base_power) * u32::from(multiplier)).clamp(1, 160)",
+  "new": "(u32::from(data.base_power) * u32::from(multiplier)).clamp(1, 320)",
+  "note": "Equivalent in gen 9: the multiplier stops at 4, and 40 x 4 is 160."
+ },
+ {
+  "name": "fury-cutter-restart",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            let multiplier = if multiplier < cap {\n                multiplier << 1",
+  "new": "            let multiplier = if multiplier < cap {\n                multiplier "
+ },
+ {
+  "name": "fury-cutter-duration",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            repeats.set_fury_cutter(2, multiplier);\n            return true;",
+  "new": "            repeats.set_fury_cutter(1, multiplier);\n            return true;"
+ },
+ {
+  "name": "fury-cutter-baton-pass",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    new.repeats\n        .set_fury_cutter(r.fury_cutter(), r.fury_multiplier());\n",
+  "new": "    let _ = r;\n",
+  "note": "Unobservable: Baton Pass is used on a turn after Fury Cutter's, when `furycutter` has 1 turn left, which the residual of the Baton Pass turn ends before any decision shows it."
+ },
+ {
+  "name": "rollout-lock",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            volatiles.repeats.set_rollout(1, 0, action.move_slot);",
+  "new": "            volatiles.repeats.set_rollout(0, 0, action.move_slot);"
+ },
+ {
+  "name": "rollout-asleep",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            && self.st(side, user).volatiles.repeats.rollout() == 0\n            && self.mon(side, user).status != Status::Sleep\n",
+  "new": "            && self.st(side, user).volatiles.repeats.rollout() == 0\n",
+  "note": "Unobservable: asleep, only Sleep Talk's call reaches Rollout's onModifyMove, and the `rollout` it would add (duration 1, never extended asleep) ends in that turn's residual, before any decision shows it."
+ },
+ {
+  "name": "rollout-power",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            power <<= repeats.rollout_contact_hits();",
+  "new": "            power <<= repeats.rollout_contact_hits().min(1);"
+ },
+ {
+  "name": "rollout-fifth",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "let duration = if hits < 5 { 2 } else { repeats.rollout() };",
+  "new": "let duration = 2;"
+ },
+ {
+  "name": "rollout-defense-curl",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        if volatiles.repeats.defense_curl() {\n            power *= 2;",
+  "new": "        if false {\n            power *= 2;"
+ },
+ {
+  "name": "rollout-choice-lock",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "|| state.volatiles.locked_slot().is_some() {",
+  "new": "|| state.volatiles.rampage.lock_slot().is_some() {"
+ },
+ {
+  "name": "rollout-residual-struggle",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                if left == 0 || volatiles.locks.last_move() == Some(STRUGGLE) {",
+  "new": "                if left == 0 {",
+  "note": "A Rollout-locked Pokémon only Struggles when its Rollout cannot be used (no PP is spent while locked): not reached by the scenarios."
+ },
+ {
+  "name": "defense-curl-restart",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            \"defensecurl\" => state.volatiles.repeats.defense_curl(),",
+  "new": "            \"defensecurl\" => false,"
+ },
+ {
+  "name": "retaliate",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Script::Retaliate if self.sides[side].fainted_last_turn =>",
+  "new": "Script::Retaliate if self.sides[side].fainted_this_turn =>"
+ },
+ {
+  "name": "retaliate-rotate",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "            side.fainted_last_turn = side.fainted_this_turn;\n",
+  "new": ""
+ },
+ {
+  "name": "retaliate-faint",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                self.sides[side].fainted_this_turn = true;\n",
+  "new": ""
+ },
+ {
+  "name": "fusion-reset",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        self.field.last_successful_move = None;\n",
+  "new": ""
+ },
+ {
+  "name": "fusion-success",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            && (result == MoveResult::Success || !std::ptr::eq(chosen, data));",
+  "new": "            && (result != MoveResult::Failure || !std::ptr::eq(chosen, data));"
+ },
+ {
+  "name": "fusion-other",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    let other = if data.id == \"fusionbolt\" {\n                        \"fusionflare\"\n                    } else {\n                        \"fusionbolt\"\n                    };",
+  "new": "                    let other = \"fusionflare\";"
+ },
+ {
+  "name": "doom-desire-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        } else {\n            Some(data.move_type)\n        };\n        // trySpreadMoveHit (notActive)",
+  "new": "        } else {\n            Some(Type::Psychic)\n        };\n        // trySpreadMoveHit (notActive)"
+ },
+ {
+  "name": "doom-desire-flag",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                c.future_doom = data.id == \"doomdesire\";",
+  "new": "                c.future_doom = false;"
+ },
+ {
+  "name": "fury-cutter-parental-bond",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        if hit == 1 && self.rules.generation > 3\n            || self.st(side, user).volatiles.repeats.fury_cutter() == 0\n        {",
+  "new": "        if true {"
+ },
+ {
+  "name": "rollout-own-position",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "            && volatiles.repeats.rollout() == 0\n",
+  "new": "\n"
+ },
+ {
+  "name": "fairy-lock-first-residual",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                if self.field.fairy_lock == 2 { 2 } else { 5 },",
+  "new": "                5,"
+ },
+ {
+  "name": "echoed-voice-fairy-lock-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "        if self.field.echoed_voice_first {\n            pseudo.swap(0, 1);\n        }\n",
+  "new": "\n",
+  "note": "Unobservable: the tie draws the same shuffle either way, and the two handlers only count their durations down, so their order after it changes nothing."
+ }
+]

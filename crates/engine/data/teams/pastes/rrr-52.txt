@@ -1,0 +1,60 @@
+Orthworm (F) @ Rocky Helmet  
+Ability: Sand Veil  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 SpD  
+Brave Nature  
+- Heavy Slam  
+- High Horsepower  
+- Spikes  
+- Stealth Rock  
+
+Dragonite (F) @ Lum Berry  
+Ability: Multiscale  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Brave Nature  
+- Dragon Rush  
+- Bulldoze  
+- Extreme Speed  
+- Outrage  
+
+Glalie (F) @ Glalitite  
+Ability: Inner Focus  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 SpD  
+Modest Nature  
+- Freeze-Dry  
+- Earthquake  
+- Taunt  
+- Bulldoze  
+
+Furfrou (M) @ Twisted Spoon  
+Ability: Fur Coat  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Adamant Nature  
+- Psychic Fangs  
+- Thunder Wave  
+- Last Resort  
+- Ice Fang  
+
+Gholdengo @ Choice Scarf  
+Ability: Good as Gold  
+Level: 50  
+EVs: 2 HP / 32 SpA / 32 SpD  
+Sassy Nature  
+- Make It Rain  
+- Thunder  
+- Steel Beam  
+- Hex  
+
+Vileplume (F) @ Poison Barb  
+Ability: Effect Spore  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 SpD  
+Bold Nature  
+- Sludge Bomb  
+- Solar Beam  
+- Dazzling Gleam  
+- Leech Seed  
+

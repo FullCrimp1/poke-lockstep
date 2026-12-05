@@ -1,0 +1,135 @@
+[
+ {
+  "name": "odd-incense",
+  "old": "            \"twistedspoon\" | \"oddincense\" => boost(\"Psychic\"),",
+  "new": "            \"twistedspoon\" => boost(\"Psychic\"),\n            \"oddincense\" => boost(\"Rock\"),"
+ },
+ {
+  "name": "wave-incense",
+  "old": "            \"seaincense\" | \"waveincense\" => boost(\"Water\"),",
+  "new": "            \"seaincense\" => boost(\"Water\"),\n            \"waveincense\" => boost(\"Fire\"),"
+ },
+ {
+  "name": "rose-incense",
+  "old": "            \"roseincense\" => boost(\"Grass\"),",
+  "new": "            \"roseincense\" => boost(\"Bug\"),"
+ },
+ {
+  "name": "lax-incense",
+  "old": "            \"brightpowder\" | \"laxincense\" => ItemEffect::BrightPowder,",
+  "new": "            \"brightpowder\" => ItemEffect::BrightPowder,\n            \"laxincense\" => ItemEffect::Inert,"
+ },
+ {
+  "name": "thick-club-species",
+  "old": "                    ItemEffect::ThickClub => {\n                        [\"Cubone\", \"Marowak\"].contains(&base.base_species.as_str())\n                    }",
+  "new": "                    ItemEffect::ThickClub => true,"
+ },
+ {
+  "name": "thick-club-forme",
+  "old": "                        [\"Cubone\", \"Marowak\"].contains(&base.base_species.as_str())",
+  "new": "                        [\"Cubone\", \"Marowak\"].contains(&base.name.as_str())"
+ },
+ {
+  "name": "thick-club-physical",
+  "old": "            ItemEffect::ThickClub if physical => Some(ItemEffect::ThickClub),",
+  "new": "            ItemEffect::ThickClub => Some(ItemEffect::ThickClub),"
+ },
+ {
+  "name": "deep-sea-tooth-species",
+  "old": "                    _ => base.name == \"Clamperl\",",
+  "new": "                    _ => true,"
+ },
+ {
+  "name": "deep-sea-scale-stat",
+  "old": "            ItemEffect::DeepSeaScale if def == stat::SPD => {",
+  "new": "            ItemEffect::DeepSeaScale => {"
+ },
+ {
+  "name": "deep-sea-scale-species",
+  "old": "                    && dex.species(base).name == \"Clamperl\";",
+  "new": "                    && true;"
+ },
+ {
+  "name": "metal-powder-stat",
+  "old": "            ItemEffect::MetalPowder if def == stat::DEF => {",
+  "new": "            ItemEffect::MetalPowder => {"
+ },
+ {
+  "name": "ditto-transformed",
+  "old": "        !self.transformed(side, pokemon)\n            && self.dex().species(self.species_of(side, pokemon)).name == \"Ditto\"",
+  "new": "        self.dex().species(self.species_of(side, pokemon)).name == \"Ditto\""
+ },
+ {
+  "name": "quick-powder",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                        } else {\n                            self.untransformed_ditto(side, pokemon)",
+  "new": "                        } else {\n                            !self.untransformed_ditto(side, pokemon)"
+ },
+ {
+  "name": "berry-juice-heal-block",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                    || self.st(side, pokemon).volatiles.locks.heal_block() == 0)",
+  "new": "                    || true)"
+ },
+ {
+  "name": "berry-juice-amount",
+  "old": "                self.heal(side, pokemon, 20);",
+  "new": "                self.heal(side, pokemon, 10);"
+ },
+ {
+  "name": "berry-juice-condition",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": " 2 * u32::from(mon.hp) <= u32::from(mon.max_hp())\n    }\n\n    /// Metal Powder",
+  "new": " 4 * u32::from(mon.hp) <= u32::from(mon.max_hp())\n    }\n\n    /// Metal Powder"
+ },
+ {
+  "name": "memory-stays",
+  "old": "            _ if self.effect == ItemEffect::Memory => Some(\"Silvally\"),\n",
+  "new": ""
+ },
+ {
+  "name": "drive-stays",
+  "old": "            _ if self.effect == ItemEffect::Drive => Some(\"Genesect\"),\n",
+  "new": ""
+ },
+ {
+  "name": "multi-attack-type",
+  "old": "                \"multiattack\" => \"onMemory\",",
+  "new": "                \"multiattack\" => \"onDrive\","
+ },
+ {
+  "name": "techno-blast-type",
+  "old": "                \"technoblast\" => \"onDrive\",",
+  "new": "                \"technoblast\" => \"onMemory\","
+ },
+ {
+  "name": "bolt-beak",
+  "old": "                if self.newly_switched(target.0, target.1)\n                    || self.will_move(target.0, target.1) =>",
+  "new": "                if self.will_move(target.0, target.1) =>"
+ },
+ {
+  "name": "gear-up-stats",
+  "old": "                            let stats = if data.id == \"gearup\" {",
+  "new": "                            let stats = if data.id == \"geArup\" {"
+ },
+ {
+  "name": "aromatherapy-sap-sipper",
+  "old": "                        let immune = if aromatherapy {\n                            Ability::SapSipper",
+  "new": "                        let immune = if aromatherapy {\n                            Ability::Soundproof"
+ },
+ {
+  "name": "aromatherapy-substitute",
+  "old": "                                if aromatherapy\n                                    && self.slot_of(side, pokemon).is_some()",
+  "new": "                                if false\n                                    && self.slot_of(side, pokemon).is_some()"
+ },
+ {
+  "name": "sap-sipper-ally-side",
+  "old": "                                let mut boosts = [0; 7];\n                                boosts[0] = 1;\n                                self.boost(holder, &boosts, holder);",
+  "new": ""
+ },
+ {
+  "name": "sap-sipper-ally-side-user",
+  "old": "                                if holder != (side, user)\n                                    && target_side == side",
+  "new": "                                if target_side == side"
+ }
+]

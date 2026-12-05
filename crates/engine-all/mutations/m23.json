@@ -1,0 +1,143 @@
+[
+ {
+  "name": "soak-same",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                let already = *self.types(s, p) == [new] && self.rules.generation >= 6;",
+  "new": "                let already = false && self.rules.generation >= 6;"
+ },
+ {
+  "name": "soak-set",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                if already || !self.set_types(s, p, &[new]) {",
+  "new": "                if already || false {"
+ },
+ {
+  "name": "addtype-has",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                if self.types(s, p).contains(&new) || self.mon(s, p).terastallized() {\n                    did = Some(false);",
+  "new": "                if false || self.mon(s, p).terastallized() {\n                    did = Some(false);"
+ },
+ {
+  "name": "addtype-set",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    self.st_mut(s, p).added_type = new as u8 + 1;",
+  "new": "                    let _ = new;"
+ },
+ {
+  "name": "reflect-added",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    self.st_mut(side, user).added_type = added;",
+  "new": "                    let _ = added;"
+ },
+ {
+  "name": "reflect-set",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    if self.set_types(side, user, &types) {",
+  "new": "                    if let _ = &types {"
+ },
+ {
+  "name": "settypes-clear-added",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        state.removed_types = 0;\n        state.added_type = 0;",
+  "new": "        state.removed_types = 0;"
+ },
+ {
+  "name": "types-added",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        if added != 0 {\n            out.types[out.len] = Type::ALL[usize::from(added - 1)];",
+  "new": "        if false {\n            out.types[out.len] = Type::ALL[usize::from(added - 1)];"
+ },
+ {
+  "name": "curse-onhit-retarget",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    let target = if (s, p) == (side, user) {",
+  "new": "                    let target = if false {"
+ },
+ {
+  "name": "aimed",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "        if data.script != Script::Curse {\n            return data;",
+  "new": "        if true {\n            return data;"
+ },
+ {
+  "name": "insomnia-rest",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        || self.has_ability(side, user, Ability::Insomnia)\n",
+  "new": "",
+  "note": "equivalent: Rest's onHit sets sleep through the SetStatus event, where Insomnia's handler stops it, so the move fails either way (and a Mold Breaker user cannot have Insomnia)"
+ },
+ {
+  "name": "worryseed-immunity",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                !matches!(self.st(s, p).ability, Ability::Insomnia | Ability::Truant)",
+  "new": "                !matches!(self.st(s, p).ability, Ability::Truant)"
+ },
+ {
+  "name": "worryseed-wake",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": " if self.mon(s, p).status == Status::Sleep {\n                            self.clear_status(s, p);\n                        }",
+  "new": " if false {\n                            self.clear_status(s, p);\n                        }",
+  "note": "equivalent: Insomnia's Update wakes the target anyway, before anything reads its sleep"
+ },
+ {
+  "name": "skillswap",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        self.st_mut(source.0, source.1).ability = theirs;\n        self.st_mut(target.0, target.1).ability = own;",
+  "new": "        self.st_mut(target.0, target.1).ability = own;"
+ },
+ {
+  "name": "used-mark",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            self.st_mut(side, user).moves_used |= 1 << action.move_slot;",
+  "new": "            let _ = 0;"
+ },
+ {
+  "name": "lr-allused",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        let ready = known >= 2 && all_used;",
+  "new": "        let ready = known >= 2;"
+ },
+ {
+  "name": "magflux",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                            raised |= self.boost(t, &boosts, (side, user)).unwrap_or(false);\n                        }\n                        ok &= raised;\n                    }\n                    // Teatime's onHitField: every active Pokémon holding a berry (suppressed or",
+  "new": "                            raised |= self.boost(t, &boosts, (side, user)).unwrap_or(false);\n                        }\n                        ok &= true || raised;\n                    }\n                    // Teatime's onHitField: every active Pokémon holding a berry (suppressed or"
+ },
+ {
+  "name": "cc-failcopycat",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                if called_data.flags.has(\"failcopycat\") || called_data.is_max || called_data.is_z {\n                    break 'used true;",
+  "new": "                if false || called_data.is_max || called_data.is_z {\n                    break 'used true;"
+ },
+ {
+  "name": "cc-lastmove-set",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        self.last_move = if last.id == \"struggle\" {",
+  "new": "        self.last_move = if true {"
+ },
+ {
+  "name": "cc-hitends",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "    pub(super) fn calling_move_hit_ends(&mut self, side: usize, user: u8) {\n        if self.rules.generation <= 3 {\n            return;\n        }\n        self.update();",
+  "new": "    pub(super) fn calling_move_hit_ends(&mut self, side: usize, user: u8) {\n        if self.rules.generation <= 3 {\n            return;\n        }\n        "
+ },
+ {
+  "name": "ran-beforemove",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        // Gravity's onBeforeMove runs (see `Field::gravity_ran`).\n        self.field.gravity_ran |= self.field.gravity > 0;\n",
+  "new": ""
+ },
+ {
+  "name": "ran-disable",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                // Gravity's onDisableMove runs for each (see `Field::gravity_ran`).\n                self.field.gravity_ran |= self.field.gravity > 0;",
+  "new": "",
+  "note": "equivalent: BeforeMove sets gravity_ran before the next ModifyMove, and Gravity's other handlers cannot tie at speed 0"
+ },
+ {
+  "name": "ran-reset-wr",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        if data.id == \"wonderroom\" {\n                            self.field.wonder_room_ran = false;\n                        }",
+  "new": ""
+ }
+]

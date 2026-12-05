@@ -1,0 +1,133 @@
+[
+ {
+  "name": "hail-damage",
+  "old": "        if matches!(effective, Weather::Sand | Weather::Hail) {",
+  "new": "        if matches!(effective, Weather::Sand) {"
+ },
+ {
+  "name": "hail-ability-immunity",
+  "old": "                        Ability::IceBody | Ability::SnowCloak => effective == Weather::Hail,",
+  "new": "                        Ability::IceBody | Ability::SnowCloak => false,"
+ },
+ {
+  "name": "hail-icy-rock",
+  "old": "        let rock = if weather == Weather::Hail {\n            Weather::Snow",
+  "new": "        let rock = if weather == Weather::Hail {\n            Weather::Hail"
+ },
+ {
+  "name": "hail-icy",
+  "old": "        matches!(self, Weather::Snow | Weather::Hail)",
+  "new": "        matches!(self, Weather::Snow)"
+ },
+ {
+  "name": "hail-blizzard",
+  "old": "            | (Script::SnowAccuracy, Weather::Snow | Weather::Hail) => {",
+  "new": "            | (Script::SnowAccuracy, Weather::Snow) => {"
+ },
+ {
+  "name": "hail-moonlight",
+  "old": "                    Weather::Rain | Weather::Sand | Weather::Snow | Weather::Hail => 1024,",
+  "new": "                    Weather::Rain | Weather::Sand | Weather::Snow => 1024,"
+ },
+ {
+  "name": "hail-weather-ball",
+  "old": "                Weather::Snow | Weather::Hail => Type::Ice,",
+  "new": "                Weather::Snow => Type::Ice,"
+ },
+ {
+  "name": "hail-forecast",
+  "old": "            Weather::Snow | Weather::Hail => \"castformsnowy\",",
+  "new": "            Weather::Snow => \"castformsnowy\","
+ },
+ {
+  "name": "hail-ice-body",
+  "old": "                | (Weather::Snow | Weather::Hail, Ability::IceBody) => {",
+  "new": "                | (Weather::Snow, Ability::IceBody) => {"
+ },
+ {
+  "name": "hail-solar-beam",
+  "old": "                        Weather::Rain | Weather::Sand | Weather::Snow | Weather::Hail\n",
+  "new": "                        Weather::Rain | Weather::Sand | Weather::Snow\n",
+  "note": "No scenario uses Solar Beam in hail; the line follows Solar Beam's weakWeathers list, which the snow scenarios check for snow."
+ },
+ {
+  "name": "ion-deluge-type",
+  "old": "            || self.field.ion_deluge > 0 && move_type == Some(Type::Normal)\n",
+  "new": ""
+ },
+ {
+  "name": "ion-deluge-once",
+  "old": "        if self.field.ion_deluge > 0 {\n            return false;\n        }",
+  "new": ""
+ },
+ {
+  "name": "plasma-fists",
+  "old": "            if data.script == Script::IonDeluge && damaging {\n                self.start_ion_deluge();\n            }",
+  "new": ""
+ },
+ {
+  "name": "obstruct-status",
+  "old": "                            || shields.has(OneTurn::OBSTRUCT)\n                            || self.sides[s].mat_block",
+  "new": "                            || self.sides[s].mat_block"
+ },
+ {
+  "name": "obstruct-defense",
+  "old": "            drop[stat::DEF - 1] = -2;",
+  "new": "            drop[stat::DEF - 1] = -1;"
+ },
+ {
+  "name": "obstruct-feint",
+  "old": "    pub const PROTECTING: OneTurn = OneTurn(2 | 64 | 128 | 256 | 65536 | 131072 | 262144);",
+  "new": "    pub const PROTECTING: OneTurn = OneTurn(2 | 64 | 128 | 256 | 65536 | 131072);"
+ },
+ {
+  "name": "crafty-shield-block",
+  "old": "                targets.retain(|&(s, _)| !self.sides[s].crafty_shield);",
+  "new": ""
+ },
+ {
+  "name": "crafty-shield-feint",
+  "old": "                    guards.crafty_shield = false;\n",
+  "new": ""
+ },
+ {
+  "name": "mat-block-first-turn",
+  "old": "                if data.script == Script::MatBlock && self.st(side, user).active_move_actions > 1 {",
+  "new": "                if data.script == Script::MatBlock && self.st(side, user).active_move_actions > 2 {"
+ },
+ {
+  "name": "mat-block-block",
+  "old": "                            || self.sides[s].mat_block && target_kind != MoveTarget::SelfTarget)",
+  "new": "                            )"
+ },
+ {
+  "name": "grudge-pp",
+  "old": "            *self.pp_mut(s, p, last) = 0;\n",
+  "new": ""
+ },
+ {
+  "name": "grudge-ends",
+  "old": "                B::Grudge => {\n                    self.st_mut(side, user).volatiles.grudge = false;\n                    false\n                }",
+  "new": "                B::Grudge => false,"
+ },
+ {
+  "name": "tar-shot-typeless",
+  "old": "        let defender_types: &[Type] = if types.is_empty() { &typeless } else { &types };",
+  "new": "        let defender_types: &[Type] = &types;"
+ },
+ {
+  "name": "called-two-turn-fainted",
+  "old": "                            if self.mon(defender.0, defender.1).fainted() {",
+  "new": "                            if false {"
+ },
+ {
+  "name": "magician-last-target",
+  "old": "                    let hit_targets = if smart && hit.len() > 1 {",
+  "new": "                    let hit_targets = if false {"
+ },
+ {
+  "name": "grudge-before-move-tie",
+  "old": "        push(volatiles.grudge, 100, sub_order::CONDITION, B::Grudge);",
+  "new": "        push(volatiles.grudge, 99, sub_order::CONDITION, B::Grudge);"
+ }
+]

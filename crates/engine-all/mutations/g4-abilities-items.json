@@ -1,0 +1,466 @@
+[
+ {
+  "name": "g4-accuracy-path",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if self.rules.generation <= 4 {\n            return self.accuracy_check_gen4(",
+  "new": "        if self.rules.generation <= 3 {\n            return self.accuracy_check_gen4("
+ },
+ {
+  "name": "g4-compound-eyes",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            chain(5324);",
+  "new": "            chain(5325);"
+ },
+ {
+  "name": "g4-sand-veil",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            || theirs == Ability::SnowCloak && weather == Weather::Hail\n        {\n            chain(3276);",
+  "new": "            || theirs == Ability::SnowCloak && weather == Weather::Hail\n        {\n            chain(4096);"
+ },
+ {
+  "name": "g4-hustle-physical",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        } else {\n            physical\n        };\n        if own == Ability::Hustle && hustled {",
+  "new": "        } else {\n            true\n        };\n        if own == Ability::Hustle && hustled {"
+ },
+ {
+  "name": "g4-tangled-feet",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            chain(2048);",
+  "new": "            chain(4096);"
+ },
+ {
+  "name": "g4-bright-powder",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                accuracy *= if lax { 0.95 } else { 0.9 };",
+  "new": "                accuracy *= if lax { 0.95 } else { 1.0 };"
+ },
+ {
+  "name": "g4-wide-lens",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            ItemEffect::WideLens => accuracy *= 1.1,",
+  "new": "            ItemEffect::WideLens => {}"
+ },
+ {
+  "name": "g4-zoom-lens-after-target",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            ItemEffect::ZoomLens if !self.will_move(target.0, target.1) => accuracy *= 1.2,",
+  "new": "            ItemEffect::ZoomLens => accuracy *= 1.2,"
+ },
+ {
+  "name": "g4-micle",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if micle {\n            accuracy *= 1.2;",
+  "new": "        if micle {\n            accuracy *= 1.0;"
+ },
+ {
+  "name": "g4-micle-ends-for-true",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "    ) -> Option<f64> {\n        let micle = self.st(side, user).volatiles.lingering.micle() > 0;",
+  "new": "    ) -> Option<f64> {\n        let micle = self.st(side, user).volatiles.lingering.micle() > 0 && accuracy.is_some();"
+ },
+ {
+  "name": "g4-gravity-accuracy",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if self.field.gravity > 0 {\n            chain(6840);",
+  "new": "        if self.field.gravity > 0 {\n            chain(4096);"
+ },
+ {
+  "name": "g4-modifier-whole-only",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if modifier != calc::MOD_1 && accuracy >= 0.0 && accuracy == accuracy.trunc() {",
+  "new": "        if modifier != calc::MOD_1 && accuracy >= 0.0 {"
+ },
+ {
+  "name": "g4-simple-reads-double",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        (if doubled { 2 * stage } else { stage }).clamp(-6, 6)",
+  "new": "        stage.clamp(-6, 6)"
+ },
+ {
+  "name": "g4-simple-changes-double",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            Ability::Simple if self.rules.generation >= 5 => 2,",
+  "new": "            Ability::Simple => 2,"
+ },
+ {
+  "name": "g4-simple-speed",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "            self.read_stage((side, pokemon), i32::from(state.boosts[4]))",
+  "new": "            i32::from(state.boosts[4])"
+ },
+ {
+  "name": "g4-simple-confusion",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            *stage = self.read_stage((side, user), i32::from(*stage)) as i8;",
+  "new": "            *stage = (*stage).clamp(-6, 6);"
+ },
+ {
+  "name": "g4-simple-modifyboost-tie",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            && self.st(side, pokemon).ability == Ability::Simple\n            && n < holders.len()",
+  "new": "            && self.st(side, pokemon).ability == Ability::Simple\n            && n > holders.len()",
+  "note": "A Simple holder tying with an equally fast Unaware holder in ModifyBoost: no scenario sets one up (Bibarel with Simple against an Unaware Bibarel of the same speed would)"
+ },
+ {
+  "name": "g4-pinch-on-attack",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            Ability::Blaze | Ability::Overgrow | Ability::Torrent | Ability::Swarm if gen4 => None,\n",
+  "new": ""
+ },
+ {
+  "name": "g4-pinch-on-power",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    pinch_type.is_some() && move_type == pinch_type && 3 * user_hp <= user_max;",
+  "new": "                    false;"
+ },
+ {
+  "name": "g4-thick-fat-on-power",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                let applies = matches!(move_type, Some(Type::Fire | Type::Ice))\n                    && self.breakable_ability(target.0, target.1) == Ability::ThickFat;",
+  "new": "                let applies = false;"
+ },
+ {
+  "name": "g4-thick-fat-on-attack",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            Ability::ThickFat if self.rules.generation <= 4 => None,\n",
+  "new": ""
+ },
+ {
+  "name": "g4-light-ball-pikachu",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    && dex.species(self.species_of(side, user)).name == \"Pikachu\";",
+  "new": "                    && dex.species(self.species_of(side, user)).name == \"Raichu\";"
+ },
+ {
+  "name": "g4-plus-needs-minus",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                        (true, Ability::Plus) => self.has_ability(s, p, Ability::Minus),",
+  "new": "                        (true, Ability::Plus) => self.has_ability(s, p, Ability::Plus),"
+ },
+ {
+  "name": "g4-plus-minus-priority",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            Ability::Plus | Ability::Minus if gen4 && !physical => Some(0),",
+  "new": "            Ability::Plus | Ability::Minus if gen4 && !physical => Some(5),",
+  "note": "Plus's and Minus's priority only orders them against the other ModifySpA handlers of the same Pokémon, all chained exactly (1.5 times): no observable difference"
+ },
+ {
+  "name": "g4-flower-gift-any-holder",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    && (self.rules.generation <= 4 || dex.species(base).base_species == \"Cherrim\")",
+  "new": "                    && dex.species(base).base_species == \"Cherrim\""
+ },
+ {
+  "name": "g4-choice-modifymove-lock",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                && self.rules.generation >= 5\n                && !action.has(Action::BOUNCED)",
+  "new": "                && !action.has(Action::BOUNCED)"
+ },
+ {
+  "name": "g4-choice-aftermove-lock",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if self.rules.generation <= 4 && self.held_item(side, user).is_choice() {",
+  "new": "            if false && self.held_item(side, user).is_choice() {"
+ },
+ {
+  "name": "g4-quick-claw-odds",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "            ItemEffect::QuickClaw => self.rng.chance(1, 5),",
+  "new": "            ItemEffect::QuickClaw => self.rng.chance(1, 4),"
+ },
+ {
+  "name": "g4-custap-tenth-up",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "        event.set_fraction(moving.fraction() + 1);",
+  "new": "        event.set_fraction(moving.fraction());"
+ },
+ {
+  "name": "g4-quick-claw-before-turn",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                let gen4_items = self.rules.generation == 4",
+  "new": "                let gen4_items = self.rules.generation == 3"
+ },
+ {
+  "name": "g4-quick-claw-needs-other-move",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "        if !other {\n            return;\n        }\n        let moving",
+  "new": "        if other && !other {\n            return;\n        }\n        let moving",
+  "note": "Quick Claw's other-move check: in singles a holder that moves with no other move action means the foe is switching, and the event then changes nothing"
+ },
+ {
+  "name": "g4-lagging-tail-two-tenths",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                        action.set_fraction(-2);",
+  "new": "                        action.set_fraction(-1);"
+ },
+ {
+  "name": "g4-truant-residual",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                        } else if !self.newly_switched(s, p) {",
+  "new": "                        } else {"
+ },
+ {
+  "name": "g4-truant-before-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    } else if self.rules.generation <= 4 {\n                        // Gen 4's: it loafs while it has `truant`, which the residual toggles.",
+  "new": "                    } else if self.rules.generation <= 3 {\n                        // Gen 4's: it loafs while it has `truant`, which the residual toggles."
+ },
+ {
+  "name": "g4-no-pickup",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    Ability::Pickup | Ability::Hydration if gen4 => None,",
+  "new": "                    Ability::Hydration if gen4 => None,"
+ },
+ {
+  "name": "g4-hydration-not-cloud-nine",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                        && self.weather() == Weather::Rain",
+  "new": "                        && self.field.weather == Weather::Rain"
+ },
+ {
+  "name": "g4-hydration-on-weather",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                (_, Ability::Hydration)\n                    if self.rules.generation <= 4",
+  "new": "                (_, Ability::Hydration)\n                    if self.rules.generation <= 3"
+ },
+ {
+  "name": "g4-cloud-nine-start",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            Ability::CloudNine | Ability::AirLock if self.rules.generation >= 5 => {",
+  "new": "            Ability::CloudNine | Ability::AirLock => {"
+ },
+ {
+  "name": "g4-download-substitute",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                    if self.rules.generation <= 4 && self.st(s, p).volatiles.substitute > 0 {",
+  "new": "                    if false && self.st(s, p).volatiles.substitute > 0 {"
+ },
+ {
+  "name": "g4-forewarn-ohko",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                            power = if gen4 { 160 } else { 150 };",
+  "new": "                            power = 150;",
+  "note": "Forewarn samples its warned move whether there is one or a tie (one draw either way), and what it warns of shows only in the log"
+ },
+ {
+  "name": "g4-trace-random-foe",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        if self.rules.generation <= 4 {\n            let foes = self.live_actives(1 - side);",
+  "new": "        if self.rules.generation <= 3 {\n            let foes = self.live_actives(1 - side);"
+ },
+ {
+  "name": "g4-leaf-guard-rest",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                            && !(self.rules.generation <= 4 && effect == StatusEffect::Rest)",
+  "new": "",
+  "note": "Rest in sun with Leaf Guard: Showdown's dump then has Rest's `startTime`, which gen 4's sleep state leaves out; the scenario is waiting on that"
+ },
+ {
+  "name": "g4-magic-guard-toxic-spikes",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                        self.rules.generation <= 4 && effect == StatusEffect::ToxicSpikes",
+  "new": "                        false"
+ },
+ {
+  "name": "g4-synchronize-poison",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                        let status = if self.rules.generation <= 4 && status == Status::Toxic {",
+  "new": "                        let status = if false && status == Status::Toxic {"
+ },
+ {
+  "name": "g4-liquid-ooze-dream-eater",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "            if self.ability(source.0, source.1) == Ability::LiquidOoze && !dream_eater {",
+  "new": "            if self.ability(source.0, source.1) == Ability::LiquidOoze {"
+ },
+ {
+  "name": "g4-big-root-floor",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "            return (f64::from(amount) * 1.3) as u32;",
+  "new": "            return calc::modify(amount, 5324);"
+ },
+ {
+  "name": "g4-big-root-before-ooze",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "        let amount = if gen4 {\n            self.big_root(side, pokemon, amount)\n        } else {\n            amount\n        };",
+  "new": "        let amount = amount;"
+ },
+ {
+  "name": "g4-pressure-ally",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                (s != side || self.rules.generation <= 4 && p != user)",
+  "new": "                s != side"
+ },
+ {
+  "name": "g4-serene-grace-chatter",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            ..=4 => \"chatter\",",
+  "new": "            ..=4 => \"\","
+ },
+ {
+  "name": "g4-no-stench",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            ) || self.ability(side, user) == Ability::Stench && self.rules.generation >= 5);",
+  "new": "            ) || self.ability(side, user) == Ability::Stench);"
+ },
+ {
+  "name": "g4-kings-rock-list",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                GEN4_KINGS_ROCK.contains(&data.id.as_str())",
+  "new": "                true"
+ },
+ {
+  "name": "g4-sticky-hold-barb",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            && (gen4\n                || self.mon(side, pokemon).hp > 0",
+  "new": "            && (false\n                || self.mon(side, pokemon).hp > 0"
+ },
+ {
+  "name": "g4-multitype-keeps-item",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            || gen4 && self.ability(side, pokemon) == Ability::Multitype\n",
+  "new": ""
+ },
+ {
+  "name": "g4-griseous-orb-kept",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        if data.id == \"griseousorb\" {\n            Some(true)",
+  "new": "        if data.id == \"griseousorb\" {\n            None"
+ },
+ {
+  "name": "g4-plates-taken",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            Some(false)\n        } else {\n            None\n        }",
+  "new": "            None\n        } else {\n            None\n        }"
+ },
+ {
+  "name": "g4-griseous-orb-set-ability",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            || self.rules.generation <= 4\n                && self.item(target.0, target.1) != ItemEffect::Other",
+  "new": "            || self.rules.generation <= 3\n                && self.item(target.0, target.1) != ItemEffect::Other"
+ },
+ {
+  "name": "g4-items-not-active",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        let inactive = self.rules.generation >= 5\n",
+  "new": "        let inactive = true\n",
+  "note": "An item handler of a Pokémon that is not active: no gen 4 scenario reaches one (a fainted holder's handlers are not asked for in the modelled events)"
+ },
+ {
+  "name": "g4-fling-klutz",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                let ignored = if self.rules.generation <= 4 {",
+  "new": "                let ignored = if self.rules.generation <= 3 {"
+ },
+ {
+  "name": "g4-wonder-guard-fire-fang",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "(data.id == \"firefang\" || move_type.is_none())",
+  "new": "move_type.is_none()"
+ },
+ {
+  "name": "g4-lightning-rod-redirect-only",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            | (Ability::StormDrain, Some(Type::Water))\n                if self.rules.generation >= 5 =>",
+  "new": "            | (Ability::StormDrain, Some(Type::Water)) =>"
+ },
+ {
+  "name": "g4-sturdy-no-endure",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "            Ability::Sturdy if self.rules.generation >= 5 => Some((-30, OnDamage::Sturdy)),",
+  "new": "            Ability::Sturdy => Some((-30, OnDamage::Sturdy)),"
+ },
+ {
+  "name": "g4-focus-sash-volatile",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        self.sash_volatile |= 1 << (s * MAX_TEAM + usize::from(p));",
+  "new": "                        self.sash_volatile |= 0;"
+ },
+ {
+  "name": "g4-focus-sash-used-after",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    if self.sash_activated & bit != 0 {\n                        self.use_item(t.0, t.1);",
+  "new": "                    if self.sash_activated & bit == 0 {\n                        self.use_item(t.0, t.1);"
+ },
+ {
+  "name": "g4-anger-point-substitute",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                self.st_mut(t.0, t.1).boosts[0] = 6;",
+  "new": "                self.st_mut(t.0, t.1).boosts[0] += 0;"
+ },
+ {
+  "name": "g4-color-change-on-hit",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::ColorChange if self.rules.generation <= 4 => {",
+  "new": "            Ability::ColorChange if self.rules.generation <= 3 => {"
+ },
+ {
+  "name": "g4-color-change-not-after",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                Ability::ColorChange if self.rules.generation >= 5 => {",
+  "new": "                Ability::ColorChange => {",
+  "note": "With gen 4's on-hit handler the hit has already given the holder the move's type, so the after-move one finds nothing to change"
+ },
+ {
+  "name": "g4-effect-spore",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::EffectSpore if self.rules.generation <= 4 => {",
+  "new": "            Ability::EffectSpore if self.rules.generation <= 3 => {"
+ },
+ {
+  "name": "g4-normalize-all",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            && (data.move_type != Type::Normal || self.rules.generation <= 4)",
+  "new": "            && data.move_type != Type::Normal"
+ },
+ {
+  "name": "g4-iron-ball-no-effectiveness",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            && self.rules.generation >= 5\n            && self.item(target.0, target.1) == ItemEffect::IronBall",
+  "new": "            && self.item(target.0, target.1) == ItemEffect::IronBall"
+ },
+ {
+  "name": "g4-white-herb-switch-in",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                let priority = if generation <= 4 { 0 } else { -2 };",
+  "new": "                let priority = -2;",
+  "note": "since Showdown 437926906 gens 1-4's White Herb runs at 0, after every gen 3/4 switch-in ability handler that lowers a stat (Intimidate 10/2): -2 orders it after the same handlers, so nothing a dump shows moves"
+ },
+ {
+  "name": "g4-mental-herb-attract-only",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        if self.rules.generation <= 4 {\n            return volatiles.assorted.attract() != 0;\n        }",
+  "new": ""
+ },
+ {
+  "name": "g4-mental-herb-cures-attract-only",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        if gen4 {\n            return;\n        }",
+  "new": ""
+ },
+ {
+  "name": "g4-knocked-off-flag",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    self.mon_mut(s, p).set_item_knocked_off();",
+  "new": ""
+ },
+ {
+  "name": "g4-knocked-off-take",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            && !knock_off\n            && (self.mon(side, pokemon).item_knocked_off()",
+  "new": "            && false\n            && (self.mon(side, pokemon).item_knocked_off()"
+ },
+ {
+  "name": "g4-recharge-keeps-truant",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    volatiles.truant &= gen4;",
+  "new": "                    volatiles.truant = false;"
+ },
+ {
+  "name": "g4-choice-after-lock-on",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        // After the volatiles the move added (Lock-On's).\n        self.reconcile_volatile_order();\n",
+  "new": ""
+ }
+]

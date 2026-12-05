@@ -1,0 +1,212 @@
+[
+ {
+  "name": "hidden-power-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            Some(self.hp_sheet(side, user).hp_type)",
+  "new": "            Some(Type::Dark)"
+ },
+ {
+  "name": "hidden-power-iv-order",
+  "file": "crates/engine-all/src/calc.rs",
+  "old": "    }\n    let order = [\n        stat::HP,\n        stat::ATK,\n        stat::DEF,\n        stat::SPE,\n        stat::SPA,\n        stat::SPD,\n    ];\n    let x: u32 = order\n        .iter()\n        .enumerate()\n        .map(|(i, &s)| u32::from(ivs[s] % 2) << i)",
+  "new": "    }\n    let order = [\n        stat::HP,\n        stat::ATK,\n        stat::DEF,\n        stat::SPA,\n        stat::SPD,\n        stat::SPE,\n    ];\n    let x: u32 = order\n        .iter()\n        .enumerate()\n        .map(|(i, &s)| u32::from(ivs[s] % 2) << i)"
+ },
+ {
+  "name": "hidden-power-typed-name",
+  "old": "                .filter(|&t| t != Type::Normal);",
+  "new": "                .filter(|&t| t == Type::Normal);"
+ },
+ {
+  "name": "hidden-power-set-type",
+  "old": "            Some(name) => match Type::from_name(name) {\n                Some(t) => Some(t),",
+  "new": "            Some(name) => match Type::from_name(name) {\n                Some(_) => None,"
+ },
+ {
+  "name": "happiness-default",
+  "old": "            happiness: set.extra.happiness.unwrap_or(255),",
+  "new": "            happiness: set.extra.happiness.unwrap_or(0),"
+ },
+ {
+  "name": "frustration-inverse",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                let happiness = u32::from(source_sheet.happiness);\n                let happiness = if data.id == \"frustration\" {\n                    255 - happiness\n                } else {\n                    happiness",
+  "new": "                let happiness = u32::from(source_sheet.happiness);\n                let happiness = if data.id == \"frustration\" {\n                     happiness\n                } else {\n                    happiness"
+ },
+ {
+  "name": "happiness-at-least-1",
+  "old": "                (happiness * 10 / 25).max(1)",
+  "new": "                happiness * 10 / 25"
+ },
+ {
+  "name": "trump-card-caller",
+  "old": "                let paid_by = self.move_caller.or(data.move_id);",
+  "new": "                let paid_by = data.move_id;"
+ },
+ {
+  "name": "trump-card-last-pp",
+  "old": "                        0 => 200,",
+  "new": "                        0 => 80,"
+ },
+ {
+  "name": "bow-not-chained",
+  "old": "        if bow && bowed.fract() != 0.0 {",
+  "new": "        if false {"
+ },
+ {
+  "name": "bow-normal-only",
+  "old": "        let bow = move_type == Some(Type::Normal) && self.item(side, user) == ItemEffect::Bow;",
+  "new": "        let bow = self.item(side, user) == ItemEffect::Bow;"
+ },
+ {
+  "name": "mail-takers",
+  "old": "                    \"knockoff\" | \"thief\" | \"covet\"\n",
+  "new": "                    \"knockoff\" | \"thief\" | \"covet\" | \"trick\"\n"
+ },
+ {
+  "name": "mail-plain",
+  "old": "            \"mail\" => ItemEffect::Mail,",
+  "new": "            \"mail\" => ItemEffect::Inert,"
+ },
+ {
+  "name": "gen-2-berry-amount",
+  "old": "            \"goldberry\" => ItemEffect::Berry(Berry::Gen2Heal(30)),",
+  "new": "            \"goldberry\" => ItemEffect::Berry(Berry::Gen2Heal(10)),"
+ },
+ {
+  "name": "gen-2-berry-strict",
+  "old": "                        && 2 * mon.hp < mon.max_hp()",
+  "new": "                        && 2 * mon.hp <= mon.max_hp() + 2"
+ },
+ {
+  "name": "gen-2-berry-heal-block",
+  "old": "            Berry::Sitrus | Berry::Oran | Berry::PinchHeal(_) | Berry::Enigma | Berry::Gen2Heal(_)",
+  "new": "            Berry::Sitrus | Berry::Oran | Berry::PinchHeal(_) | Berry::Enigma"
+ },
+ {
+  "name": "gen-2-berry-at-update",
+  "old": "            Berry::Gen2Heal(_) => false,",
+  "new": "            Berry::Gen2Heal(_) => 2 * u32::from(mon.hp) < u32::from(mon.max_hp()),"
+ },
+ {
+  "name": "mystery-berry-amount",
+  "old": "                    *pp = (*pp + 5).min(max);",
+  "new": "                    *pp = (*pp + 10).min(max);"
+ },
+ {
+  "name": "mystery-berry-never",
+  "old": "            Berry::Mystery => mon.hp > 0 && self.mystery_berry_slot(side, pokemon).is_some(),",
+  "new": "            Berry::Mystery => false,"
+ },
+ {
+  "name": "captivate-gender",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if matches!(data.script, Script::Attract | Script::Captivate) {",
+  "new": "        if data.script == Script::Attract {"
+ },
+ {
+  "name": "flame-burst-hit",
+  "old": "            // Flame Burst's onHit: 1/16 of max HP to each of the target's adjacent allies.\n            if data.script == Script::FlameBurst {",
+  "new": "            if data.script == Script::FlameBurst && false {"
+ },
+ {
+  "name": "flame-burst-sub",
+  "old": "            // Flame Burst's onAfterSubDamage: as its onHit.\n            if data.script == Script::FlameBurst {",
+  "new": "            if data.script == Script::FlameBurst && false {"
+ },
+ {
+  "name": "flame-burst-magic-guard",
+  "old": "                self.deal_damage(ally_side, ally, (max_hp / 16).max(1));",
+  "new": "                self.direct_damage(ally_side, ally, (max_hp / 16).max(1));"
+ },
+ {
+  "name": "secret-power-terrain",
+  "old": "            .then(|| secret_power_secondary(self.field.terrain))",
+  "new": "            .then(|| secret_power_secondary(Terrain::None))"
+ },
+ {
+  "name": "secret-power-grassy",
+  "old": "        Terrain::Grassy => secondary.status = Some(\"slp\".into()),",
+  "new": "        Terrain::Grassy => secondary.status = Some(\"par\".into()),"
+ },
+ {
+  "name": "secret-power-psychic",
+  "old": "        Terrain::Psychic => boosts[stat::SPE - 1] = -1,",
+  "new": "        Terrain::Psychic => boosts[stat::SPA - 1] = -1,"
+ },
+ {
+  "name": "camouflage-misty",
+  "old": "                    Terrain::Misty => Type::Fairy,\n                    Terrain::Psychic => Type::Psychic,\n                    Terrain::None => Type::Normal,",
+  "new": "                    Terrain::Misty => Type::Normal,\n                    Terrain::Psychic => Type::Psychic,\n                    Terrain::None => Type::Normal,"
+ },
+ {
+  "name": "camouflage-same-type",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    || *self.types(s, p) == [new] && !gen5\n",
+  "new": ""
+ },
+ {
+  "name": "natural-gift-power",
+  "old": "            Script::NaturalGift => self\n                .natural_gift\n                .map_or(base, |(_, _, power)| u32::from(power)),",
+  "new": "            Script::NaturalGift => base.max(80),"
+ },
+ {
+  "name": "natural-gift-type",
+  "old": "                .map_or(data.move_type, |(t, _)| t);\n            self.natural_gift = Some((pokemon_code(side, user), t, 0));",
+  "new": "                .map_or(data.move_type, |_| data.move_type);\n            self.natural_gift = Some((pokemon_code(side, user), t, 0));"
+ },
+ {
+  "name": "natural-gift-keeps-berry",
+  "old": "                self.mon_mut(side, user)\n                    .set_pending_staleness(Pokemon::STALE_INTERNAL);\n                self.use_item(side, user);",
+  "new": "                self.mon_mut(side, user)\n                    .set_pending_staleness(Pokemon::STALE_INTERNAL);"
+ },
+ {
+  "name": "natural-gift-klutz",
+  "old": "    pub(super) fn natural_gift_of(&self, side: usize, pokemon: u8) -> Option<(Type, u8)> {\n        if self.ignoring_item(side, pokemon) {",
+  "new": "    pub(super) fn natural_gift_of(&self, side: usize, pokemon: u8) -> Option<(Type, u8)> {\n        if false {"
+ },
+ {
+  "name": "mud-sport-type",
+  "old": "                self.field.mud_sport_ran,\n                Type::Electric,",
+  "new": "                self.field.mud_sport_ran,\n                Type::Fire,"
+ },
+ {
+  "name": "sport-duration",
+  "old": "                            *turns = 5;\n                            *ran = false;",
+  "new": "                            *turns = 4;\n                            *ran = false;"
+ },
+ {
+  "name": "sport-restart",
+  "old": "                        ok &= *turns == 0;\n                        if ok {\n                            *turns = 5;\n                            *ran = false;",
+  "new": "                        if ok {\n                            *turns = 5;\n                            *ran = false;"
+ },
+ {
+  "name": "rototiller-airborne",
+  "old": "                        ok &= airborne || !grass.is_empty();",
+  "new": "                        ok &= !grass.is_empty();"
+ },
+ {
+  "name": "rototiller-grounded",
+  "old": "                                if !self.grounded_negated(s, p, negate) {\n                                    airborne = true;\n                                } else if",
+  "new": "                                if false {\n                                    airborne = true;\n                                } else if"
+ },
+ {
+  "name": "lucky-chant-crit",
+  "old": "            && self.sides[target.0].lucky_chant == 0\n",
+  "new": ""
+ },
+ {
+  "name": "lucky-chant-duration",
+  "old": "                            self.sides[side].lucky_chant = 5;",
+  "new": "                            self.sides[side].lucky_chant = 3;"
+ },
+ {
+  "name": "lucky-chant-court-change",
+  "old": "                            (&mut a.lucky_chant, &mut b.lucky_chant),\n",
+  "new": ""
+ },
+ {
+  "name": "secret-power-parental-bond",
+  "old": "                if bond_first && secondary.volatile_status.as_deref() != Some(\"flinch\") {",
+  "new": "                if bond_first && false {"
+ }
+]

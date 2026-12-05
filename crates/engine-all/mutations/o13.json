@@ -1,0 +1,8 @@
+[
+ {
+  "name": "o13-unaware-flag-off",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "        sheet.unaware = sheet.sides.iter().flatten().any(|p| {",
+  "new": "        sheet.unaware = false && sheet.sides.iter().flatten().any(|p| {"
+ }
+]

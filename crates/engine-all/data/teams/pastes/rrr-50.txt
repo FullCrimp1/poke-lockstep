@@ -1,0 +1,60 @@
+Tyranitar (M) @ Tyranitarite  
+Ability: Unnerve  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Adamant Nature  
+- Rock Slide  
+- Taunt  
+- Heavy Slam  
+- Iron Tail  
+
+Gourgeist (Gourgeist-Super) (F) @ Zoom Lens  
+Ability: Frisk  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 Spe  
+Naughty Nature  
+- Poltergeist  
+- Rock Slide  
+- Shadow Sneak  
+- Worry Seed  
+
+Aerodactyl (F) @ Focus Sash  
+Ability: Rock Head  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Adamant Nature  
+- Rock Slide  
+- Roost  
+- Tailwind  
+- Fire Fang  
+
+Volcarona (M) @ Charcoal  
+Ability: Swarm  
+Level: 50  
+EVs: 2 Def / 32 SpA / 32 Spe  
+Modest Nature  
+- Fiery Dance  
+- Will-O-Wisp  
+- Amnesia  
+- Hyper Beam  
+
+Venusaur (M) @ Venusaurite  
+Ability: Overgrow  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Gentle Nature  
+- Sludge Bomb  
+- Acid Spray  
+- Terrain Pulse  
+- Sludge Wave  
+
+Annihilape (M) @ Choice Scarf  
+Ability: Defiant  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Lax Nature  
+- Rage Fist  
+- Lash Out  
+- Seed Bomb  
+- Shadow Claw  
+

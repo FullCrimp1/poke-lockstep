@@ -1,0 +1,201 @@
+[
+ {
+  "name": "syrup-once",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                    if self.mon(side, pokemon).syrup_triggered() {\n                        return;\n                    }",
+  "new": ""
+ },
+ {
+  "name": "weather-ability",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            Ability::Drizzle\n            | Ability::Drought\n            | Ability::OrichalcumPulse",
+  "new": "            Ability::Drought\n            | Ability::OrichalcumPulse"
+ },
+ {
+  "name": "terrain-ability",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            Ability::PsychicSurge => self.set_terrain(Terrain::Psychic, (side, pokemon)),",
+  "new": "            Ability::PsychicSurge => {}"
+ },
+ {
+  "name": "screen-cleaner",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                for s in &mut self.sides {\n                    s.reflect = 0;",
+  "new": "                for s in &mut self.sides[..0] {\n                    s.reflect = 0;"
+ },
+ {
+  "name": "hospitality",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                        let quarter = (u32::from(self.base_max_hp(ally.0, ally.1)) / 4).max(1);\n                        self.heal(ally.0, ally.1, quarter);",
+  "new": "                        let quarter = (u32::from(self.base_max_hp(ally.0, ally.1)) / 4).max(1);\n                        let _ = quarter;"
+ },
+ {
+  "name": "forewarn-draw",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                if best.1 > 0 {\n                    self.rng.sample(best.1);\n                }",
+  "new": ""
+ },
+ {
+  "name": "prio-unnerve",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "        Ability::TeraShift => Some(2),\n        Ability::NeutralizingGas => Some(2),\n        Ability::Unnerve | Ability::AsOneGlastrier | Ability::AsOneSpectrier => Some(1),",
+  "new": "        Ability::TeraShift => Some(2),\n        Ability::NeutralizingGas => Some(2),\n        Ability::Unnerve | Ability::AsOneGlastrier | Ability::AsOneSpectrier => Some(0),"
+ },
+ {
+  "name": "prio-order",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        handlers.sort_by_key(|&(priority, rank, sub_order, _, _)| (-priority, rank, sub_order));",
+  "new": "        handlers.sort_by_key(|&(priority, rank, sub_order, _, _)| (rank, -priority, sub_order));"
+ },
+ {
+  "name": "pressure-off",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if extra > 0 {\n            let pp = self.pp_mut(side, user, slot);",
+  "new": "        if extra > 99 {\n            let pp = self.pp_mut(side, user, slot);"
+ },
+ {
+  "name": "pressure-mustpressure",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": " if data.target == MoveTarget::All || data.flags.has(\"mustpressure\") {",
+  "new": " if data.target == MoveTarget::All  {"
+ },
+ {
+  "name": "illusion-break",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::Illusion => {",
+  "new": "            Ability::Illusion if false => {"
+ },
+ {
+  "name": "glide-reprio",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                    self.queue.set(i, a);",
+  "new": "                    let mut queued = self.queue.get(i);\n                    queued.speed = a.speed;\n                    self.queue.set(i, queued);"
+ },
+ {
+  "name": "cn-off",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "                    && matches!(self.ability(side, p), Ability::CloudNine | Ability::AirLock)",
+  "new": "                    && false"
+ },
+ {
+  "name": "cn-fainted",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "                    && !self.mon(side, p).fainted()\n                    && matches!(self.ability(side, p), Ability::CloudNine | Ability::AirLock)",
+  "new": "                    &&  matches!(self.ability(side, p), Ability::CloudNine | Ability::AirLock)",
+  "note": "equivalent: ability() already reads a fainted Pokémon's ability as none (a_fainted_cloud_nine_holder_no_longer_suppresses_the_weather pins the behaviour)"
+ },
+ {
+  "name": "cn-start",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            Ability::CloudNine | Ability::AirLock if self.rules.generation >= 5 => {\n                self.weather_change_from(true);\n            }",
+  "new": "            Ability::CloudNine | Ability::AirLock if self.rules.generation >= 5 => {}"
+ },
+ {
+  "name": "cn-end",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                self.st_mut(side, pokemon).ability_state = 1;\n                self.weather_change_from(true);\n            }",
+  "new": "                self.st_mut(side, pokemon).ability_state = 1;\n            }"
+ },
+ {
+  "name": "trace-off",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        let (s, p) = targets[self.rng.sample(targets.len())];\n        let ability = self.st(s, p).ability;\n        self.set_ability_event((side, pokemon), ability);",
+  "new": "        let (s, p) = targets[self.rng.sample(targets.len())];\n        let _ = self.st(s, p).ability;"
+ },
+ {
+  "name": "trace-notrace",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                ability != Ability::NoAbility && !ability_flag(self.dex(), ability, \"notrace\")",
+  "new": "                ability != Ability::NoAbility"
+ },
+ {
+  "name": "trace-seek",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                    .any(|&(s, p)| self.st(s, p).ability == Ability::NoAbility)\n                    && self.item(side, pokemon) != ItemEffect::AbilityShield;",
+  "new": "                    .any(|_| true)\n                    && self.item(side, pokemon) != ItemEffect::AbilityShield;"
+ },
+ {
+  "name": "imposter-off",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            self.transform_into((side, pokemon), (1 - side, target));\n        }\n    }",
+  "new": "            let _ = target;\n        }\n    }"
+ },
+ {
+  "name": "imposter-opposite",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        let opposite = self.active_per_side() - 1 - slot;",
+  "new": "        let opposite = slot;"
+ },
+ {
+  "name": "mb-off",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        breaker != 0\n            && (breaker != pokemon_code(side, pokemon) || self.rules.generation <= 7)\n            && {",
+  "new": "        false\n            && (breaker != pokemon_code(side, pokemon) || self.rules.generation <= 7)\n            && {"
+ },
+ {
+  "name": "mb-self",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            && (breaker != pokemon_code(side, pokemon) || self.rules.generation <= 7)\n",
+  "new": ""
+ },
+ {
+  "name": "called-comeuppance",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "        if data.script == Script::MetalBurst\n            && let Some(hit) = self.st(side, user).last_foe_hit()\n        {\n            let (s, position) = slot_from_code(hit.slot());\n            if let Some(p) = self.sides[s].active[position] {\n                return Some((s, p));",
+  "new": "        if false\n            && let Some(hit) = self.st(side, user).last_foe_hit()\n        {\n            let (s, position) = slot_from_code(hit.slot());\n            if let Some(p) = self.sides[s].active[position] {\n                return Some((s, p));"
+ },
+ {
+  "name": "residual-rank",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "        sort_by_key_once(&mut handlers, |h| self.residual_rank(&h.effect));\n",
+  "new": ""
+ },
+ {
+  "name": "failroleplay",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "\n                        || ability_flag(self.dex(), theirs, \"failroleplay\")",
+  "new": ""
+ },
+ {
+  "name": "noentrain",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "\n                        || ability_flag(self.dex(), own, \"noentrain\")",
+  "new": ""
+ },
+ {
+  "name": "failskillswap-own",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            || ability_flag(self.dex(), own, \"failskillswap\")\n",
+  "new": ""
+ },
+ {
+  "name": "failskillswap-theirs",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            || ability_flag(self.dex(), theirs, \"failskillswap\")\n",
+  "new": ""
+ },
+ {
+  "name": "swap-start-order",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        self.ability_start_any_hp(target.0, target.1);\n            self.ability_start_any_hp(source.0, source.1);",
+  "new": "        self.ability_start_any_hp(source.0, source.1);\n        self.ability_start_any_hp(target.0, target.1);"
+ },
+ {
+  "name": "called-last-slot",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                .map_or(CALLED, |i| i as u8)",
+  "new": "                .map_or(CALLED, |_| CALLED)"
+ },
+ {
+  "name": "encore-charge",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "            Some(\n                Script::ChillyReception\n                    | Script::FocusPunch\n                    | Script::BeakBlast\n                    | Script::ShellTrap\n            )",
+  "new": "            Some(\n                Script::Uproar\n                    | Script::ShellTrap\n            )"
+ },
+ {
+  "name": "encore-before",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "        let gen4_focus = script == Some(Script::FocusPunch) && self.rules.generation <= 4;\n        // (Gens 1-2's Counter and Mirror Coat have no beforeTurnCallback: data/mods/gen2/moves.ts.)\n        let counter = script == Some(Script::Counter) && self.rules.generation >= 3;\n        let before = (counter || script == Some(Script::Pursuit) || gen4_focus).then(|| {",
+  "new": "        let gen4_focus = script == Some(Script::FocusPunch) && self.rules.generation <= 4;\n        // (Gens 1-2's Counter and Mirror Coat have no beforeTurnCallback: data/mods/gen2/moves.ts.)\n        let counter = script == Some(Script::Uproar) && self.rules.generation >= 3;\n        let before = (counter || script == Some(Script::Pursuit) || gen4_focus).then(|| {"
+ }
+]

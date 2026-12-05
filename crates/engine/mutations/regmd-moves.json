@@ -1,0 +1,75 @@
+[
+ {
+  "name": "regmd-crush-grip-top",
+  "file": "src/turn/damage.rs",
+  "old": "                let top = if data.script == Script::CrushGrip {\n                    120",
+  "new": "                let top = if data.script == Script::CrushGrip {\n                    100"
+ },
+ {
+  "name": "regmd-dragon-energy-eruption",
+  "file": "src/dex.rs",
+  "old": "\"eruption\" | \"waterspout\" | \"dragonenergy\" => Script::Eruption",
+  "new": "\"eruption\" | \"waterspout\" => Script::Eruption"
+ },
+ {
+  "name": "regmd-conversion-has-type",
+  "file": "src/turn/hit.rs",
+  "old": "                    !self.types(s, p).contains(&t) && {\n                        self.set_types(s, p, &[t]);",
+  "new": "                    {\n                        self.set_types(s, p, &[t]);"
+ },
+ {
+  "name": "regmd-conversion-first-move",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": ".moves_of(s, p)[0]",
+  "new": ".moves_of(s, p)[1]"
+ },
+ {
+  "name": "regmd-conversion2-own-types",
+  "file": "src/turn/hit.rs",
+  "old": "                            !own.contains(&t)\n                                && (chart",
+  "new": "                            (chart"
+ },
+ {
+  "name": "regmd-conversion2-resists",
+  "file": "src/turn/hit.rs",
+  "old": "chart.effectiveness(a, &[t]) < 0 ||",
+  "new": "chart.effectiveness(a, &[t]) <= 0 ||"
+ },
+ {
+  "name": "regmd-conversion2-draw",
+  "file": "src/turn/hit.rs",
+  "old": "let t = resisting[self.rng.sample(resisting.len())];",
+  "new": "let t = resisting[0];"
+ },
+ {
+  "name": "regmd-conversion2-last-type",
+  "file": "src/turn/moves.rs",
+  "old": "self.st_mut(side, user).last_used_type = used_type;",
+  "new": "self.st_mut(side, user).last_used_type = 0;"
+ },
+ {
+  "name": "regmd-doodle-failroleplay",
+  "file": "src/turn/hit.rs",
+  "old": "if !ability_flag(theirs, \"failroleplay\") {",
+  "new": "if true {"
+ },
+ {
+  "name": "regmd-doodle-not-fail",
+  "file": "src/turn/hit.rs",
+  "old": "                not_fail = !success;\n                did = Some(true);",
+  "new": "                not_fail = false;\n                did = Some(success);"
+ },
+ {
+  "name": "regmd-doodle-same-ability",
+  "file": "src/turn/hit.rs",
+  "old": "                        if own == theirs\n                            || ability_flag(own, \"cantsuppress\")",
+  "new": "                        if ability_flag(own, \"cantsuppress\")",
+  "note": "Setting an ability the Pok\u00e9mon already has changes nothing a scenario sees (a Speed Boost restart has no effect), and the NOT_FAIL result it would flip is not observable beside the success result: Stomping Tantrum reads both as no failure."
+ },
+ {
+  "name": "regmd-doodle-ally",
+  "file": "src/turn/hit.rs",
+  "old": "for ally in self.live_actives(side) {\n                        let own",
+  "new": "for ally in [(side, user)] {\n                        let own"
+ }
+]

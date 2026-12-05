@@ -1,0 +1,55 @@
+[
+ {
+  "name": "plate-stays",
+  "old": "            _ if self.effect != ItemEffect::Other && self.extra.contains_key(\"onPlate\") => {\n                Some(\"Arceus\")\n            }\n",
+  "new": ""
+ },
+ {
+  "name": "origin-stays",
+  "old": "            \"adamantcrystal\" => Some(\"Dialga\"),\n",
+  "new": ""
+ },
+ {
+  "name": "species-boost-gate",
+  "file": "crates/engine-all/src/dex.rs",
+  "old": "        species.contains(&base.base_species.as_str()) && t.is_some_and(|t| types.contains(&t))",
+  "new": "        t.is_some_and(|t| types.contains(&t))"
+ },
+ {
+  "name": "species-boost-types",
+  "old": "            SpeciesItem::Dialga => (&[\"Dialga\"], [Type::Steel, Type::Dragon]),",
+  "new": "            SpeciesItem::Dialga => (&[\"Dialga\"], [Type::Fire, Type::Dragon]),"
+ },
+ {
+  "name": "crowned-pp",
+  "old": "                            self.mon_mut(side, p).pp[slot] = new.max_pp[slot];\n",
+  "new": ""
+ },
+ {
+  "name": "crowned-start",
+  "old": "            self.sheet = started;\n",
+  "new": ""
+ },
+ {
+  "name": "sword-once",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            Ability::IntrepidSword\n                if self.rules.generation <= 8 || !self.mon(side, pokemon).sword_boost() =>",
+  "new": "            Ability::IntrepidSword =>"
+ },
+ {
+  "name": "gluttony-switch-in",
+  "old": "        | Ability::Gluttony\n        | Ability::IntrepidSword",
+  "new": "        | Ability::IntrepidSword"
+ },
+ {
+  "name": "plate-not-z",
+  "old": "                            if !i.extra.contains_key(\"zMove\")\n                                && let Some(t)",
+  "new": "                            if let Some(t)",
+  "note": "Caught by the unit test dex::tests::items_with_no_battle_effect_are_inert (Darkinium Z must stay ItemEffect::Other); mutate.py runs only the scenario tests, and a scenario cannot hold an unsupported item."
+ },
+ {
+  "name": "plate-kept-from-taker",
+  "old": "            || !knock_off && source != (side, pokemon) && self.item_kept_from(item, source)\n",
+  "new": "\n"
+ }
+]

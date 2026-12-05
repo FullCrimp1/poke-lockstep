@@ -1,0 +1,74 @@
+[
+ {
+  "name": "resist-gather",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "        if let ItemEffect::Berry(Berry::Resist(t)) = self.held_item(target.0, target.1) {",
+  "new": "        if let ItemEffect::Berry(Berry::Resist(t)) = self.item(target.0, target.1) {"
+ },
+ {
+  "name": "resist-ignored-item",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "            let applies = self.item(target.0, target.1) == ItemEffect::Berry(Berry::Resist(t))\n                && move_type == Some(t)",
+  "new": "            let applies = move_type == Some(t)"
+ },
+ {
+  "name": "resist-type",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                && move_type == Some(t)\n                && (t == Type::Normal",
+  "new": "                && move_type.is_some()\n                && (t == Type::Normal"
+ },
+ {
+  "name": "resist-chilan",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                && (t == Type::Normal || effectiveness > 0)",
+  "new": "                && effectiveness > 0"
+ },
+ {
+  "name": "resist-super-effective",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                && (t == Type::Normal || effectiveness > 0)",
+  "new": "                && (t == Type::Normal || effectiveness >= 0)"
+ },
+ {
+  "name": "resist-substitute",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                && (defender.volatiles.substitute == 0 || self.bypasses_sub(side, user, data));",
+  "new": "                ;"
+ },
+ {
+  "name": "resist-infiltrator",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "(defender.volatiles.substitute == 0 || self.bypasses_sub(side, user, data));",
+  "new": "(defender.volatiles.substitute == 0 || data.flags.has(\"bypasssub\"));"
+ },
+ {
+  "name": "resist-bypasssub",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "(defender.volatiles.substitute == 0 || self.bypasses_sub(side, user, data));",
+  "new": "(defender.volatiles.substitute == 0\n                    || self.infiltrator & !Battle::BYPASS_SUB == pokemon_code(side, user));"
+ },
+ {
+  "name": "resist-half",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                ResistBerry if self.eat_item(target.0, target.1, false) => calc::MOD_0_5,",
+  "new": "                ResistBerry if self.eat_item(target.0, target.1, false) => calc::MOD_0_75,"
+ },
+ {
+  "name": "resist-unnerve",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                ResistBerry if self.eat_item(target.0, target.1, false) => calc::MOD_0_5,",
+  "new": "                ResistBerry if self.eat_item(target.0, target.1, true) => calc::MOD_0_5,"
+ },
+ {
+  "name": "resist-sub-order",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "            handlers.push(self.handler(target, 0, sub_order::ITEM, effect));",
+  "new": "            handlers.push(self.handler(target, 0, sub_order::ABILITY, effect));"
+ },
+ {
+  "name": "resist-update",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "            Berry::Resist(_) => false,",
+  "new": "            Berry::Resist(_) => true,"
+ }
+]

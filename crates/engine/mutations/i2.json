@@ -1,0 +1,225 @@
+[
+ {
+  "name": "lefto-off",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                        self.heal(s, p, (max_hp / 16).max(1));\n                    }\n                    true",
+  "new": "                    }\n                    true"
+ },
+ {
+  "name": "lefto-order",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                    handlers.push(Handler {\n                        order: 5,\n                        priority: 0,\n                        speed,\n                        sub_order: 4,",
+  "new": "                    handlers.push(Handler {\n                        order: 9,\n                        priority: 0,\n                        speed,\n                        sub_order: 4,"
+ },
+ {
+  "name": "lefto-magicroom",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                    if self.item(s, p) == ItemEffect::Leftovers {",
+  "new": "                    if self.held_item(s, p) == ItemEffect::Leftovers {"
+ },
+ {
+  "name": "lefto-gather-suppressed",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                if held == ItemEffect::Leftovers {\n                    handlers.push",
+  "new": "                if self.item(side, pokemon) == ItemEffect::Leftovers {\n                    handlers.push"
+ },
+ {
+  "name": "shellbell-off",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                self.heal(side, user, (total / 8).max(1));",
+  "new": "                let _ = total;"
+ },
+ {
+  "name": "shellbell-6",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                self.heal(side, user, (total / 8).max(1));",
+  "new": "                self.heal(side, user, (total / 6).max(1));"
+ },
+ {
+  "name": "bigroot-off",
+  "file": "crates/engine/src/turn/hp.rs",
+  "old": "        calc::modify(amount, 5324)",
+  "new": "        amount"
+ },
+ {
+  "name": "bigroot-seed",
+  "file": "crates/engine/src/turn/hp.rs",
+  "old": "        let amount = self.big_root(side, pokemon, amount);\n        self.heal(side, pokemon, amount)\n    }",
+  "new": "        self.heal(side, pokemon, amount)\n    }"
+ },
+ {
+  "name": "bigroot-ingrain",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                let amount = self.big_root(side, pokemon, (max_hp / 16).max(1));",
+  "new": "                let amount = (max_hp / 16).max(1);"
+ },
+ {
+  "name": "band-off",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "            let banded = self.item(source.0, source.1) == ItemEffect::BindingBand;",
+  "new": "            let banded = false;"
+ },
+ {
+  "name": "band-6",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                    6\n                } else {\n                    8\n                };",
+  "new": "                    8\n                } else {\n                    8\n                };"
+ },
+ {
+  "name": "sitrus-threshold",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "            Berry::Sitrus | Berry::Oran => 2 * u32::from(mon.hp) <= u32::from(mon.max_hp()),",
+  "new": "            Berry::Sitrus | Berry::Oran => 4 * u32::from(mon.hp) <= u32::from(mon.max_hp()),"
+ },
+ {
+  "name": "sitrus-heal",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "                self.heal(side, pokemon, (max_hp / 4).max(1) * ripen);",
+  "new": "                self.heal(side, pokemon, (max_hp / 3).max(1) * ripen);"
+ },
+ {
+  "name": "oran-heal",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "                self.heal(side, pokemon, 10 * ripen);",
+  "new": "                self.heal(side, pokemon, 20 * ripen);"
+ },
+ {
+  "name": "healblock-tryeat",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "        if healing && self.st(side, pokemon).volatiles.locks.heal_block() > 0 {",
+  "new": "        if healing && false {"
+ },
+ {
+  "name": "update-off",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                && self.berry_condition(side, pokemon, berry)\n            {\n                self.eat_item(side, pokemon, false);",
+  "new": "                && false\n            {\n                self.eat_item(side, pokemon, false);"
+ },
+ {
+  "name": "update-magicroom",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "            if let ItemEffect::Berry(berry) = self.item(side, pokemon)\n                && self.berry_condition",
+  "new": "            if let ItemEffect::Berry(berry) = self.held_item(side, pokemon)\n                && self.berry_condition"
+ },
+ {
+  "name": "lum-afterset",
+  "file": "crates/engine/src/turn/status.rs",
+  "old": "        if self.item(side, pokemon) == ItemEffect::Berry(Berry::Lum) {\n            self.eat_item(side, pokemon, false);",
+  "new": "        if false {\n            self.eat_item(side, pokemon, false);",
+  "note": "equivalent in practice: the next Update eats the Lum Berry before anything reads the status (Unnerve, priority 1, always starts before hazards)"
+ },
+ {
+  "name": "lum-confusion",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "                self.clear_status(side, pokemon);\n                self.st_mut(side, pokemon).volatiles.confusion = 0;\n            }",
+  "new": "                self.clear_status(side, pokemon);\n            }"
+ },
+ {
+  "name": "persim",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "            Berry::Persim => self.st_mut(side, pokemon).volatiles.confusion = 0,",
+  "new": "            Berry::Persim => {}"
+ },
+ {
+  "name": "aspear",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "            Berry::Aspear => mon.status == Status::Freeze,",
+  "new": "            Berry::Aspear => false,"
+ },
+ {
+  "name": "pecha",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "            Berry::Pecha => matches!(mon.status, Status::Poison | Status::Toxic),",
+  "new": "            Berry::Pecha => mon.status == Status::Poison,"
+ },
+ {
+  "name": "leppa-amount",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "                    *pp = (*pp + 10 * ripen as u8).min(max);",
+  "new": "                    *pp = (*pp + 5 * ripen as u8).min(max);"
+ },
+ {
+  "name": "leppa-cap",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "                    *pp = (*pp + 10 * ripen as u8).min(max);",
+  "new": "                    *pp += 10 * ripen as u8;"
+ },
+ {
+  "name": "bugbite-off",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            if data.script == Script::ItemNoop\n                && self.mon(side, user).hp > 0",
+  "new": "            if data.script == Script::ItemNoop\n                && false"
+ },
+ {
+  "name": "bugbite-noeat",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                self.berry_eaten(side, user, berry);\n                self.eat_item_event(side, user, item, EatEffect::Stolen);",
+  "new": "                let _ = berry;\n                self.eat_item_event(side, user, item, EatEffect::Stolen);"
+ },
+ {
+  "name": "fling-berry",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                self.berry_eaten(s, p, berry);\n                self.eat_item_event(s, p, item, EatEffect::Own);",
+  "new": "                let _ = berry;\n                self.eat_item_event(s, p, item, EatEffect::Own);"
+ },
+ {
+  "name": "fling-ate",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                self.eat_item_event(s, p, item, EatEffect::Own);\n                self.mon_mut(s, p).set_ate_berry();",
+  "new": "                self.eat_item_event(s, p, item, EatEffect::Own);"
+ },
+ {
+  "name": "teatime-invuln",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                                    && !self.misses_invulnerable(side, user, data, (s, p))\n",
+  "new": ""
+ },
+ {
+  "name": "teatime-force",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                        for (s, p) in eaters {\n                            self.eat_item(s, p, true);",
+  "new": "                        for (s, p) in eaters {\n                            self.eat_item(s, p, false);"
+ },
+ {
+  "name": "teatime-none",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                        if eaters.is_empty() {\n                            neither = true;\n                        }",
+  "new": "                        if eaters.is_empty() {\n                            ok = false;\n                        }"
+ },
+ {
+  "name": "stuffcheeks-force",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                self.eat_item(s, p, true);\n                did = Some(true);",
+  "new": "                self.eat_item(s, p, false);\n                did = Some(true);"
+ },
+ {
+  "name": "stuffcheeks-needs",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    matches!(self.held_item(side, user), ItemEffect::Berry(_))",
+  "new": "                    true"
+ },
+ {
+  "name": "belch-ate",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    self.mon(side, user).ate_berry()",
+  "new": "                    true"
+ },
+ {
+  "name": "eat-sets-ate",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "        self.use_item(side, pokemon);\n        self.mon_mut(side, pokemon).set_ate_berry();",
+  "new": "        self.use_item(side, pokemon);"
+ },
+ {
+  "name": "bugbite-ate",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                self.eat_item_event(side, user, item, EatEffect::Stolen);\n                self.mon_mut(side, user).set_ate_berry();",
+  "new": "                self.eat_item_event(side, user, item, EatEffect::Stolen);"
+ },
+ {
+  "name": "eaten-magicroom",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "    pub(super) fn berry_eaten(&mut self, side: usize, pokemon: u8, berry: Berry) {\n        if self.ignoring_item(side, pokemon) {",
+  "new": "    pub(super) fn berry_eaten(&mut self, side: usize, pokemon: u8, berry: Berry) {\n        if self.has_ability(side, pokemon, Ability::Klutz) {"
+ }
+]

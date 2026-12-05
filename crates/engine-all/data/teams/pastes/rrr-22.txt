@@ -1,0 +1,60 @@
+Arbok (F) @ Poison Barb  
+Ability: Intimidate  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Adamant Nature  
+- Gunk Shot  
+- Haze  
+- Psychic Fangs  
+- Toxic  
+
+Hydrapple (F) @ Rocky Helmet  
+Ability: Sticky Hold  
+Level: 50  
+EVs: 2 Def / 32 SpA / 32 Spe  
+Modest Nature  
+- Fickle Beam  
+- Recover  
+- Energy Ball  
+- Yawn  
+
+Crabominable (M) @ Crabominite  
+Ability: Hyper Cutter  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Brave Nature  
+- Close Combat  
+- Ice Punch  
+- Earthquake  
+- Avalanche  
+
+Avalugg (M) @ Leftovers  
+Ability: Sturdy  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Naive Nature  
+- Icicle Spear  
+- Rock Tomb  
+- Ice Spinner  
+- Body Press  
+
+Hatterene (F) @ Twisted Spoon  
+Ability: Magic Bounce  
+Level: 50  
+EVs: 32 SpA / 2 SpD / 32 Spe  
+Modest Nature  
+- Psychic  
+- Expanding Force  
+- Psychic Terrain  
+- Psyshock  
+
+Dragonite (M) @ Yache Berry  
+Ability: Multiscale  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 SpA  
+Naughty Nature  
+- Dragon Rush  
+- Ice Punch  
+- Icy Wind  
+- Stomping Tantrum  
+

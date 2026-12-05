@@ -1,0 +1,60 @@
+Reuniclus (M) @ Life Orb  
+Ability: Regenerator  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 Spe  
+Lax Nature  
+- Psychic  
+- Recover  
+- Future Sight  
+- Psyshock  
+
+Grimmsnarl (M) @ White Herb  
+Ability: Pickpocket  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 SpD  
+Relaxed Nature  
+- Spirit Break  
+- Play Rough  
+- Light Screen  
+- Superpower  
+
+Politoed (F) @ Damp Rock  
+Ability: Drizzle  
+Level: 50  
+EVs: 32 SpA / 2 SpD / 32 Spe  
+Mild Nature  
+- Weather Ball  
+- Icy Wind  
+- Muddy Water  
+- Ice Beam  
+
+Polteageist @ Spell Tag  
+Ability: Weak Armor  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 SpD  
+Mild Nature  
+- Shadow Ball  
+- Pain Split  
+- Will-O-Wisp  
+- Hex  
+
+Annihilape (F) @ Sitrus Berry  
+Ability: Defiant  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Spe  
+Naughty Nature  
+- Rage Fist  
+- Focus Punch  
+- Stone Edge  
+- Acrobatics  
+
+Blaziken (M) @ Blazikenite  
+Ability: Speed Boost  
+Level: 50  
+EVs: 32 Atk / 2 SpD / 32 Spe  
+Lonely Nature  
+- Close Combat  
+- Poison Jab  
+- Low Kick  
+- Swords Dance  
+

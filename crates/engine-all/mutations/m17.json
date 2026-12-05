@@ -1,0 +1,194 @@
+[
+ {
+  "name": "no-charge",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    if !at_once {\n                        let duration",
+  "new": "                    if false {\n                        let duration"
+ },
+ {
+  "name": "solar-sun",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    let at_once = matches!(data.id.as_str(), \"solarbeam\" | \"solarblade\")\n                        && weather == Weather::Sun",
+  "new": "                    let at_once = matches!(data.id.as_str(), \"solarbeam\" | \"solarblade\")\n                        && weather == Weather::Rain"
+ },
+ {
+  "name": "electro-rain",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        || data.id == \"electroshot\" && weather == Weather::Rain;",
+  "new": "                        || false;"
+ },
+ {
+  "name": "charge-boost",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    if matches!(data.id.as_str(), \"electroshot\" | \"meteorbeam\" | \"skullbash\") {",
+  "new": "                    if matches!(data.id.as_str(), \"electroshot\"  | \"skullbash\") {"
+ },
+ {
+  "name": "lock-target",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "                            (slot, charging.target())",
+  "new": "                            (slot, 0)"
+ },
+ {
+  "name": "abort-keeps",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if !can_move {\n            self.st_mut(side, user).volatiles.charging = Default::default();\n        }",
+  "new": "        if false {\n            self.st_mut(side, user).volatiles.charging = Default::default();\n        }"
+ },
+ {
+  "name": "invuln-off",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            targets.retain(|&t| !self.misses_invulnerable(side, user, data, t));",
+  "new": "            targets.retain(|&t| true || !self.misses_invulnerable(side, user, data, t));"
+ },
+ {
+  "name": "thunder-miss",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        const IN_THE_AIR: [&str; 7] = [\n            \"gust\",\n            \"twister\",\n            \"skyuppercut\",\n            \"thunder\",\n",
+  "new": "        const IN_THE_AIR: [&str; 6] = [\n            \"gust\",\n            \"twister\",\n            \"skyuppercut\",\n"
+ },
+ {
+  "name": "eq-dig",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Some(\"dig\") => &[\"earthquake\", \"magnitude\"],",
+  "new": "            Some(\"dig\") => &[ \"magnitude\"],"
+ },
+ {
+  "name": "lockon-invuln",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            || self.locked_on(side, user, t)\n        {\n            return false;",
+  "new": "            || false\n        {\n            return false;"
+ },
+ {
+  "name": "phantom-duration",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                            \"fly\" | \"bounce\" | \"dig\" | \"dive\" | \"phantomforce\"",
+  "new": "                            \"fly\" | \"bounce\" | \"dig\" | \"dive\""
+ },
+ {
+  "name": "twoturn-duration",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        charging.set_two_turn(2);",
+  "new": "                        charging.set_two_turn(3);"
+ },
+ {
+  "name": "semi-terrain",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        self.grounded(side, pokemon) && self.semi_invulnerable(side, pokemon).is_none()",
+  "new": "        self.grounded(side, pokemon)"
+ },
+ {
+  "name": "perish-invuln",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                                if self.misses_invulnerable(side, user, data, (s, p)) {\n                                    any = true;",
+  "new": "                                if false {\n                                    any = true;"
+ },
+ {
+  "name": "fp-lost-off",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if held.has(OneTurn::FOCUS_PUNCH) && damaging {",
+  "new": "            if held.has(OneTurn::FOCUS_PUNCH) && false {"
+ },
+ {
+  "name": "fp-status-loses",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if held.has(OneTurn::FOCUS_PUNCH) && damaging {",
+  "new": "            if held.has(OneTurn::FOCUS_PUNCH) {"
+ },
+ {
+  "name": "fp-cant",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if data.script == Script::FocusPunch\n            && self.st(side, user).volatiles.lost_focus",
+  "new": "        if data.script == Script::FocusPunch\n            && false"
+ },
+ {
+  "name": "bb-after-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if data.script == Script::BeakBlast && self.slot_of(side, user).is_some() {",
+  "new": "        if false && self.slot_of(side, user).is_some() {"
+ },
+ {
+  "name": "charge-target-draw",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                        kind: ActionKind::PriorityChargeMove,\n                        target: 0,",
+  "new": "                        kind: ActionKind::PriorityChargeMove,"
+ },
+ {
+  "name": "charge-volatile",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "Script::FocusPunch => (OneTurn::FOCUS_PUNCH, \"focuspunch\"),",
+  "new": "Script::FocusPunch => (OneTurn::CHILLY_RECEPTION, \"focuspunch\"),"
+ },
+ {
+  "name": "fs-dup-ok",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                if c.future_source != 0 {\n                    break 'used true;",
+  "new": "                if false {\n                    break 'used true;"
+ },
+ {
+  "name": "fs-dup-notfail",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                break 'used generation <= 4 || generation == 5 && data.id == \"futuresight\";",
+  "new": "                break 'used true;"
+ },
+ {
+  "name": "fs-turn-early",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                let turn = self.turn + 1;\n                let c",
+  "new": "                let turn = self.turn;\n                let c"
+ },
+ {
+  "name": "fs-turn-late",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                let turn = self.turn + 1;\n                let c",
+  "new": "                let turn = self.turn + 2;\n                let c"
+ },
+ {
+  "name": "fs-fainted-hit",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if self.mon(target.0, target.1).fainted() || target == source {",
+  "new": "        if target == source {"
+ },
+ {
+  "name": "fs-self-hit",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if self.mon(target.0, target.1).fainted() || target == source {",
+  "new": "        if self.mon(target.0, target.1).fainted() {"
+ },
+ {
+  "name": "fs-invuln",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if self.misses_invulnerable(side, user, data, target)\n            || target != source",
+  "new": "        if false\n            || target != source"
+ },
+ {
+  "name": "fs-immunity",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            || move_type.is_some_and(|t| self.immune_after_negation(t, target))\n",
+  "new": ""
+ },
+ {
+  "name": "fs-residual-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    (c.future_source != 0, 3, ResidualEffect::FutureSight),",
+  "new": "                    (c.future_source != 0, 5, ResidualEffect::FutureSight),"
+ },
+ {
+  "name": "instruct-fp",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                if one_turn.has(OneTurn::FOCUS_PUNCH)\n                    || one_turn.has(OneTurn::BEAK_BLAST)\n                    || one_turn.has(OneTurn::SHELL_TRAP)\n                {",
+  "new": "                if one_turn.has(OneTurn::BEAK_BLAST)\n                    || one_turn.has(OneTurn::SHELL_TRAP)\n                {"
+ },
+ {
+  "name": "instruct-bb",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                if one_turn.has(OneTurn::FOCUS_PUNCH)\n                    || one_turn.has(OneTurn::BEAK_BLAST)\n                    || one_turn.has(OneTurn::SHELL_TRAP)\n                {",
+  "new": "                if one_turn.has(OneTurn::FOCUS_PUNCH)\n                    \n                    || one_turn.has(OneTurn::SHELL_TRAP)\n                {"
+ },
+ {
+  "name": "fs-fainted-ally",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "if !open(self, targets[0]) && !data.flags.has(\"futuremove\") {",
+  "new": "if !open(self, targets[0]) {"
+ }
+]

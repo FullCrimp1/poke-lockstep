@@ -1,0 +1,351 @@
+[
+ {
+  "name": "iron-barbs-contact",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "Ability::RoughSkin | Ability::IronBarbs if contact && user_hp =>",
+  "new": "Ability::RoughSkin | Ability::IronBarbs if user_hp =>"
+ },
+ {
+  "name": "iron-barbs-order",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                Ability::RoughSkin | Ability::IronBarbs if contact && user_hp => {\n                    self.deal_damage(side, user, (max_hp / 8).max(1));",
+  "new": "                Ability::RoughSkin | Ability::IronBarbs if contact && user_hp => {\n                    self.deal_damage(side, user, (max_hp / 6).max(1));"
+ },
+ {
+  "name": "wind-power-flag",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "Ability::WindPower if data.flags.has(\"wind\") =>",
+  "new": "Ability::WindPower if !data.flags.has(\"wind\") =>"
+ },
+ {
+  "name": "tangling-hair-contact",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "Ability::Gooey | Ability::TanglingHair if contact =>",
+  "new": "Ability::Gooey | Ability::TanglingHair if !contact =>"
+ },
+ {
+  "name": "water-compaction-type",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "Ability::WaterCompaction if move_type == Some(Type::Water) =>",
+  "new": "Ability::WaterCompaction if move_type == Some(Type::Fire) =>"
+ },
+ {
+  "name": "water-compaction-amount",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "self.boost((s, p), &raise(1, 2), attacker);",
+  "new": "self.boost((s, p), &raise(1, 1), attacker);"
+ },
+ {
+  "name": "steam-engine-types",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "Ability::SteamEngine if matches!(move_type, Some(Type::Water | Type::Fire)) =>",
+  "new": "Ability::SteamEngine if matches!(move_type, Some(Type::Water)) =>"
+ },
+ {
+  "name": "steam-engine-amount",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "self.boost((s, p), &raise(4, 6), attacker);",
+  "new": "self.boost((s, p), &raise(4, 2), attacker);"
+ },
+ {
+  "name": "cotton-down-holder",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                            && (side, q) != (s, p)\n",
+  "new": "                            && (side, q) != (9, 9)\n"
+ },
+ {
+  "name": "cotton-down-amount",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "self.boost(other, &raise(4, -1), (s, p));",
+  "new": "self.boost(other, &raise(4, -2), (s, p));"
+ },
+ {
+  "name": "perish-body-contact",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::PerishBody\n                if contact\n",
+  "new": "            Ability::PerishBody\n                if !contact\n"
+ },
+ {
+  "name": "perish-body-attacker-has-it",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                        .perish_song()\n                        == 0 =>",
+  "new": "                        .perish_song()\n                        < 9 =>"
+ },
+ {
+  "name": "lingering-aroma-gives-itself",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "self.set_ability_event(attacker, ability);",
+  "new": "self.set_ability_event(attacker, Ability::Mummy);"
+ },
+ {
+  "name": "lingering-aroma-cantsuppress",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    && self.st(attacker.0, attacker.1).ability != ability\n                    && !ability_flag(",
+  "new": "                    && self.st(attacker.0, attacker.1).ability != ability\n                    && ability == Ability::Mummy\n                    && !ability_flag("
+ },
+ {
+  "name": "toxic-chain-chance",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                && self.rng.chance(3, 10)\n            {\n                self.try_set_status((s, p), Status::Toxic, (side, user));",
+  "new": "                && self.rng.chance(6, 10)\n            {\n                self.try_set_status((s, p), Status::Toxic, (side, user));"
+ },
+ {
+  "name": "toxic-chain-status",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "self.try_set_status((s, p), Status::Toxic, (side, user));",
+  "new": "self.try_set_status((s, p), Status::Poison, (side, user));"
+ },
+ {
+  "name": "toxic-chain-shield-dust",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if toxic_chain\n                && !suppressed\n                && !self.has_ability(s, p, Ability::ShieldDust)",
+  "new": "            if toxic_chain\n                && !suppressed"
+ },
+ {
+  "name": "toxic-chain-covert-cloak",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                && !self.has_ability(s, p, Ability::ShieldDust)\n                && self.item(s, p) != ItemEffect::CovertCloak\n                && self.rng.chance(3, 10)\n            {\n                self.try_set_status((s, p), Status::Toxic",
+  "new": "                && !self.has_ability(s, p, Ability::ShieldDust)\n                && self.rng.chance(3, 10)\n            {\n                self.try_set_status((s, p), Status::Toxic"
+ },
+ {
+  "name": "wonder-guard-neutral",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "(self.run_effectiveness(data, move_type, (s, p)) <= 0",
+  "new": "(self.run_effectiveness(data, move_type, (s, p)) < 0"
+ },
+ {
+  "name": "wonder-guard-status",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                data.category != Category::Status\n                    && data.id != \"struggle\"",
+  "new": "                data.id != \"struggle\""
+ },
+ {
+  "name": "wonder-guard-immunity",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "|| !self.run_immunity(side, user, data, move_type, (s, p)))",
+  "new": "|| false)",
+  "note": "unobservable: a move that is super effective on the holder yet cannot hit its type (a Ground move at an Air Balloon holder) fails at TryHit or at hitStepTypeImmunity just after, which nothing in between tells apart"
+ },
+ {
+  "name": "wind-rider-stat",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            (Ability::WindRider, _) if data.flags.has(\"wind\") => {\n                boost(self, 0);",
+  "new": "            (Ability::WindRider, _) if data.flags.has(\"wind\") => {\n                boost(self, 4);"
+ },
+ {
+  "name": "wind-rider-flag",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "(Ability::WindRider, _) if data.flags.has(\"wind\") =>",
+  "new": "(Ability::WindRider, _) if !data.flags.has(\"wind\") =>"
+ },
+ {
+  "name": "well-baked-body-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "(Ability::WellBakedBody, Some(Type::Fire)) =>",
+  "new": "(Ability::WellBakedBody, Some(Type::Water)) =>"
+ },
+ {
+  "name": "well-baked-body-amount",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                let mut boosts = [0; 7];\n                boosts[1] = 2;\n                self.boost((s, p), &boosts, (side, user));",
+  "new": "                let mut boosts = [0; 7];\n                boosts[1] = 1;\n                self.boost((s, p), &boosts, (side, user));"
+ },
+ {
+  "name": "tailwind-is-tailwind",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "self.side_condition_start(side, true);",
+  "new": "self.side_condition_start(side, false);"
+ },
+ {
+  "name": "screens-side-condition-start",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        if ok {\n                            self.side_condition_start(side, false);\n                        }",
+  "new": "                        if false {\n                            self.side_condition_start(side, false);\n                        }"
+ },
+ {
+  "name": "wide-guard-side-condition-start",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        if started {\n                            self.side_condition_start(side, false);\n                        }",
+  "new": "                        if !started {\n                            self.side_condition_start(side, false);\n                        }"
+ },
+ {
+  "name": "side-condition-start-tie",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        if handlers.is_empty() {\n            return;\n        }\n        self.sort_handlers(&mut handlers);\n        if !tailwind {",
+  "new": "        if handlers.is_empty() {\n            return;\n        }\n        if !tailwind {"
+ },
+ {
+  "name": "hazard-new-only",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        if new {\n            self.side_condition_start(side, false);",
+  "new": "        if added {\n            self.side_condition_start(side, false);"
+ },
+ {
+  "name": "wind-power-tailwind",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "                Ability::WindPower => {\n                    self.add_volatile_from(holder, \"charge\", holder, \"windpower\");",
+  "new": "                Ability::WindPower if false => {\n                    self.add_volatile_from(holder, \"charge\", holder, \"windpower\");"
+ },
+ {
+  "name": "wind-rider-tailwind",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": " Ability::WindRider =>\n                {\n                    let mut boosts = [0; 7];\n                    boosts[0] = 1;",
+  "new": " Ability::WindRider =>\n                {\n                    let mut boosts = [0; 7];\n                    boosts[0] = 0;"
+ },
+ {
+  "name": "wind-rider-start",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "Ability::WindRider if self.sides[side].tailwind > 0 =>",
+  "new": "Ability::WindRider if self.sides[side].tailwind == 0 =>"
+ },
+ {
+  "name": "as-one-switch-in",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "Ability::Unnerve | Ability::AsOneGlastrier | Ability::AsOneSpectrier => Some(1),",
+  "new": "Ability::Unnerve => Some(1),"
+ },
+ {
+  "name": "as-one-unnerves",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        Ability::Unnerve | Ability::AsOneGlastrier | Ability::AsOneSpectrier\n    )",
+  "new": "        Ability::Unnerve\n    )"
+ },
+ {
+  "name": "grim-neigh-stat",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "Ability::GrimNeigh | Ability::AsOneSpectrier => Some(2),",
+  "new": "Ability::GrimNeigh | Ability::AsOneSpectrier => Some(0),"
+ },
+ {
+  "name": "chilling-neigh-stat",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "Ability::Moxie | Ability::ChillingNeigh | Ability::AsOneGlastrier => Some(0),",
+  "new": "Ability::Moxie | Ability::ChillingNeigh | Ability::AsOneGlastrier => Some(1),"
+ },
+ {
+  "name": "beast-boost-best-stat",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "Ability::BeastBoost => Some(self.best_unboosted_stat(s, p)),",
+  "new": "Ability::BeastBoost => Some(0),"
+ },
+ {
+  "name": "soul-heart-last-foe",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": " || s != side && self.pokemon_left(side) <= 1",
+  "new": " || s != side && self.pokemon_left(side) < 1"
+ },
+ {
+  "name": "soul-heart-tie",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        if handlers.is_empty() {\n            return;\n        }\n        self.sort_handlers(&mut handlers);\n        for h in handlers {\n            let (s, p) = h.effect;",
+  "new": "        if handlers.is_empty() {\n            return;\n        }\n        for h in handlers {\n            let (s, p) = h.effect;"
+ },
+ {
+  "name": "soul-heart-stat",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            let mut boosts = [0; 7];\n            boosts[2] = 1;\n            self.boost((s, p), &boosts, (s, p));\n        }\n    }",
+  "new": "            let mut boosts = [0; 7];\n            boosts[0] = 1;\n            self.boost((s, p), &boosts, (s, p));\n        }\n    }"
+ },
+ {
+  "name": "mycelium-might-fraction",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "Ability::MyceliumMight if status_move =>",
+  "new": "Ability::MyceliumMight if !status_move =>"
+ },
+ {
+  "name": "mycelium-might-quick-claw",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                            !action.has(Action::FRACTION_UP)\n                                && !mycelium_status\n                                && self.rng.chance(1, 5)",
+  "new": "                            !action.has(Action::FRACTION_UP)\n                                && self.rng.chance(1, 5)"
+ },
+ {
+  "name": "mycelium-might-ignores-abilities",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                && data.category == Category::Status\n                || data.effects.ignore_ability && caller_slot.is_none()",
+  "new": "                && data.category != Category::Status\n                || data.effects.ignore_ability && caller_slot.is_none()"
+ },
+ {
+  "name": "color-change-status-moves",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if data.category == Category::Status || self.types(t.0, t.1).contains(&move_type)",
+  "new": "        if  self.types(t.0, t.1).contains(&move_type)"
+ },
+ {
+  "name": "color-change-has-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if data.category == Category::Status || self.types(t.0, t.1).contains(&move_type) {",
+  "new": "        if data.category == Category::Status {"
+ },
+ {
+  "name": "color-change-curse-glitch",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                action.target = -1;\n",
+  "new": "                action.target = 1;\n"
+ },
+ {
+  "name": "anger-shell-dragon-darts",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "let dealt = if self.move_multihit && (anger_shell || !damage.smart) {",
+  "new": "let dealt = if self.move_multihit && !damage.smart {"
+ },
+ {
+  "name": "anger-shell-boosts",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "[1, -1, 1, -1, 1, 0, 0]",
+  "new": "[1, 0, 1, 0, 1, 0, 0]"
+ },
+ {
+  "name": "anger-shell-sitrus-waits",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            && matches!(\n                self.ability(side, pokemon),\n                Ability::Berserk | Ability::AngerShell\n            )\n            && self.st(side, pokemon).ability_state != 0",
+  "new": "            && matches!(self.ability(side, pokemon), Ability::Berserk)\n            && self.st(side, pokemon).ability_state != 0"
+ },
+ {
+  "name": "anger-shell-on-damage",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "Ability::Berserk | Ability::AngerShell => Some((0, OnDamage::Berserk)),",
+  "new": "Ability::Berserk => Some((0, OnDamage::Berserk)),"
+ },
+ {
+  "name": "wimp-out-takes-back-switches",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            if !self.champions() {\n                for side in 0..2 {",
+  "new": "            if !self.champions() && ability != Ability::WimpOut {\n                for side in 0..2 {"
+ },
+ {
+  "name": "wimp-out-switches",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "if matches!(ability, Ability::EmergencyExit | Ability::WimpOut)",
+  "new": "if matches!(ability, Ability::EmergencyExit)"
+ },
+ {
+  "name": "poison-puppeteer-not-hazard",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                        && effect == StatusEffect::Other\n                        && matches!(status, Status::Poison | Status::Toxic)",
+  "new": "                        && matches!(status, Status::Poison | Status::Toxic)"
+ },
+ {
+  "name": "poison-puppeteer-own-status",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                        && source == holder\n                        && target != holder",
+  "new": "                        && target != holder"
+ },
+ {
+  "name": "poison-puppeteer-pecharunt",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                            == \"Pecharunt\"",
+  "new": "                            != \"Pecharunt\""
+ },
+ {
+  "name": "poison-puppeteer-poison",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                        && effect == StatusEffect::Other\n                        && matches!(status, Status::Poison | Status::Toxic)",
+  "new": "                        && effect == StatusEffect::Other\n                        && matches!(status, Status::Toxic)"
+ },
+ {
+  "name": "poison-puppeteer-tie",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "        self.sort_handlers(&mut handlers);\n        for h in handlers {\n            match h.effect {\n                AfterSetStatus::Synchronize => {",
+  "new": "        for h in handlers {\n            match h.effect {\n                AfterSetStatus::Synchronize => {"
+ }
+]

@@ -1,0 +1,124 @@
+[
+ {
+  "name": "mystery-berry-struggle-slot",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        if slot == STRUGGLE {\n            let dex = self.dex();",
+  "new": "        if slot == 99 {\n            let dex = self.dex();",
+  "note": "not reached by the scenario (its held Struggle eats the berry the same way either side); seen only in gen5doublescustomgame seeded 24450 battle 16 step 33, which the fix makes match; how that Tranquill kept its berry through earlier 0-PP Struggles is not yet understood"
+ },
+ {
+  "name": "pursuit-at-switch-records-result",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                self.set_move_result(s, p, recorded);",
+  "new": "                let _ = recorded;"
+ },
+ {
+  "name": "g4-transform-copies-no-target",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        if generation <= 4 {\n            let target_mon = self.mon(s, p);",
+  "new": "        if generation <= 3 {\n            let target_mon = self.mon(s, p);"
+ },
+ {
+  "name": "disable-finds-called-move-slot",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                if gen4.is_some() && slot == CALLED {\n                    let called",
+  "new": "                if gen4.is_some() && slot == 99 {\n                    let called"
+ },
+ {
+  "name": "nightmare-ended-by-cure",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                if self.st(side, pokemon).volatiles.nightmare {\n                    self.deal_damage(side, pokemon, (max_hp / 4).max(1));",
+  "new": "                if true {\n                    self.deal_damage(side, pokemon, (max_hp / 4).max(1));"
+ },
+ {
+  "name": "imprison-skips-struggle",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "        if data.id == \"struggle\" {\n            return false;\n        }\n        let foe = 1 - side;",
+  "new": "        let foe = 1 - side;"
+ },
+ {
+  "name": "g3-counter-not-reached-at-zero",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                let reached = lost > 0 || self.rules.generation >= 4;",
+  "new": "                let reached = true;"
+ },
+ {
+  "name": "g3-counter-redirects-any-move",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "        let any_move = self.rules.generation <= 3\n",
+  "new": "        let any_move = self.rules.generation <= 0\n"
+ },
+ {
+  "name": "g3-spread-records-reached-targets",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        if !immune_break {\n                            self.record_attacked_by((side, user), data, t);\n                        }",
+  "new": "                        if !immune_break && !r.kept.is_empty() {\n                            self.record_attacked_by((side, user), data, t);\n                        }"
+ },
+ {
+  "name": "g3-future-hit-recorded",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if matches!(self.rules.generation, 3 | 4) {\n            for (&t, &sub) in kept.iter().zip(shielded.iter()) {",
+  "new": "        if matches!(self.rules.generation, 4) {\n            for (&t, &sub) in kept.iter().zip(shielded.iter()) {"
+ },
+ {
+  "name": "g1-last-move-own-field",
+  "file": "crates/engine-all/src/turn/gen1.rs",
+  "old": "                state.gen1_last_move.or(state.called_move)",
+  "new": "                state.called_move"
+ },
+ {
+  "name": "g1-disable-by-started-id",
+  "file": "crates/engine-all/src/turn/gen1.rs",
+  "old": "                    .disabled_move_id\n                    .or_else(|| self.moves_of(side, user)[usize::from(slot)]);",
+  "new": "                    .disabled_move_id\n                    .and(None)\n                    .or_else(|| self.moves_of(side, user)[usize::from(slot)]);"
+ },
+ {
+  "name": "g1-sub-fainted-persists",
+  "file": "crates/engine-all/src/turn/gen1.rs",
+  "old": "                    || self.mon(target.0, target.1).gen1_sub_fainted()\n",
+  "new": "                    || false\n"
+ },
+ {
+  "name": "g1-sub-fainted-explosion",
+  "file": "crates/engine-all/src/turn/gen1.rs",
+  "old": "        let sub_fainted = sub_fainted || self.mon(target.0, target.1).gen1_sub_fainted();",
+  "new": "        let sub_fainted = sub_fainted;",
+  "note": "needs a Metronome (or Mirror Move) Explosion at a Pokémon whose substitute broke earlier: seen in gen1challengecup 25650 battle 91, which the fix makes match; the scenario covers the same flag through the multi-hit stop (g1-sub-fainted-persists)"
+ },
+ {
+  "name": "g2-modifier-needs-whole-result",
+  "file": "crates/engine-all/src/turn/gen2.rs",
+  "old": "            && modified == modified.floor()\n",
+  "new": "            && true\n"
+ },
+ {
+  "name": "g1-second-mimic-kept",
+  "file": "crates/engine-all/src/turn/gen1.rs",
+  "old": "            if state.mimic.is_some() && state.mimic_slot != slot {\n                state.gen1_mimic2 = state.mimic;",
+  "new": "            if false {\n                state.gen1_mimic2 = state.mimic;"
+ },
+ {
+  "name": "g1-thawed-nomove",
+  "file": "crates/engine-all/src/turn/gen1.rs",
+  "old": "        if self.sides[side].gen1.selected == Gen1Selection::NO_MOVE\n            && action.move_slot < STRUGGLE",
+  "new": "        if false\n            && action.move_slot < STRUGGLE"
+ },
+ {
+  "name": "g8-disabled-max-move-by-id",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        self.st(side, user).disabled_move_id\n",
+  "new": "                        None\n"
+ },
+ {
+  "name": "disable-external-no-decrement",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                    self.active_pokemon == pokemon_code(side, pokemon) && !self.move_external;",
+  "new": "                    self.active_pokemon == pokemon_code(side, pokemon);"
+ },
+ {
+  "name": "bide-start-second-hit-fails",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if !failed && (damaging && !bide_start || did.unwrap_or(true) || not_fail) {",
+  "new": "            if !failed && (damaging || did.unwrap_or(true) || not_fail) {"
+ }
+]

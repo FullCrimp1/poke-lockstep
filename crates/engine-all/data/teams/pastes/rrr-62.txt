@@ -1,0 +1,60 @@
+Aromatisse (M) @ Mental Herb  
+Ability: Healer  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Mild Nature  
+- Moonblast  
+- Encore  
+- Trick Room  
+- Psyshock  
+
+Beartic (M) @ Lum Berry  
+Ability: Slush Rush  
+Level: 50  
+EVs: 32 Atk / 2 SpD / 32 Spe  
+Adamant Nature  
+- Icicle Crash  
+- Thrash  
+- Facade  
+- Taunt  
+
+Flareon (M) @ Charcoal  
+Ability: Guts  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Adamant Nature  
+- Flare Blitz  
+- Baby-Doll Eyes  
+- Charm  
+- Fire Fang  
+
+Pikachu (M) @ Light Ball  
+Ability: Static  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 SpD  
+Quiet Nature  
+- Thunderbolt  
+- Knock Off  
+- Grass Knot  
+- Thunder  
+
+Kleavor (F) @ Sitrus Berry  
+Ability: Swarm  
+Level: 50  
+EVs: 32 Atk / 32 SpD / 2 Spe  
+Careful Nature  
+- Stone Axe  
+- Feint  
+- Aerial Ace  
+- Acrobatics  
+
+Primarina (F) @ Zoom Lens  
+Ability: Liquid Voice  
+Level: 50  
+EVs: 2 HP / 32 Def / 32 SpA  
+Quiet Nature  
+- Sparkling Aria  
+- Sing  
+- Hydro Pump  
+- Energy Ball  
+

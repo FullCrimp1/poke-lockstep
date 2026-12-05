@@ -1,0 +1,26 @@
+# Standard spreads, fitted on tournament sets: for formes on 5%+ of RK9
+# teams whose real sets the rules miss, the closest template (32/32 with 2 in a third stat, or
+# 32 HP / 17 Def / 17 SpD) by nature class (bulky, fast, slow, other; * the rest).
+# <forme> <class> <HP/Atk/Def/SpA/SpD/Spe>   (usage, real sets)
+Rillaboom bulky 32/2/0/0/32/0
+Rillaboom other 32/32/0/0/0/2
+Gholdengo other 32/0/0/0/2/32
+Raichu-Mega-Y fast 32/0/2/0/0/32
+Archaludon bulky 32/0/2/0/32/0
+Archaludon other 32/0/0/2/32/0
+Charizard-Mega-Y other 32/0/32/0/0/2
+Basculegion other 0/32/2/0/0/32
+Indeedee-F bulky 32/0/32/0/2/0
+Pelipper other 2/0/0/32/0/32
+Floette-Mega fast 2/0/32/0/0/32
+Floette-Mega other 2/0/32/0/0/32
+Milotic other 32/0/32/2/0/0
+Sylveon other 2/0/32/32/0/0
+Staraptor-Mega fast 32/0/2/0/0/32
+Volcarona fast 32/0/2/0/0/32
+Gardevoir-Mega other 32/0/2/32/0/0
+Gengar-Mega other 32/0/0/0/2/32
+# By hand: sets the RK9 sample is too thin to fit.
+# Real Modest Mega Blastoise run some Speed (two of the three with known spreads: 14 or 15),
+# so at +2 it outspeeds a Choice Scarf Garchomp (224 against 205); the rule gave 32 HP / 32 SpA (196).
+Blastoise-Mega other 20/0/0/32/0/14

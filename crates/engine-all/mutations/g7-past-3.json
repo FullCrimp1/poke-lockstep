@@ -1,0 +1,238 @@
+[
+ {
+  "name": "pursuit-power",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            // Pursuit's: doubled on a target switching out (`beingCalledBack` or `switchFlag`).\n            Script::Pursuit if self.switching_out(target.0, target.1) => 2 * base,\n            // Natural Gift's onPrepareHit set it from the berry.",
+  "new": "            // Pursuit's: doubled on a target switching out (`beingCalledBack` or `switchFlag`).\n            Script::Pursuit if false => 2 * base,\n            // Natural Gift's onPrepareHit set it from the berry."
+ },
+ {
+  "name": "pursuit-sure-hit",
+  "old": "            let mut sure_hit = data.script == Script::Pursuit\n",
+  "new": "            let mut sure_hit = false\n"
+ },
+ {
+  "name": "pursuit-switch",
+  "old": "                self.run_pursuit_activation(side, outgoing);\n",
+  "new": ""
+ },
+ {
+  "name": "pursuit-u-turn",
+  "old": "                        self.run_pursuit_activation(s, p);\n",
+  "new": ""
+ },
+ {
+  "name": "pursuit-faint-cancels-switch",
+  "old": "        if self.called_back != 0 && self.mon(side, outgoing).hp == 0 {",
+  "new": "        if false {"
+ },
+ {
+  "name": "pursuit-destiny-bond",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            self.st_mut(side, pokemon)\n                    .volatiles\n                    .lingering\n                    .set_destiny_bond(false);",
+  "new": ""
+ },
+ {
+  "name": "pursuit-before-turn",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "        let before = (counter || script == Some(Script::Pursuit) || gen4_focus).then(|| {",
+  "new": "        let before = (counter || gen4_focus).then(|| {",
+  "note": "insert_action queues a move only for Champions' Encore (Pursuit is not in Champions); the base game's moves go through the turn's resolution (flow.rs), whose copy the other Pursuit scenarios catch."
+ },
+ {
+  "name": "mirror-move-flag",
+  "old": "                        m.flags.has(\"mirror\")\n                            && !m.is_z\n",
+  "new": "                        !m.is_z\n"
+ },
+ {
+  "name": "me-first-boost",
+  "old": "                    self.add_volatile((side, user), \"mefirst\", (side, user));",
+  "new": ""
+ },
+ {
+  "name": "me-first-status",
+  "old": "                            && m.category != Category::Status\n",
+  "new": ""
+ },
+ {
+  "name": "assist-noassist",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        if !m_data.flags.has(\"noassist\")\n                            && !m_data.is_max\n                            && !m_data.is_z",
+  "new": "                        if !m_data.is_max\n                            && !m_data.is_z"
+ },
+ {
+  "name": "assist-not-self",
+  "old": "                    if p == user {\n                        continue;",
+  "new": "                    if p == u8::MAX {\n                        continue;"
+ },
+ {
+  "name": "bestow-mega-stone",
+  "old": "                    let given = !self.item_stays_with(item, (s, p)) && self.give_item(s, p, item);",
+  "new": "                    let given = self.give_item(s, p, item);"
+ },
+ {
+  "name": "ice-ball-volatile",
+  "old": "            repeats.set_ice_ball(id == \"iceball\");",
+  "new": "            repeats.set_ice_ball(false);"
+ },
+ {
+  "name": "primal-kyogre",
+  "old": "                    (\"blueorb\", \"Kyogre\") => Some((\"Kyogre-Primal\", true)),",
+  "new": ""
+ },
+ {
+  "name": "primal-tera",
+  "old": "        mon.set_tera_lost();\n",
+  "new": ""
+ },
+ {
+  "name": "primal-orb-stays",
+  "old": "            \"blueorb\" => Some(\"Kyogre\"),",
+  "new": ""
+ },
+ {
+  "name": "primal-orb-not-ignored",
+  "old": "        if held == ItemEffect::PrimalOrb {\n            return false;",
+  "new": "        if false {\n            return false;",
+  "note": "Nothing reads ignoringItem for an orb holder: the orb has no Natural Gift or Fling data, and Primal Reversion is gathered by the held item (item() keeps the orb)."
+ },
+ {
+  "name": "drizzle-orb",
+  "old": "                    Ability::Drizzle => species == \"kyogre\" && item == Some(\"blueorb\"),",
+  "new": "                    Ability::Drizzle => false,"
+ },
+ {
+  "name": "lightning-rod-pledge",
+  "old": "                    _ if data.flags.has(\"pledgecombo\") => None,\n",
+  "new": ""
+ },
+ {
+  "name": "taunt-me-first",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        && !(data.is_z && data.z_powered)\n                        && (data.id != \"mefirst\" || self.rules.generation <= 4)\n                }",
+  "new": "                        && !(data.is_z && data.z_powered)\n                }"
+ },
+ {
+  "name": "taunt-me-first-choice",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "            && (data.id != \"mefirst\" || self.rules.generation <= 4)\n            || locks.encore() > 0",
+  "new": "            || locks.encore() > 0"
+ },
+ {
+  "name": "sucker-punch-me-first",
+  "old": "(m.category != Category::Status || m.id == \"mefirst\" && !gen4)",
+  "new": "(m.category != Category::Status)"
+ },
+ {
+  "name": "eject-button-called-back",
+  "old": "            || self.called_back == pokemon_code(s, p)\n",
+  "new": ""
+ },
+ {
+  "name": "baton-pass-skips-pursuit",
+  "old": "                    mon.set_baton_pass_flag(true);\n                    mon.set_skip_switch_out_event(true);",
+  "new": "                    mon.set_baton_pass_flag(true);"
+ },
+ {
+  "name": "metronome-item-calls-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if data.script.calls_move() && !gen4 {\n            return;\n        }\n",
+  "new": ""
+ },
+ {
+  "name": "mirror-move-result",
+  "old": "                called_result = Some(result);\n                self.move_did_nothing = true;",
+  "new": "                let _ = result;\n                neither = true;\n                self.move_did_nothing = true;"
+ },
+ {
+  "name": "technician-in-order",
+  "old": "                    && calc::modify(base_power, modifier) <= 60)",
+  "new": "                    && base_power <= 60)"
+ },
+ {
+  "name": "mirror-move-after-max",
+  "old": "                            && !locks.last_move_max()\n                            && !self.last_move_is_z(s, p)\n",
+  "new": "                            && !self.last_move_is_z(s, p)\n"
+ },
+ {
+  "name": "assist-no-max",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        if !m_data.flags.has(\"noassist\")\n                            && !m_data.is_max\n                            && !m_data.is_z",
+  "new": "                        if !m_data.flags.has(\"noassist\")\n                            && !m_data.is_z"
+ },
+ {
+  "name": "me-first-max",
+  "old": "                            && !m.is_max\n",
+  "new": "\n"
+ },
+ {
+  "name": "sleep-talk-max",
+  "old": "                                && !(data.is_z && data.base_power != 1)\n                                && !data.is_max\n",
+  "new": "                                && !(data.is_z && data.base_power != 1)\n"
+ },
+ {
+  "name": "mirror-move-after-z",
+  "old": "                            && !locks.last_move_max()\n                            && !self.last_move_is_z(s, p)\n                    })",
+  "new": "                            && !locks.last_move_max()\n                    })"
+ },
+ {
+  "name": "me-first-z-choice",
+  "old": "                                    && a.pokemon == p\n                                    && a.z\n",
+  "new": "                                    && a.pokemon == p\n                                    && false\n"
+ },
+ {
+  "name": "assist-known-z",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                            && !m_data.is_max\n                            && !m_data.is_z",
+  "new": "                            && !m_data.is_max\n                            "
+ },
+ {
+  "name": "snatch-z",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if !data.flags.has(\"snatch\")\n            || data.is_z\n            || data.is_max\n            || self.snatching && self.rules.generation >= 5\n        {",
+  "new": "        if !data.flags.has(\"snatch\")\n            || data.is_max\n            || self.snatching && self.rules.generation >= 5\n        {"
+ },
+ {
+  "name": "z-mirror-move-calls-z",
+  "old": "                let called_data = self.move_data(side, user, CALLED);\n                let called_data = self.called_as_z(side, user, data, called_data);\n                let mut called_action = Action {\n                    move_slot: CALLED,\n                    target: self.loc_of(side, (s, p)),",
+  "new": "                let called_data = self.move_data(side, user, CALLED);\n                let mut called_action = Action {\n                    move_slot: CALLED,\n                    target: self.loc_of(side, (s, p)),"
+ },
+ {
+  "name": "z-assist-calls-z",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                            pool.push(m);\n                        }\n                    }\n                }\n                if pool.is_empty() {\n                    break 'used true;\n                }\n                let called = pool[self.rng.sample(pool.len())];\n                self.st_mut(side, user).called_move = Some(called);\n                let called_data = self.move_data(side, user, CALLED);\n                let called_data = self.called_as_z(side, user, data, called_data);",
+  "new": "                            pool.push(m);\n                        }\n                    }\n                }\n                if pool.is_empty() {\n                    break 'used true;\n                }\n                let called = pool[self.rng.sample(pool.len())];\n                self.st_mut(side, user).called_move = Some(called);\n                let called_data = self.move_data(side, user, CALLED);"
+ },
+ {
+  "name": "flame-burst-base-max-hp",
+  "old": "                let max_hp = u32::from(self.base_max_hp(ally_side, ally));\n                self.deal_damage(ally_side, ally, (max_hp / 16).max(1));",
+  "new": "                let max_hp = u32::from(self.mon(ally_side, ally).max_hp());\n                self.deal_damage(ally_side, ally, (max_hp / 16).max(1));"
+ },
+ {
+  "name": "mystery-berry-after-max",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            && (!locks.last_move_max() || max_in_slot)\n",
+  "new": ""
+ },
+ {
+  "name": "lunar-dance-restart-order",
+  "old": "                        if added {\n                            c.lunar_dance_first = !c.healing_wish;\n",
+  "new": "                        c.lunar_dance_first = !c.healing_wish;\n                        if added {\n",
+  "note": "Seen in the sweeps (gen9championscustomgame 2250); a scenario needs a hurt Pokémon to come in last after three wishes, and the scenarios' forced replacements always take the first Pokémon left."
+ },
+ {
+  "name": "color-change-stops",
+  "old": "        if !self.set_types(t.0, t.1, &[move_type]) {\n            return true;\n        }",
+  "new": "        if !self.set_types(t.0, t.1, &[move_type]) {\n            return false;\n        }"
+ },
+ {
+  "name": "spotlight-keeps-smart",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                let redirect = Some((holder, redirect != Redirect::Volatile(OneTurn::SPOTLIGHT)));\n                return (redirect, follow_me_ran);",
+  "new": "                let redirect = Some((holder, true));\n                return (redirect, follow_me_ran);"
+ },
+ {
+  "name": "me-first-last-move",
+  "old": "                // The called move is the battle's `lastMove` after this (Copycat's).\n                used_data = called;\n",
+  "new": "                let _ = called;\n"
+ }
+]

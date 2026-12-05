@@ -1,0 +1,60 @@
+Cinderace (F) @ Life Orb  
+Ability: Libero  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 SpD  
+Sassy Nature  
+- Pyro Ball  
+- Bounce  
+- Low Kick  
+- Swords Dance  
+
+Grapploct (F) @ Mental Herb  
+Ability: Technician  
+Level: 50  
+EVs: 32 HP / 2 Atk / 32 SpD  
+Gentle Nature  
+- Octolock  
+- Soak  
+- Sucker Punch  
+- Bulk Up  
+
+Talonflame (F) @ Charti Berry  
+Ability: Gale Wings  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 SpD  
+Adamant Nature  
+- Brave Bird  
+- Temper Flare  
+- Blaze Kick  
+- Will-O-Wisp  
+
+Incineroar (F) @ Choice Scarf  
+Ability: Blaze  
+Level: 50  
+EVs: 32 Atk / 32 SpD / 2 Spe  
+Lonely Nature  
+- Darkest Lariat  
+- Superpower  
+- Double-Edge  
+- Aerial Ace  
+
+Stunfisk (M) @ Leftovers  
+Ability: Sand Veil  
+Level: 50  
+EVs: 2 HP / 32 SpA / 32 Spe  
+Timid Nature  
+- Thunderbolt  
+- Reflect Type  
+- Mud-Slap  
+- Thunder Wave  
+
+Heracross (F) @ Heracronite  
+Ability: Swarm  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 SpD  
+Adamant Nature  
+- Close Combat  
+- Bulldoze  
+- Double-Edge  
+- Night Slash  
+

@@ -1,0 +1,73 @@
+# The commonest legal ability of each species with a Mega forme on tournament teams (open team
+# sheets and pastes), for a paste that names the Mega with the Mega's ability. One line
+# each: <species>\t<ability>.
+Abomasnow	Snow Warning
+Absol	Justified
+Aerodactyl	Unnerve
+Aggron	Sturdy
+Alakazam	Magic Guard
+Altaria	Cloud Nine
+Ampharos	Static
+Audino	Healer
+Banette	Insomnia
+Barbaracle	Tough Claws
+Baxcalibur	Thermal Exchange
+Beedrill	Sniper
+Blastoise	Rain Dish
+Blaziken	Speed Boost
+Camerupt	Solid Rock
+Chandelure	Flash Fire
+Charizard	Blaze
+Chesnaught	Bulletproof
+Chimecho	Levitate
+Clefable	Unaware
+Crabominable	Hyper Cutter
+Delphox	Blaze
+Dragalge	Adaptability
+Dragonite	Inner Focus
+Drampa	Cloud Nine
+Eelektross	Levitate
+Emboar	Reckless
+Excadrill	Sand Rush
+Feraligatr	Sheer Force
+Froslass	Cursed Body
+Gallade	Sharpness
+Garchomp	Rough Skin
+Gardevoir	Trace
+Gengar	Cursed Body
+Glimmora	Toxic Debris
+Golisopod	Emergency Exit
+Golurk	Iron Fist
+Greninja	Protean
+Gyarados	Intimidate
+Hawlucha	Unburden
+Heracross	Moxie
+Houndoom	Flash Fire
+Kangaskhan	Scrappy
+Lopunny	Limber
+Lucario	Inner Focus
+Malamar	Contrary
+Manectric	Lightning Rod
+Mawile	Hyper Cutter
+Meganium	Leaf Guard
+Meowstic-F	Competitive
+Metagross	Clear Body
+Pidgeot	Keen Eye
+Pinsir	Hyper Cutter
+Pyroar	Unnerve
+Raichu	Lightning Rod
+Sableye	Prankster
+Salamence	Intimidate
+Sceptile	Overgrow
+Scizor	Technician
+Scolipede	Speed Boost
+Scovillain	Moody
+Scrafty	Intimidate
+Skarmory	Sturdy
+Slowbro	Oblivious
+Staraptor	Intimidate
+Starmie	Natural Cure
+Steelix	Sturdy
+Swampert	Torrent
+Tyranitar	Sand Stream
+Venusaur	Chlorophyll

@@ -1,0 +1,7 @@
+[
+ {
+  "name": "zen-end-transformed",
+  "old": "                    && self.st(side, pokemon).transform.species.is_none()\n                {",
+  "new": "                {"
+ }
+]

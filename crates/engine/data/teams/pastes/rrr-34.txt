@@ -1,0 +1,60 @@
+Mamoswine (F) @ Choice Scarf  
+Ability: Snow Cloak  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Sassy Nature  
+- Earthquake  
+- Sand Tomb  
+- Body Slam  
+- Trailblaze  
+
+Basculegion (M) @ Lum Berry  
+Ability: Swift Swim  
+Level: 50  
+EVs: 32 Atk / 32 SpD / 2 Spe  
+Gentle Nature  
+- Last Respects  
+- Aqua Jet  
+- Thrash  
+- Crunch  
+
+Pyroar (F) @ Pyroarite  
+Ability: Moxie  
+Level: 50  
+EVs: 32 HP / 2 Atk / 32 SpA  
+Quiet Nature  
+- Flamethrower  
+- Flame Charge  
+- Yawn  
+- Noble Roar  
+
+Ninetales (F) @ Heat Rock  
+Ability: Drought  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 Spe  
+Modest Nature  
+- Flamethrower  
+- Overheat  
+- Safeguard  
+- Extrasensory  
+
+Samurott (Samurott-Hisui) (F) @ Black Glasses  
+Ability: Torrent  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 SpD  
+Careful Nature  
+- Ceaseless Edge  
+- Taunt  
+- Bulldoze  
+- Waterfall  
+
+Swampert (M) @ Swampertite  
+Ability: Damp  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Naughty Nature  
+- Earthquake  
+- Iron Tail  
+- Rain Dance  
+- Mirror Coat  
+

@@ -1,0 +1,60 @@
+Runerigus (M) @ Leftovers  
+Ability: Wandering Spirit  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Hasty Nature  
+- Earthquake  
+- Disable  
+- Night Shade  
+- Rock Blast  
+
+Furfrou (M) @ Black Glasses  
+Ability: Fur Coat  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 Spe  
+Naughty Nature  
+- Bite  
+- Ice Fang  
+- Roar  
+- Substitute  
+
+Rotom (Rotom-Heat) @ Charcoal  
+Ability: Levitate  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 SpD  
+Mild Nature  
+- Overheat  
+- Eerie Impulse  
+- Discharge  
+- Nasty Plot  
+
+Ariados (F) @ Zoom Lens  
+Ability: Sniper  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Spe  
+Lonely Nature  
+- Megahorn  
+- Toxic Thread  
+- Skitter Smack  
+- Disable  
+
+Mawile (F) @ Mawilite  
+Ability: Intimidate  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpA  
+Naughty Nature  
+- Iron Head  
+- Facade  
+- Giga Impact  
+- Fire Blast  
+
+Arboliva (F) @ Sitrus Berry  
+Ability: Harvest  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 Spe  
+Modest Nature  
+- Giga Drain  
+- Hyper Voice  
+- Leech Seed  
+- Mirror Coat  
+

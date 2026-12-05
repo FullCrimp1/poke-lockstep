@@ -1,0 +1,60 @@
+Salazzle (F) @ Air Balloon  
+Ability: Corrosion  
+Level: 50  
+EVs: 2 HP / 32 SpA / 32 SpD  
+Gentle Nature  
+- Sludge Bomb  
+- Nasty Plot  
+- Sludge Wave  
+- Heat Wave  
+
+Basculegion (Basculegion-F) (F) @ Spell Tag  
+Ability: Adaptability  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 SpD  
+Bold Nature  
+- Shadow Ball  
+- Pain Split  
+- Icy Wind  
+- Ice Beam  
+
+Excadrill (M) @ Choice Scarf  
+Ability: Sand Rush  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 SpD  
+Brave Nature  
+- Earthquake  
+- Facade  
+- Bulldoze  
+- Sand Tomb  
+
+Slurpuff (M) @ Sitrus Berry  
+Ability: Unburden  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 SpD  
+Quiet Nature  
+- Dazzling Gleam  
+- Yawn  
+- Flamethrower  
+- Fake Tears  
+
+Cinderace (F) @ Life Orb  
+Ability: Blaze  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Spe  
+Naughty Nature  
+- Pyro Ball  
+- Temper Flare  
+- Flare Blitz  
+- Blaze Kick  
+
+Chimecho (M) @ Twisted Spoon  
+Ability: Levitate  
+Level: 50  
+EVs: 2 HP / 32 Def / 32 SpA  
+Lax Nature  
+- Psychic  
+- Calm Mind  
+- Snarl  
+- Taunt  
+

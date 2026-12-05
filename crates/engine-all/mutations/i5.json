@@ -1,0 +1,110 @@
+[
+ {
+  "name": "weather-rock",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        } else if self.item(setter.0, setter.1) == ItemEffect::WeatherRock(rock) {",
+  "new": "        } else if false {"
+ },
+ {
+  "name": "weather-rock-matching",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        } else if self.item(setter.0, setter.1) == ItemEffect::WeatherRock(rock) {",
+  "new": "        } else if matches!(self.item(setter.0, setter.1), ItemEffect::WeatherRock(_)) {"
+ },
+ {
+  "name": "terrain-extender",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        self.field.terrain_turns = if self.item(setter.0, setter.1) == ItemEffect::TerrainExtender",
+  "new": "        self.field.terrain_turns = if false"
+ },
+ {
+  "name": "light-clay",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                            && self.item(side, user) == ItemEffect::LightClay",
+  "new": "                            && false"
+ },
+ {
+  "name": "seed-terrain-change",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "            self.mimicry(s, p);\n            if self.st(s, p).ability == Ability::QuarkDrive {\n                self.paradox_change(s, p);\n            }\n            self.seed(s, p);",
+  "new": "            self.mimicry(s, p);\n            if self.st(s, p).ability == Ability::QuarkDrive {\n                self.paradox_change(s, p);\n            }\n            "
+ },
+ {
+  "name": "seed-switch-in",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            SwitchIn::Item if matches!(self.item(side, pokemon), ItemEffect::Seed(_)) => {\n                self.seed(side, pokemon);\n            }",
+  "new": ""
+ },
+ {
+  "name": "seed-matching-terrain",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        if terrain != self.field.terrain || self.mon(side, pokemon).hp == 0 {",
+  "new": "        if self.field.terrain == Terrain::None || self.mon(side, pokemon).hp == 0 {"
+ },
+ {
+  "name": "seed-stat",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        let stat = if matches!(terrain, Terrain::Electric | Terrain::Grassy) {",
+  "new": "        let stat = if matches!(terrain, Terrain::Electric) {"
+ },
+ {
+  "name": "seed-used",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        self.boost((side, pokemon), &boosts, (side, pokemon));\n        self.use_item(side, pokemon);",
+  "new": "        self.boost((side, pokemon), &boosts, (side, pokemon));"
+ },
+ {
+  "name": "encore-mental-herb",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                    && self.item(side, pokemon) != ItemEffect::MentalHerb",
+  "new": ""
+ },
+ {
+  "name": "smart-target-after-secondary",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            let mut last_hit_targets = PerTarget::filled(((0, 0), false));\n            if immune_break {\n                // The failed hit's targets: none.\n            } else if smart {",
+  "new": "            let mut last_hit_targets = PerTarget::filled(((0, 0), false));\n            if immune_break {\n                // The failed hit's targets: none.\n            } else if false {"
+ },
+ {
+  "name": "futuresight-after-secondary",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            self.after_move_secondary(side, user, data, &targets, damage);",
+  "new": "            let _ = (targets, damage);"
+ },
+ {
+  "name": "whiteherb-no-onstart",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                ItemEffect::Metronome => {\n                    handlers.push((0, rank, 8, (side, pokemon), SwitchIn::Item));\n                }",
+  "new": "                ItemEffect::Metronome => {\n                    handlers.push((0, rank, 8, (side, pokemon), SwitchIn::Item));\n                }\n                ItemEffect::WhiteHerb => {\n                    handlers.push((0, rank, 8, (side, pokemon), SwitchIn::WhiteHerb));\n                }"
+ },
+ {
+  "name": "give-item-seed",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            ItemEffect::Seed(_) => self.seed(side, pokemon),\n            ItemEffect::WhiteHerb => self.white_herb_start(side, pokemon),",
+  "new": "            ItemEffect::WhiteHerb => self.white_herb_start(side, pokemon),"
+ },
+ {
+  "name": "give-item-white-herb",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            ItemEffect::Seed(_) => self.seed(side, pokemon),\n            ItemEffect::WhiteHerb => self.white_herb_start(side, pokemon),",
+  "new": "            ItemEffect::Seed(_) => self.seed(side, pokemon),"
+ },
+ {
+  "name": "fling-white-herb",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    ItemEffect::WhiteHerb => {\n                        for stage in &mut self.st_mut(s, p).boosts {\n                            *stage = (*stage).max(0);\n                        }\n                    }",
+  "new": ""
+ },
+ {
+  "name": "fling-mental-herb",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    ItemEffect::MentalHerb => self.cure_mental_herb_conditions(s, p),",
+  "new": ""
+ },
+ {
+  "name": "healing-wish-gather",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                if present {\n                    handlers.push((0, rank, 3, (side, pokemon), wish));",
+  "new": "                if true {\n                    handlers.push((0, rank, 3, (side, pokemon), wish));"
+ }
+]

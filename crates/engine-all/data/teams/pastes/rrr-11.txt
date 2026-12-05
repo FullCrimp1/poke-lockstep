@@ -1,0 +1,60 @@
+Blastoise (F) @ Blastoisinite  
+Ability: Torrent  
+Level: 50  
+EVs: 32 SpA / 2 SpD / 32 Spe  
+Hasty Nature  
+- Surf  
+- Dark Pulse  
+- Fake Out  
+- Yawn  
+
+Meganium (F) @ Leftovers  
+Ability: Leaf Guard  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Modest Nature  
+- Leaf Storm  
+- Hyper Beam  
+- Light Screen  
+- Swords Dance  
+
+Klefki (F) @ Metal Coat  
+Ability: Prankster  
+Level: 50  
+EVs: 2 HP / 32 SpA / 32 Spe  
+Modest Nature  
+- Steel Beam  
+- Reflect  
+- Foul Play  
+- Spikes  
+
+Glaceon (F) @ Never-Melt Ice  
+Ability: Ice Body  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 Spe  
+Rash Nature  
+- Freeze-Dry  
+- Trailblaze  
+- Snowscape  
+- Baby-Doll Eyes  
+
+Pangoro (M) @ Roseli Berry  
+Ability: Mold Breaker  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Adamant Nature  
+- Darkest Lariat  
+- Night Slash  
+- Brick Break  
+- Facade  
+
+Mabosstiff (F) @ Black Glasses  
+Ability: Intimidate  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Brave Nature  
+- Jaw Lock  
+- Giga Impact  
+- Endeavor  
+- Lash Out  
+

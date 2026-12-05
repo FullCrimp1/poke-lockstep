@@ -1,0 +1,60 @@
+Scrafty (F) @ Scraftinite  
+Ability: Intimidate  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 Spe  
+Naive Nature  
+- Knock Off  
+- Fake Out  
+- Rock Tomb  
+- Snarl  
+
+Pangoro (M) @ Life Orb  
+Ability: Scrappy  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Adamant Nature  
+- Darkest Lariat  
+- Ice Punch  
+- Snarl  
+- Dragon Claw  
+
+Scolipede (F) @ Scolipite  
+Ability: Speed Boost  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Brave Nature  
+- Megahorn  
+- Cross Poison  
+- Rock Tomb  
+- Baton Pass  
+
+Emboar (F) @ Emboarite  
+Ability: Blaze  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 SpD  
+Brave Nature  
+- Flare Blitz  
+- Yawn  
+- Stomping Tantrum  
+- Fire Punch  
+
+Abomasnow (F) @ Abomasite  
+Ability: Soundproof  
+Level: 50  
+EVs: 32 SpA / 2 SpD / 32 Spe  
+Mild Nature  
+- Blizzard  
+- Focus Blast  
+- Water Pulse  
+- Leaf Storm  
+
+Maushold @ Iron Ball  
+Ability: Cheek Pouch  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 SpD  
+Adamant Nature  
+- Population Bomb  
+- Super Fang  
+- Thunder Wave  
+- Switcheroo  
+

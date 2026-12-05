@@ -1,0 +1,115 @@
+[
+ {
+  "name": "zen-threshold",
+  "old": "                if 2 * hp <= max_hp && !zen {",
+  "new": "                if 3 * hp <= max_hp && !zen {"
+ },
+ {
+  "name": "zen-volatile",
+  "old": "                    self.forme_change(side, pokemon, id(forme));\n                    self.st_mut(side, pokemon).volatiles.zen_mode = true;",
+  "new": "                    self.forme_change(side, pokemon, id(forme));"
+ },
+ {
+  "name": "school-level",
+  "old": "                if self.sheet(side, pokemon).level < 20 {",
+  "new": "                if self.sheet(side, pokemon).level < 10 {"
+ },
+ {
+  "name": "school-quarter",
+  "old": "                if 4 * hp > max_hp && current == \"wishiwashi\" {",
+  "new": "                if 2 * hp > max_hp && current == \"wishiwashi\" {"
+ },
+ {
+  "name": "shields-status",
+  "old": "                        self.ability(side, pokemon) == Ability::ShieldsDown\n                            && self.minior_meteor(side, pokemon)",
+  "new": "                        false"
+ },
+ {
+  "name": "shields-yawn",
+  "old": "                return id == \"yawn\" && self.minior_meteor(s, p);",
+  "new": "                return false;"
+ },
+ {
+  "name": "shields-switch-in",
+  "old": "        Ability::Mimicry | Ability::Schooling | Ability::ShieldsDown => Some(-1),",
+  "new": "        Ability::Mimicry | Ability::Schooling => Some(-1),"
+ },
+ {
+  "name": "power-construct-hp",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        mon.set_max_hp(new_max);\n",
+  "new": ""
+ },
+ {
+  "name": "ice-face-physical",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                    if by_move\n                        && self.move_physical\n                        && self.ice_faced(side, pokemon)",
+  "new": "                    if by_move\n                        && self.ice_faced(side, pokemon)"
+ },
+ {
+  "name": "ice-face-crit",
+  "old": "            || physical && self.ice_faced(target.0, target.1))",
+  "new": "            )"
+ },
+ {
+  "name": "ice-face-weather",
+  "old": "            if !suppressor {\n                self.ice_face_restore(s, p);\n            }",
+  "new": ""
+ },
+ {
+  "name": "ice-face-suppressor",
+  "old": "            if !suppressor {\n                self.ice_face_restore(s, p);",
+  "new": "            if true {\n                self.ice_face_restore(s, p);",
+  "note": "Cloud Nine and Air Lock ending while snow is up and an Eiscue-Noice is in: not in the scenarios (Eiscue-Noice with Cloud Nine on the field)"
+ },
+ {
+  "name": "gulp-gorging",
+  "old": "        let forme = if 2 * u32::from(mon.hp) <= u32::from(mon.max_hp()) {",
+  "new": "        let forme = if 4 * u32::from(mon.hp) <= u32::from(mon.max_hp()) {"
+ },
+ {
+  "name": "gulp-hidden",
+  "old": "                    && self.semi_invulnerable(s, p).is_none() =>",
+  "new": "                    =>"
+ },
+ {
+  "name": "gulp-paralysis",
+  "old": "                    self.try_set_status(attacker, Status::Paralysis, (s, p));",
+  "new": "                    self.try_set_status(attacker, Status::Burn, (s, p));"
+ },
+ {
+  "name": "multitype-plate",
+  "old": "                .unwrap_or(Type::Normal),\n        )\n    }",
+  "new": "                .map(|_| Type::Normal)\n                .unwrap_or(Type::Normal),\n        )\n    }"
+ },
+ {
+  "name": "multitype-ability",
+  "old": "        if state.ability != ability {\n            return (self.rules.generation < 8).then_some(Type::Normal);",
+  "new": "        if state.ability != ability {\n            return Some(Type::Normal);"
+ },
+ {
+  "name": "power-construct-regression",
+  "old": "                if zygarde && mon.forme_changed() && !transformed {",
+  "new": "                if false {"
+ },
+ {
+  "name": "gorilla-mimic",
+  "old": "        if state.ability == Ability::GorillaTactics && state.ability_state == slot + 1 {",
+  "new": "        if false {"
+ },
+ {
+  "name": "transform-multitype",
+  "old": "        let species_types: Vec<u8> = match self.multitype_type(&them, s, p, dex.species(species)) {",
+  "new": "        let species_types: Vec<u8> = match None::<Type> {"
+ },
+ {
+  "name": "set-ability-cantsuppress",
+  "old": "        if ability_flag(self.dex(), ability, \"cantsuppress\")\n            || ability_flag(self.dex(), old, \"cantsuppress\")\n        {",
+  "new": "        if false {"
+ },
+ {
+  "name": "typemod-after-disguise",
+  "old": "        let effectiveness = if disguised { 0 } else { type_mod };\n        if effectiveness > 0 {",
+  "new": "        let effectiveness = if disguised { 0 } else { type_mod };\n        if type_mod > 0 {"
+ }
+]

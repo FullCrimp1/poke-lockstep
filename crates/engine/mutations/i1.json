@@ -1,0 +1,430 @@
+[
+ {
+  "name": "it-magicroom",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "        self.field.magic_room > 0\n            || mon.fainted()",
+  "new": "        mon.fainted()"
+ },
+ {
+  "name": "it-inactive",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": ".is_none_or(|slot| {\n                // `has_ability(Klutz)`",
+  "new": ".is_some_and(|slot| {\n                // `has_ability(Klutz)`"
+ },
+ {
+  "name": "crit-scope",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                ItemEffect::ScopeLens => 1,",
+  "new": "                ItemEffect::ScopeLens => 0,"
+ },
+ {
+  "name": "bp-physical",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "ItemEffect::CategoryBoost(Category::Physical) if physical => Some(4505),",
+  "new": "ItemEffect::CategoryBoost(Category::Physical) => Some(4505),"
+ },
+ {
+  "name": "bp-special",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "ItemEffect::CategoryBoost(Category::Special) if !physical => Some(4505),",
+  "new": "ItemEffect::CategoryBoost(Category::Special) => Some(4505),"
+ },
+ {
+  "name": "bp-cat-value",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "ItemEffect::CategoryBoost(Category::Physical) if physical => Some(4505),",
+  "new": "ItemEffect::CategoryBoost(Category::Physical) if physical => Some(4915),"
+ },
+ {
+  "name": "bp-type",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "ItemEffect::TypeBoost(t) if move_type == Some(t) => Some(4915),",
+  "new": "ItemEffect::TypeBoost(_) => Some(4915),"
+ },
+ {
+  "name": "lo-status",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                && data.category != Category::Status\n                && !data.flags.has(\"futuremove\")",
+  "new": "                && !data.flags.has(\"futuremove\")"
+ },
+ {
+  "name": "lo-futuremove",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                && data.category != Category::Status\n                && !data.flags.has(\"futuremove\")",
+  "new": "                && data.category != Category::Status",
+  "note": "equivalent: Future Sight's setup turn never reaches AfterMoveSecondarySelf (life_orb_costs_nothing_to_set_up_future_sight_and_hurts_when_it_lands pins it)"
+ },
+ {
+  "name": "lo-self",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                && last_target != Some((side, user))\n                && !self.mon(side, user).force_switch_flag()",
+  "new": "                && !self.mon(side, user).force_switch_flag()",
+  "note": "equivalent: only a future move can end with its user as the last target, and those are excluded separately"
+ },
+ {
+  "name": "lo-recoil-amount",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                let max_hp = u32::from(self.mon(side, user).max_hp());\n                self.deal_damage(side, user, (max_hp / 10).max(1));\n            }\n",
+  "new": "                let max_hp = u32::from(self.mon(side, user).max_hp());\n                self.deal_damage(side, user, (max_hp / 8).max(1));\n            }\n"
+ },
+ {
+  "name": "fs-lo-miss",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            self.future_sight_life_orb(source);\n            self.check_win(None);\n            return;",
+  "new": "            self.check_win(None);\n            return;"
+ },
+ {
+  "name": "fs-lo-hit",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        self.future_sight_life_orb(source);\n        self.check_win(None);\n    }",
+  "new": "        self.check_win(None);\n    }"
+ },
+ {
+  "name": "acc-wide",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                ItemEffect::WideLens => Some(4505),",
+  "new": "                ItemEffect::WideLens => None,"
+ },
+ {
+  "name": "acc-zoom-always",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                ItemEffect::ZoomLens if !self.will_move(target.0, target.1) => Some(4915),",
+  "new": "                ItemEffect::ZoomLens => Some(4915),"
+ },
+ {
+  "name": "acc-bright",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "(self.item(target.0, target.1) == ItemEffect::BrightPowder).then_some(3686);",
+  "new": "(self.item(target.0, target.1) == ItemEffect::BrightPowder).then_some(4096);"
+ },
+ {
+  "name": "acc-multi-integral",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "        if modifier != calc::MOD_1 && accuracy == accuracy.trunc() {",
+  "new": "        if modifier != calc::MOD_1 {"
+ },
+ {
+  "name": "imp-last-active",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            if last_active && (0..4).any(|i| self.only_imprisoned(side, pokemon, i)) {",
+  "new": "            if (0..4).any(|i| self.only_imprisoned(side, pokemon, i)) {"
+ },
+ {
+  "name": "imp-never",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            if last_active && (0..4).any(|i| self.only_imprisoned(side, pokemon, i)) {",
+  "new": "            if last_active && (0..4).any(|i| self.only_imprisoned(side, pokemon, i) && i > 9) {"
+ },
+ {
+  "name": "struggle-target",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "                            (STRUGGLE, 0)",
+  "new": "                            (STRUGGLE, target)"
+ },
+ {
+  "name": "spe-scarf",
+  "file": "crates/engine/src/turn/queue.rs",
+  "old": "(item == ItemEffect::ChoiceScarf, calc::MOD_1_5),",
+  "new": "(false, calc::MOD_1_5),"
+ },
+ {
+  "name": "spe-ironball",
+  "file": "crates/engine/src/turn/queue.rs",
+  "old": "(item == ItemEffect::IronBall, calc::MOD_0_5),",
+  "new": "(false, calc::MOD_0_5),"
+ },
+ {
+  "name": "spe-par-chain",
+  "file": "crates/engine/src/turn/queue.rs",
+  "old": "            if modifier != calc::MOD_1 {\n                speed = calc::modify(speed, modifier);\n            }\n            if mon.status == Status::Paralysis && ability != Ability::QuickFeet {\n                speed = speed * 50 / 100;\n            }",
+  "new": "            if mon.status == Status::Paralysis && ability != Ability::QuickFeet {\n                modifier = calc::chain_modify(modifier, calc::MOD_0_5);\n            }\n            if modifier != calc::MOD_1 {\n                speed = calc::modify(speed, modifier);\n            }"
+ },
+ {
+  "name": "ib-grounded",
+  "file": "crates/engine/src/turn/field.rs",
+  "old": "            || self.item(side, pokemon) == ItemEffect::IronBall\n",
+  "new": ""
+ },
+ {
+  "name": "ib-eff-gravity",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "            && !defender.volatiles.smack_down()\n            && self.field.gravity == 0;",
+  "new": "            && !defender.volatiles.smack_down();"
+ },
+ {
+  "name": "cl-restrict",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            || self.choice_locked_out(state, (side, pokemon), slot)\n",
+  "new": "\n"
+ },
+ {
+  "name": "cl-restrict-mr",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            .is_some_and(|lock| lock < STRUGGLE && lock != slot)\n            && self.item(side, pokemon).is_choice()",
+  "new": "            .is_some_and(|lock| lock < STRUGGLE && lock != slot)\n            && self.held_item(side, pokemon).is_choice()"
+ },
+ {
+  "name": "cl-end-removal",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                    lock >= STRUGGLE || !self.held_item(side, pokemon).is_choice()",
+  "new": "                    lock > 9 || !self.held_item(side, pokemon).is_choice()"
+ },
+ {
+  "name": "cl-tie",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                    locks.heal_block() > 0,\n                    choice_lock.is_some(),",
+  "new": "                    locks.heal_block() > 0,\n                    false,"
+ },
+ {
+  "name": "cl-beforemove-off",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                        locked != Some(data.id.as_str())\n",
+  "new": "                        locked != Some(data.id.as_str()) && false\n"
+ },
+ {
+  "name": "mt-mr-remove",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        if self.item(side, user) != ItemEffect::Metronome {\n            self.st_mut(side, user)\n                .volatiles\n                .assorted\n                .set_metronome(false);\n            // Gone from the order now: Trick or Switcheroo giving the item back in this move\n            // adds it again at the end.\n            self.reconcile_volatile_order();\n            return;\n        }",
+  "new": "        if self.held_item(side, user) != ItemEffect::Metronome {\n            self.st_mut(side, user)\n                .volatiles\n                .assorted\n                .set_metronome(false);\n            // Gone from the order now: Trick or Switcheroo giving the item back in this move\n            // adds it again at the end.\n            self.reconcile_volatile_order();\n            return;\n        }"
+ },
+ {
+  "name": "mt-success-only",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        state.metronome.count = if same && state.move_result_last_turn() == MoveResult::Success {",
+  "new": "        state.metronome.count = if same && state.move_result_last_turn() != MoveResult::Failure {"
+ },
+ {
+  "name": "mt-twoturn",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        } else if state.volatiles.charging.two_turn() > 0 {\n            if same {",
+  "new": "        } else if state.volatiles.charging.two_turn() > 9 {\n            if same {"
+ },
+ {
+  "name": "mt-damage",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "usize::from(source.metronome.count.min(5))",
+  "new": "usize::from(source.metronome.count.min(0))"
+ },
+ {
+  "name": "mt-callsmove",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        if matches!(data.script, Script::SleepTalk | Script::Copycat) {\n            return;\n        }",
+  "new": ""
+ },
+ {
+  "name": "gem-type",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            && move_type == Some(Type::Normal)\n            && targets.iter().any(|&t| t != (side, user))",
+  "new": "            && targets.iter().any(|&t| t != (side, user))"
+ },
+ {
+  "name": "gem-mr",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "        if self.item(side, user) == ItemEffect::NormalGem\n            && damaging",
+  "new": "        if self.held_item(side, user) == ItemEffect::NormalGem\n            && damaging"
+ },
+ {
+  "name": "gem-volatile",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            self.reconcile_volatile_order();\n            // addVolatile('gem'): its Immunity and TryAddVolatile events, whose sorts can draw\n            // (nothing stops it).\n            self.immunity_event((side, user));\n            self.try_add_volatile_abilities((side, user), \"gem\");\n            self.st_mut(side, user)\n                .volatiles\n                .one_turn\n                .insert(OneTurn::GEM);",
+  "new": "            self.reconcile_volatile_order();\n            // addVolatile('gem'): its Immunity and TryAddVolatile events, whose sorts can draw\n            // (nothing stops it).\n            self.immunity_event((side, user));\n            self.try_add_volatile_abilities((side, user), \"gem\");\n            "
+ },
+ {
+  "name": "kr-off",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            && (self.item(side, user) == ItemEffect::KingsRock\n",
+  "new": "            && (false\n"
+ },
+ {
+  "name": "kr-own-effects",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                if !own {\n                    continue;\n                }",
+  "new": ""
+ },
+ {
+  "name": "faint-switchflag",
+  "file": "crates/engine/src/turn/hp.rs",
+  "old": "        if mon.hp == 0 && !mon.fainted() && !mon.faint_queued() {\n            mon.set_switch_flag(false);\n            mon.set_faint_queued(true);",
+  "new": "        if mon.hp == 0 && !mon.fainted() && !mon.faint_queued() {\n            mon.set_faint_queued(true);"
+ },
+ {
+  "name": "beatup-transformed",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            let base_attack = Dex::get().species(self.sheet(side, p).species).base_stats[stat::ATK];",
+  "new": "            let base_attack = Dex::get().species(self.species_of(side, p)).base_stats[stat::ATK];"
+ },
+ {
+  "name": "smackdown-ironball",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "                && self.item(side, pokemon) != ItemEffect::IronBall\n                && !self.st(side, pokemon).volatiles.lingering.ingrain()",
+  "new": "                && !self.st(side, pokemon).volatiles.lingering.ingrain()"
+ },
+ {
+  "name": "copycat-curse-self",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                let called_data = self.move_data(side, user, CALLED);\n                let called_target = if called_data.target == MoveTarget::SelfTarget {",
+  "new": "                let called_data = self.move_data(side, user, CALLED);\n                let called_target = if called_data.target == MoveTarget::SelfTarget && false {"
+ },
+ {
+  "name": "sub-hit-damage",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                kept_lost.push(None);\n                kept_sub.push(true);",
+  "new": "                kept_lost.push(Some(0));\n                kept_sub.push(true);"
+ },
+ {
+  "name": "disable-called",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "                    .filter(|&slot| slot < STRUGGLE || slot == CALLED)",
+  "new": "                    .filter(|&slot| slot < STRUGGLE)"
+ },
+ {
+  "name": "rampage-slot",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "            let slot = self\n                .moves_of(side, pokemon)\n                .iter()",
+  "new": "            let slot = self\n                .sheet(side, pokemon)\n                .moves\n                .iter()"
+ },
+ {
+  "name": "ko-bp",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "            {\n                Some(calc::MOD_1_5)\n            }\n",
+  "new": "            {\n                None\n            }\n"
+ },
+ {
+  "name": "ko-remove",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            Script::KnockOff => {\n                self.take_item((s, p), (s, p), true);\n            }",
+  "new": "            Script::KnockOff => {}"
+ },
+ {
+  "name": "steal-gem",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                if self.mon(side, user).item().is_some()\n                    || self.st(side, user).volatiles.one_turn.has(OneTurn::GEM)",
+  "new": "                if self.mon(side, user).item().is_some()"
+ },
+ {
+  "name": "steal-has-item",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                if self.mon(side, user).item().is_some()\n                    || self.st(side, user).volatiles.one_turn.has(OneTurn::GEM)",
+  "new": "                if self.st(side, user).volatiles.one_turn.has(OneTurn::GEM)"
+ },
+ {
+  "name": "give-metronome",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "            ItemEffect::Metronome if !self.st(side, pokemon).volatiles.assorted.metronome() => {",
+  "new": "            ItemEffect::Metronome if false => {"
+ },
+ {
+  "name": "give-scarf-unlock",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "            ItemEffect::ChoiceScarf | ItemEffect::ChoiceBand | ItemEffect::ChoiceSpecs => {\n                self.st_mut(side, pokemon)\n                    .volatiles\n                    .assorted\n                    .set_choice_lock(None);\n            }",
+  "new": "            ItemEffect::ChoiceScarf | ItemEffect::ChoiceBand | ItemEffect::ChoiceSpecs => {\n                \n            }"
+ },
+ {
+  "name": "trick-both-empty",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                    || yours.is_none() && mine.is_none();",
+  "new": "                    || false;"
+ },
+ {
+  "name": "recycle-off",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                match mon.last_item().filter(|_| mon.item().is_none()) {",
+  "new": "                match mon.last_item().filter(|_| false) {"
+ },
+ {
+  "name": "recycle-holding",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                match mon.last_item().filter(|_| mon.item().is_none()) {",
+  "new": "                match mon.last_item() {"
+ },
+ {
+  "name": "corrosive-off",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            if data.script == Script::CorrosiveGas {\n                self.take_item((s, p), (side, user), false);\n            }\n",
+  "new": ""
+ },
+ {
+  "name": "fling-mr",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                if self.ignoring_item(side, user)\n                    || item.is_some_and",
+  "new": "                if self.has_ability(side, user, Ability::Klutz)\n                    || item.is_some_and"
+ },
+ {
+  "name": "fling-no-consume",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                self.st_mut(side, user).volatiles.assorted.set_fling(true);\n            }",
+  "new": "            }"
+ },
+ {
+  "name": "fling-secondary",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            .chain(fling.as_ref().map(|s| (s, false)));",
+  "new": "            .chain(fling.as_ref().filter(|_| false).map(|s| (s, false)));"
+ },
+ {
+  "name": "fling-power",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                .map_or(0, |f| u32::from(f.base_power)),",
+  "new": "                .map_or(0, |f| u32::from(f.base_power) + 10),"
+ },
+ {
+  "name": "polter-off",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                || data.script == Script::Poltergeist\n                    && last_target.is_none_or(|(s, p)| self.mon(s, p).item().is_none())",
+  "new": ""
+ },
+ {
+  "name": "acro-always",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "            Script::Acrobatics if user_mon.item().is_none() => 2 * base,",
+  "new": "            Script::Acrobatics => 2 * base,"
+ },
+ {
+  "name": "lastitem-gem",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "        mon.set_last_item(item);\n        mon.set_item(None);",
+  "new": "        let _ = item;\n        mon.set_item(None);"
+ },
+ {
+  "name": "instruct-first",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                    Script::Counter => Some(Action {\n                        kind: ActionKind::BeforeTurnMove,\n                        ..instructed\n                    }),",
+  "new": "                    Script::Counter => None,"
+ },
+ {
+  "name": "counter-restart",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                if !volatiles.one_turn.has(counter_volatile(data)) {\n                    volatiles.one_turn.insert(counter_volatile(data));",
+  "new": "                if true {\n                    volatiles.one_turn.insert(counter_volatile(data));"
+ },
+ {
+  "name": "sub-status-success",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                if hit_kept.is_empty() && !blocked_by_sub {",
+  "new": "                if hit_kept.is_empty() {"
+ },
+ {
+  "name": "pollen-infiltrate",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                if data.script == Script::PollenPuff && t.0 == side {\n                    continue;\n                }\n                if !damaging {",
+  "new": "                if !damaging || data.script == Script::PollenPuff && t.0 == side {"
+ },
+ {
+  "name": "notfail-roll",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            .filter(|(_, not_fail)| !**not_fail)",
+  "new": "            .filter(|(_, not_fail)| !**not_fail || true)"
+ },
+ {
+  "name": "aria-kr",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                    if !(own && data.script == Script::SparklingAria) {",
+  "new": "                    if data.script != Script::SparklingAria {"
+ },
+ {
+  "name": "called-move-id",
+  "file": "crates/engine/src/turn/queue.rs",
+  "old": "                    action.move_id = self.st(side, action.pokemon).called_move;",
+  "new": "                    action.move_id = None;"
+ }
+]

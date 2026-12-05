@@ -1,0 +1,8 @@
+[
+ {
+  "name": "o10-set-active-keeps-outgoing",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "        if let Some(out) = self.active[slot] {\n            self.slot_by[usize::from(out)] = NOT_IN_SLOT;\n        }\n",
+  "new": ""
+ }
+]

@@ -1,0 +1,158 @@
+[
+ {
+  "name": "defiant",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            Ability::Defiant => 0,\n",
+  "new": ""
+ },
+ {
+  "name": "competitive",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            Ability::Competitive => 2,\n",
+  "new": ""
+ },
+ {
+  "name": "defiant-foe-only",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "        if !source.is_some_and(|s| s.0 != side) {",
+  "new": "        if source.is_none() {"
+ },
+ {
+  "name": "after-each-boost-per-stat",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                self.after_each_boost(target, delta, source);\n",
+  "new": ""
+ },
+ {
+  "name": "contrary",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            Ability::Contrary => -1,\n",
+  "new": ""
+ },
+ {
+  "name": "rattled-intimidate",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                    if cause == BoostCause::Intimidate && boosts[0] != 0 {",
+  "new": "                    if false {"
+ },
+ {
+  "name": "opportunist-note",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                if delta > 0 {\n                    let shift = 4 * i;",
+  "new": "                if delta > 99 {\n                    let shift = 4 * i;"
+ },
+ {
+  "name": "opportunist-own",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                Ability::Opportunist if holder != target && !copied => {",
+  "new": "                Ability::Opportunist if holder != target => {"
+ },
+ {
+  "name": "opportunist-copy",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "        self.boost_by(holder, &boosts, None, BoostCause::Opportunist);",
+  "new": "        let _ = boosts;"
+ },
+ {
+  "name": "opportunist-after-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            handlers.extend(self.opportunist_handlers(AfterMove::Opportunist));\n",
+  "new": ""
+ },
+ {
+  "name": "opportunist-switch-in",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            SwitchIn::Opportunist => self.opportunist_copy((side, pokemon)),",
+  "new": "            SwitchIn::Opportunist => {}"
+ },
+ {
+  "name": "opportunist-residual",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    self.opportunist_copy((s, p));\n",
+  "new": ""
+ },
+ {
+  "name": "justified",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::Justified if move_type == Some(Type::Dark) => {",
+  "new": "            Ability::Justified if false => {"
+ },
+ {
+  "name": "rattled-hit",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::Rattled if matches!(move_type, Some(Type::Dark | Type::Bug | Type::Ghost)) => {",
+  "new": "            Ability::Rattled if false => {"
+ },
+ {
+  "name": "stamina",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::Stamina => {",
+  "new": "            Ability::Stamina if false => {"
+ },
+ {
+  "name": "weak-armor",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::WeakArmor if physical => {",
+  "new": "            Ability::WeakArmor if false => {"
+ },
+ {
+  "name": "electromorphosis",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                self.add_volatile_from((s, p), \"charge\", (side, user), \"electromorphosis\");",
+  "new": "                let _ = (s, p);"
+ },
+ {
+  "name": "anger-point",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                && self.crit_hits & 1 << (s * MAX_TEAM + usize::from(p)) != 0",
+  "new": "                && false"
+ },
+ {
+  "name": "steadfast",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    if self.ability(side, user) == Ability::Steadfast {",
+  "new": "                    if false {"
+ },
+ {
+  "name": "moxie",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                Ability::Moxie | Ability::ChillingNeigh | Ability::AsOneGlastrier => Some(0),",
+  "new": "                Ability::ChillingNeigh | Ability::AsOneGlastrier => Some(0),"
+ },
+ {
+  "name": "berserk-damage",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                        let waits = by_move && !self.move_multihit && !sheer_force;",
+  "new": "                        let waits = false && !sheer_force;"
+ },
+ {
+  "name": "berserk-multihit",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                        let waits = by_move && !self.move_multihit && !sheer_force;",
+  "new": "                        let waits = by_move  && !sheer_force;"
+ },
+ {
+  "name": "berserk-eat",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            && matches!(\n                self.ability(side, pokemon),\n                Ability::Berserk | Ability::AngerShell\n            )\n            && self.st(side, pokemon).ability_state != 0\n        {\n            return false;",
+  "new": "            && false\n        {\n            return false;"
+ },
+ {
+  "name": "berserk-boost",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if 2 * hp <= max && 2 * (hp + dealt) > max {",
+  "new": "        if false {"
+ },
+ {
+  "name": "berserk-total",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        let dealt = if self.move_multihit && (anger_shell || !damage.smart) {",
+  "new": "        let dealt = if false {"
+ },
+ {
+  "name": "moody",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                        self.moody(s, p);\n",
+  "new": ""
+ }
+]

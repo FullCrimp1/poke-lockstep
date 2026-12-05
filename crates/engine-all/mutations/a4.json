@@ -1,0 +1,213 @@
+[
+ {
+  "name": "chlorophyll",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "Ability::Chlorophyll => self.weather_is_sun((side, pokemon)),",
+  "new": "Ability::Chlorophyll => self.weather_is_rain((side, pokemon)),"
+ },
+ {
+  "name": "swiftswim",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "Ability::SwiftSwim => self.weather_is_rain((side, pokemon)),",
+  "new": "Ability::SwiftSwim => self.weather_is_sun((side, pokemon)),"
+ },
+ {
+  "name": "sandrush",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "Ability::SandRush => self.weather() == Weather::Sand,",
+  "new": "Ability::SandRush => false,"
+ },
+ {
+  "name": "slushrush",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "Ability::SlushRush => self.weather().icy(),",
+  "new": "Ability::SlushRush => false,"
+ },
+ {
+  "name": "surgesurfer",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "Ability::SurgeSurfer => self.field.terrain == Terrain::Electric,",
+  "new": "Ability::SurgeSurfer => false,"
+ },
+ {
+  "name": "quickfeet-mod",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "ability == Ability::QuickFeet && mon.status != Status::None,",
+  "new": "false,"
+ },
+ {
+  "name": "quickfeet-par",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "            if mon.status == Status::Paralysis && ability != Ability::QuickFeet && !gen4_par {",
+  "new": "            if mon.status == Status::Paralysis  && !gen4_par {"
+ },
+ {
+  "name": "unburden-mod",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                    state.volatiles.unburden\n                        && mon.item().is_none()\n                        && self.ability(side, pokemon) != Ability::NoAbility,",
+  "new": "                    false,"
+ },
+ {
+  "name": "unburden-holding",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                    state.volatiles.unburden\n                        && mon.item().is_none()\n                        && self.ability(side, pokemon) != Ability::NoAbility,",
+  "new": "                    state.volatiles.unburden\n                        &&  self.ability(side, pokemon) != Ability::NoAbility,"
+ },
+ {
+  "name": "unburden-use",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        self.ability_handler_ties(&holders);\n        self.unburden_on_item_gone(side, pokemon);\n",
+  "new": "        self.ability_handler_ties(&holders);\n"
+ },
+ {
+  "name": "unburden-take",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        self.unburden_on_item_gone(side, pokemon);\n        if self.item_stays_with(item, (side, pokemon))\n            || !knock_off && source != (side, pokemon) && self.item_kept_from(item, source)\n        {",
+  "new": "        \n        if self.item_stays_with(item, (side, pokemon))\n            || !knock_off && source != (side, pokemon) && self.item_kept_from(item, source)\n        {"
+ },
+ {
+  "name": "unburden-ability",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "if self.ability(side, pokemon) == Ability::Unburden {",
+  "new": "if true {"
+ },
+ {
+  "name": "unburden-end",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            Ability::Unburden => self.st_mut(side, pokemon).volatiles.unburden = false,\n",
+  "new": ""
+ },
+ {
+  "name": "speedboost-active",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "if self.ability(s, p) == Ability::SpeedBoost && !self.newly_switched(s, p) {",
+  "new": "if self.ability(s, p) == Ability::SpeedBoost {"
+ },
+ {
+  "name": "speedboost-suppressed",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "if self.ability(s, p) == Ability::SpeedBoost && !self.newly_switched(s, p) {",
+  "new": "if !self.newly_switched(s, p) {"
+ },
+ {
+  "name": "sandrush-immune",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                        Ability::SandForce | Ability::SandRush | Ability::SandVeil => {",
+  "new": "                        Ability::SandForce  | Ability::SandVeil => {"
+ },
+ {
+  "name": "unburden-ignored",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                        && mon.item().is_none()\n                        && self.ability(side, pokemon) != Ability::NoAbility,",
+  "new": "                        && mon.item().is_none(),"
+ },
+ {
+  "name": "prankster-priority",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                Ability::Prankster if showdown_category(data) == Some(Category::Status) => {\n                    action.priority += 1;\n",
+  "new": "                Ability::Prankster if showdown_category(data) == Some(Category::Status) => {\n"
+ },
+ {
+  "name": "prankster-status",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "Ability::Prankster if showdown_category(data) == Some(Category::Status) => {",
+  "new": "Ability::Prankster => {"
+ },
+ {
+  "name": "prankster-flag",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                    action.set(Action::PRANKSTER, true);\n",
+  "new": ""
+ },
+ {
+  "name": "prankster-immune",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if action.has(Action::PRANKSTER)\n            && self.rules.generation >= 7\n            && self.has_ability(side, user, Ability::Prankster)\n        {",
+  "new": "        if false\n        {"
+ },
+ {
+  "name": "prankster-ally",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                s == side || !chart.immune_to_effect(\"prankster\", &self.types(s, p))",
+  "new": "                 !chart.immune_to_effect(\"prankster\", &self.types(s, p))"
+ },
+ {
+  "name": "galewings",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                Ability::GaleWings\n                    if data.move_type == Type::Flying\n                        && (mon.hp == mon.max_hp() || self.rules.generation <= 6) =>\n                {\n                    action.priority += 1;",
+  "new": "                Ability::GaleWings\n                    if data.move_type == Type::Flying\n                        && (mon.hp == mon.max_hp() || self.rules.generation <= 6) =>\n                {\n                    "
+ },
+ {
+  "name": "galewings-fullhp",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                    if data.move_type == Type::Flying\n                        && (mon.hp == mon.max_hp() || self.rules.generation <= 6) =>",
+  "new": "                    if data.move_type == Type::Flying =>"
+ },
+ {
+  "name": "quickdraw",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                            action.set(Action::FRACTION_UP, true);\n",
+  "new": ""
+ },
+ {
+  "name": "quickdraw-status",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                            if showdown_category(data) != Some(Category::Status)\n                                && self.rng.chance(3, 10) =>",
+  "new": "                            if self.rng.chance(3, 10) =>"
+ },
+ {
+  "name": "quickdraw-odds",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                                && self.rng.chance(3, 10) =>",
+  "new": "                                && self.rng.chance(4, 10) =>"
+ },
+ {
+  "name": "stall",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                        Ability::Stall => action.set(Action::FRACTION_DOWN, true),\n",
+  "new": ""
+ },
+ {
+  "name": "fraction-sort",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "(10 * i64::from(b.priority) + b.fraction()) - (10 * i64::from(a.priority) + a.fraction());",
+  "new": "(10 * i64::from(b.priority)) - (10 * i64::from(a.priority));"
+ },
+ {
+  "name": "fraction-requeue",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                } else if action.kind == ActionKind::Move {",
+  "new": "                } else if action.kind == ActionKind::Move && !self.mid_turn {"
+ },
+ {
+  "name": "recharge-category",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "    (data.id != \"recharge\").then_some(data.category)",
+  "new": "    Some(data.category)"
+ },
+ {
+  "name": "frz-gather",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if self.mon(t.0, t.1).status == Status::Freeze {\n                let thaw",
+  "new": "            if false {\n                let thaw"
+ },
+ {
+  "name": "frz-fainted",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if self.mon(t.0, t.1).status == Status::Freeze {\n                let thaw",
+  "new": "            if self.mon(t.0, t.1).hp > 0 && self.mon(t.0, t.1).status == Status::Freeze {\n                let thaw"
+ },
+ {
+  "name": "resort-flags",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                    self.queue.set(i, a);",
+  "new": "                    let mut queued = self.queue.get(i);\n                    queued.speed = a.speed;\n                    queued.priority = a.priority;\n                    self.queue.set(i, queued);"
+ },
+ {
+  "name": "round-slot",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    a.kind == ActionKind::Move\n                        && !a.z\n                        && self.aimed_move_data(&a).script == Script::Round",
+  "new": "                    a.kind == ActionKind::Move\n                        && !a.z\n                        && self.move_data(usize::from(a.side), a.pokemon, a.move_slot).script == Script::Round",
+  "note": "hard to stage: differs only when a queued action's slot no longer holds a move (a transformed Pokémon reverting before it acts), where the slot read panics; found by the sweep at offset 6450"
+ }
+]

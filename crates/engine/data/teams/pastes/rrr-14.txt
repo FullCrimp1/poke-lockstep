@@ -1,0 +1,60 @@
+Mr. Mime (F) @ Twisted Spoon  
+Ability: Technician  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 SpD  
+Mild Nature  
+- Psychic  
+- Taunt  
+- Thunder Wave  
+- Expanding Force  
+
+Tauros (Tauros-Paldea-Combat) (M) @ Sitrus Berry  
+Ability: Cud Chew  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Lonely Nature  
+- Raging Bull  
+- Iron Tail  
+- Swagger  
+- Megahorn  
+
+Kangaskhan (F) @ Life Orb  
+Ability: Early Bird  
+Level: 50  
+EVs: 32 Atk / 32 SpD / 2 Spe  
+Lonely Nature  
+- Double-Edge  
+- Drain Punch  
+- Rock Slide  
+- Bulldoze  
+
+Rhyperior (M)  
+Ability: Reckless  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Brave Nature  
+- Earthquake  
+- Fire Fang  
+- Double-Edge  
+- Thief  
+
+Kommo-o (F) @ Leftovers  
+Ability: Soundproof  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 Spe  
+Modest Nature  
+- Clanging Scales  
+- Taunt  
+- Draco Meteor  
+- Vacuum Wave  
+
+Pawmot (F) @ Magnet  
+Ability: Iron Fist  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Adamant Nature  
+- Double Shock  
+- Encore  
+- Electroweb  
+- Revival Blessing  
+

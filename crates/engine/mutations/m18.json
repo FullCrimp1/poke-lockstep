@@ -1,0 +1,104 @@
+[
+ {
+  "name": "lock-choice",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "|| volatiles.rampage.lock_slot().is_some() {",
+  "new": "|| volatiles.rampage.lock_slot().is_some_and(|_| false) {"
+ },
+ {
+  "name": "lock-pp",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        let locked = volatiles.charging.two_turn() > 0 || volatiles.rampage.lock_slot().is_some();",
+  "new": "        let locked = volatiles.charging.two_turn() > 0;"
+ },
+ {
+  "name": "lock-restart",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "                if rampage.true_duration() >= 2 {\n",
+  "new": "                if rampage.true_duration() >= 3 {\n"
+ },
+ {
+  "name": "lock-draw",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "                let turns = self.rng.random_range(2, 4) as u8;",
+  "new": "                let turns = 3;"
+ },
+ {
+  "name": "uproar-restart",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "                if rampage.uproar() > 0 {\n                    return false;\n                }",
+  "new": "                if false {\n                    return false;\n                }"
+ },
+ {
+  "name": "lock-res-sleep",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                if self.mon(side, pokemon).status == Status::Sleep {\n                    self.st_mut(side, pokemon).volatiles.rampage.end_locked();",
+  "new": "                if false {\n                    self.st_mut(side, pokemon).volatiles.rampage.end_locked();"
+ },
+ {
+  "name": "lock-res-true",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                    rampage.set_true_duration(rampage.true_duration().saturating_sub(1));",
+  "new": "                    rampage.set_true_duration(rampage.true_duration());"
+ },
+ {
+  "name": "lock-end-confuse",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "        if left <= 1 {\n            self.add_volatile_from((side, pokemon), \"confusion\"",
+  "new": "        if left <= 0 {\n            self.add_volatile_from((side, pokemon), \"confusion\""
+ },
+ {
+  "name": "lock-aftermove",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                        if self.st(side, user).volatiles.rampage.locked() == 1 {\n                            self.end_locked_move(side, user);",
+  "new": "                        if false {\n                            self.end_locked_move(side, user);"
+ },
+ {
+  "name": "charge-tie",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            if volatiles.assorted.charge() {\n                handlers.push(self.handler(",
+  "new": "            if false {\n                handlers.push(self.handler("
+ },
+ {
+  "name": "uproar-res-tc",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                if volatiles.locks.throat_chop() > 0\n                    || volatiles.locks.last_move() == Some(STRUGGLE)",
+  "new": "                if volatiles.locks.last_move() == Some(STRUGGLE)"
+ },
+ {
+  "name": "uproar-order",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                        order: 28,\n                        priority: 0,\n                        speed,\n                        sub_order: 1,",
+  "new": "                        order: 1,\n                        priority: 0,\n                        speed,\n                        sub_order: 1,"
+ },
+ {
+  "name": "uproar-sleep",
+  "file": "crates/engine/src/turn/status.rs",
+  "old": "                SetStatus::Uproar => status == Status::Sleep,",
+  "new": "                SetStatus::Uproar => false,"
+ },
+ {
+  "name": "uproar-tie",
+  "file": "crates/engine/src/turn/status.rs",
+  "old": "        self.sort_handlers(&mut handlers);\n        for &h in &handlers {\n            let stops = match h.effect {",
+  "new": "        for &h in &handlers {\n            let stops = match h.effect {"
+ },
+ {
+  "name": "uproar-rest",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                if !self.set_status_event((s, p), Status::Sleep, (side, user)) {\n                    continue;",
+  "new": "                if false {\n                    continue;"
+ },
+ {
+  "name": "uproar-wake",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                        && self.mon(s, p).status == Status::Sleep\n                    {\n                        self.clear_status(s, p);",
+  "new": "                        && false\n                    {\n                        self.clear_status(s, p);"
+ },
+ {
+  "name": "gigaton",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            || data.flags.has(\"cantusetwice\") && locks.last_move() == Some(slot)",
+  "new": "            || false && locks.last_move() == Some(slot)"
+ }
+]

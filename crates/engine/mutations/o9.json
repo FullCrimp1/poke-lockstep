@@ -1,0 +1,92 @@
+[
+ {
+  "name": "o9-unaware-ties-two",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "let ties = self.unaware_holders() >= 2;",
+  "new": "let ties = self.unaware_holders() >= 3;"
+ },
+ {
+  "name": "o9-cached-speed-fainted",
+  "file": "crates/engine/src/turn/queue.rs",
+  "old": "        } else if cached\n            && let Some(slot) = self.slot_of(side, action.pokemon)\n            && !self.mon(side, action.pokemon).fainted()\n",
+  "new": "        } else if cached\n            && let Some(slot) = self.slot_of(side, action.pokemon)\n"
+ },
+ {
+  "name": "o9-commit-cached-ties",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        let cached = !self.update_speed();\n        let old = self.queue;",
+  "new": "        let cached = {\n            self.update_speed();\n            true\n        };\n        let old = self.queue;"
+ },
+ {
+  "name": "o9-requeue-cached-ties",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "            let cached = !self.update_speed();\n            for i in 0..self.queue.len() {",
+  "new": "            let cached = {\n                self.update_speed();\n                true\n            };\n            for i in 0..self.queue.len() {"
+ },
+ {
+  "name": "o9-sorted-skip-ties",
+  "file": "crates/engine/src/turn/events.rs",
+  "old": "if items.windows(2).all(|w| compare(&w[0], &w[1]) < 0) {",
+  "new": "if items.windows(2).all(|w| compare(&w[0], &w[1]) <= 0) {"
+ },
+ {
+  "name": "o9-queue-sorted-ties",
+  "file": "crates/engine/src/turn/mod.rs",
+  "old": ".all(|w| w[0].sort_key() < w[1].sort_key())",
+  "new": ".all(|w| w[0].sort_key() <= w[1].sort_key())"
+ },
+ {
+  "name": "o9-queue-key-speed",
+  "file": "crates/engine/src/turn/mod.rs",
+  "old": "            -i32::from(speed),\n        )",
+  "new": "            i32::from(speed),\n        )"
+ },
+ {
+  "name": "o9-residual-rampage-group",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                    || v.rampage != Rampage::default()\n",
+  "new": ""
+ },
+ {
+  "name": "o9-residual-gem",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": ".take(if v.one_turn == OneTurn::default() {",
+  "new": ".take(if v.one_turn != OneTurn::default() {"
+ },
+ {
+  "name": "o9-types-roost",
+  "file": "crates/engine/src/turn/field.rs",
+  "old": "            && !roost\n",
+  "new": "\n"
+ },
+ {
+  "name": "o9-each-event-order",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "i64::from(b.0) - i64::from(a.0)",
+  "new": "i64::from(a.0) - i64::from(b.0)"
+ },
+ {
+  "name": "o9-speed-quick-feet",
+  "file": "crates/engine/src/turn/queue.rs",
+  "old": "                    | Ability::SurgeSurfer\n                    | Ability::QuickFeet\n",
+  "new": "                    | Ability::SurgeSurfer\n"
+ },
+ {
+  "name": "o9-speed-scarf",
+  "file": "crates/engine/src/turn/queue.rs",
+  "old": "ItemEffect::ChoiceScarf | ItemEffect::IronBall => self.item(side, pokemon),",
+  "new": "ItemEffect::IronBall => self.item(side, pokemon),"
+ },
+ {
+  "name": "o9-present-locks-group",
+  "file": "crates/engine/src/battle.rs",
+  "old": "        if u32::from_le_bytes(l.0) & Self::LOCKS != 0 {",
+  "new": "        if u32::from_le_bytes(l.0) & Self::LOCKS & !0xff != 0 {"
+ },
+ {
+  "name": "o9-present-rampage-group",
+  "file": "crates/engine/src/battle.rs",
+  "old": "        if u16::from_le_bytes(self.rampage.0) != 0 {",
+  "new": "        if u16::from_le_bytes(self.charging.0) != 0 {"
+ }
+]

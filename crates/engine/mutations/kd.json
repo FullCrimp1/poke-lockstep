@@ -1,0 +1,40 @@
+[
+ {
+  "name": "kd-unknown-type-maybe-trap",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                    if !self.trapping_immune(side, pokemon) || self.st(side, pokemon).unknown_type()\n                    {",
+  "new": "                    if !self.trapping_immune(side, pokemon) {"
+ },
+ {
+  "name": "kd-unknown-type-transform",
+  "file": "crates/engine/src/turn/switching.rs",
+  "old": "        if s != side || them.unknown_type() {\n",
+  "new": "        if false {\n"
+ },
+ {
+  "name": "kd-known-type-after-an-attack",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                    let mut kept = if attacked & !ActiveState::TYPE_NOT_KNOWN != 0 {\n                        0\n",
+  "new": "                    let mut kept = if attacked & !ActiveState::TYPE_NOT_KNOWN != 0 {\n                        attacked & ActiveState::TYPE_NOT_KNOWN\n"
+ },
+ {
+  "name": "kd-got-attacked-hit-loop",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    self.sides[s].slots[slot].got_attacked(side, user);\n",
+  "new": ""
+ },
+ {
+  "name": "kd-attacked-by-prune",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                            kept |= attacked & ActiveState::attacker_bit(s, p);\n",
+  "new": "                            kept |= attacked & !ActiveState::TYPE_NOT_KNOWN;\n",
+  "note": "Only a Transform move user can show it (Imposter enters with no entries): an entry from an attacker that left survives the turn's end, then a later Transform into a foe would read as known at once. Every turn's end with an entry makes the type known, so an Imposter Ditto never carries a stale one; not scripted (Mew's Transform after an attacker leaves)."
+ },
+ {
+  "name": "kd-unknown-type-set-types",
+  "file": "crates/engine/src/turn/field.rs",
+  "old": "        state.attacked_by &= !ActiveState::TYPE_NOT_KNOWN;\n    }\n",
+  "new": "    }\n",
+  "note": "In gen 7 and on every setType from a foe's or ally's move (Soak) is also gotAttacked, which makes the type known at the turn's end anyway; only the user's own setType (a copied Protean or Libero, or Reflect Type) shows it within a turn, and only for a Ghost it makes immune; not scripted."
+ }
+]

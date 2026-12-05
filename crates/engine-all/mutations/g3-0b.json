@@ -1,0 +1,287 @@
+[
+ {
+  "name": "g3-hit-update",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                if self.rules.generation > 3\n                    || effects.multihit.is_some()",
+  "new": "                if self.rules.generation > 2\n                    || effects.multihit.is_some()"
+ },
+ {
+  "name": "g3-no-faint-after-loop",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if self.rules.generation >= 5 {\n                self.faint_messages(user_down);",
+  "new": "            if self.rules.generation >= 3 {\n                self.faint_messages(user_down);"
+ },
+ {
+  "name": "g3-status-no-update",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            let gen3_no_damage = self.rules.generation <= 3",
+  "new": "            let gen3_no_damage = self.rules.generation <= 2"
+ },
+ {
+  "name": "g3-immunity-noted",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if (4..=6).contains(&self.rules.generation) || gen2 {",
+  "new": "            if (3..=6).contains(&self.rules.generation) || gen2 {"
+ },
+ {
+  "name": "g3-replace-after-move",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        let after_moves = generation <= 3\n",
+  "new": "        let after_moves = generation <= 2\n"
+ },
+ {
+  "name": "g3-singles-faint-cancel",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "if self.rules.generation <= 3 && self.active_per_side() == 1 {",
+  "new": "if self.rules.generation <= 2 && self.active_per_side() == 1 {"
+ },
+ {
+  "name": "g3-spite",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    self.rng.random_range(2, 6) as u8\n                } else {\n                    4",
+  "new": "                    4\n                } else {\n                    4"
+ },
+ {
+  "name": "g3-counter-hp",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "|| self.rules.generation <= 3 && used.data.script == Script::HiddenPower",
+  "new": "|| self.rules.generation <= 2 && used.data.script == Script::HiddenPower"
+ },
+ {
+  "name": "g3-taunt-2",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"taunt\" => Some(2),",
+  "new": "\"taunt\" => Some(3),"
+ },
+ {
+  "name": "g3-encore",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"encore\" => Some(self.rng.random_range(3, 7) as u8),",
+  "new": "\"encore\" => Some(self.rng.random_range(4, 9) as u8),"
+ },
+ {
+  "name": "g3-disable",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"disable\" => Some(self.rng.random_range(2, 6) as u8),",
+  "new": "\"disable\" => Some(self.rng.random_range(4, 8) as u8),"
+ },
+ {
+  "name": "g3-disable-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "if self.rules.generation <= 3 && h.effect.effect == ResidualEffect::Lock(2) {",
+  "new": "if self.rules.generation <= 2 && h.effect.effect == ResidualEffect::Lock(2) {"
+ },
+ {
+  "name": "g3-taunt-priority",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "let taunt_priority = if self.rules.generation <= 3 { 0 } else { 5 };",
+  "new": "let taunt_priority = if self.rules.generation <= 2 { 0 } else { 5 };"
+ },
+ {
+  "name": "g3-uproar",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                    self.rng.random_range(2, 6) as u8\n                } else if self.rules.generation <= 4 {",
+  "new": "                    self.rng.random_range(3, 7) as u8\n                } else if self.rules.generation <= 4 {"
+ },
+ {
+  "name": "g3-skipped-time",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "mon.status_time = mon.status_time.saturating_add(mon.skipped_time());",
+  "new": "mon.status_time = mon.status_time.saturating_add(0);"
+ },
+ {
+  "name": "g3-doom-desire-physical",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "physical: generation <= 3 && data.id == \"doomdesire\",",
+  "new": "physical: false,"
+ },
+ {
+  "name": "g3-fury-cutter-onhit",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "if data.script == Script::FuryCutter && self.rules.generation <= 3 {",
+  "new": "if data.script == Script::FuryCutter && self.rules.generation <= 2 {"
+ },
+ {
+  "name": "g3-fury-cutter-no-hit",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "if hit == 1 && self.rules.generation > 3",
+  "new": "if hit == 1 && self.rules.generation > 2"
+ },
+ {
+  "name": "g3-nature-power-swift",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "_ if self.rules.generation <= 3 => \"swift\",",
+  "new": "_ if self.rules.generation <= 2 => \"swift\","
+ },
+ {
+  "name": "g3-stockpile",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                if self.rules.generation > 3 {\n                    let mut boosts = [0; 7];\n                    boosts[1] = 1;",
+  "new": "                if self.rules.generation > 2 {\n                    let mut boosts = [0; 7];\n                    boosts[1] = 1;"
+ },
+ {
+  "name": "g3-conversion-own",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "(m.id != \"conversion\" || generation <= 3)",
+  "new": "(m.id != \"conversion\" || generation <= 2)"
+ },
+ {
+  "name": "g3-struggle-recoil",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "if data.id == \"struggle\" && self.rules.generation > 3 {",
+  "new": "if data.id == \"struggle\" && self.rules.generation > 2 {"
+ },
+ {
+  "name": "g3-struggle-rock-head",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            self.deal_damage(side, user, share(dealt, n, d * scale).max(1));",
+  "new": "            self.deal_recoil(side, user, share(dealt, n, d * scale).max(1));"
+ },
+ {
+  "name": "g3-bide-accuracy",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if self.misses_invulnerable(side, user, data, target)\n                || !self.accuracy_check(side, user, data, true, target, false)\n                || self",
+  "new": "            if self.misses_invulnerable(side, user, data, target)\n                \n                || self"
+ },
+ {
+  "name": "g3-pursuit-loc",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "&& self.st(s, p).volatiles.pursuit_loc != self.loc_of(s, (side, pokemon))",
+  "new": "&& self.st(s, p).volatiles.pursuit_loc == 99"
+ },
+ {
+  "name": "g3-ingrain",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "|| volatiles.lingering.ingrain() && self.rules.generation >= 4",
+  "new": "|| volatiles.lingering.ingrain()"
+ },
+ {
+  "name": "g3-hjk-immune",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    if self.rules.generation <= 3\n                        && fail_target.is_some_and(|t| {",
+  "new": "                    if self.rules.generation <= 2\n                        && fail_target.is_some_and(|t| {"
+ },
+ {
+  "name": "g3-sport-user",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "let target = if self.rules.generation <= 3 {\n                            (side, user)",
+  "new": "let target = if self.rules.generation <= 2 {\n                            (side, user)"
+ },
+ {
+  "name": "g3-truant-turn",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "let truant_turn = !self.mon(s, p).truant_turn();",
+  "new": "let truant_turn = !self.st(s, p).volatiles.truant;"
+ },
+ {
+  "name": "g3-status-spread-update",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "update_due = data.category != Category::Status\n",
+  "new": "update_due = true\n"
+ },
+ {
+  "name": "g3-spread-total",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "merged.total = r.total;",
+  "new": "merged.total += r.total;"
+ },
+ {
+  "name": "g3-flash-fire-sure",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "sure_hit |= flash_fire && self.rules.generation >= 5;",
+  "new": "sure_hit |= flash_fire;",
+  "note": "gen 3 rolls a single-target move's accuracy before TryHit and meets a spread move's absorbs in the hit loop, where sure_hit no longer changes: unobservable"
+ },
+ {
+  "name": "g3-calling-no-update",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "        if self.rules.generation <= 3 {\n            return;\n        }\n        self.update();",
+  "new": "        self.update();"
+ },
+ {
+  "name": "g3-mirror-list",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "if self.rules.generation <= 3 {\n                        NO_MIRROR_GEN3",
+  "new": "if self.rules.generation <= 2 {\n                        NO_MIRROR_GEN3"
+ },
+ {
+  "name": "g3-present-heal",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    || present == Some(0)\n                    || data.script == Script::Bide);",
+  "new": "                    || data.script == Script::Bide);"
+ },
+ {
+  "name": "g3-conversion2-own",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "let keep_own = self.rules.generation <= 3;",
+  "new": "let keep_own = self.rules.generation <= 2;"
+ },
+ {
+  "name": "g3-brick-break-foes",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            let screen_side = if self.rules.generation <= 3 {",
+  "new": "            let screen_side = if self.rules.generation <= 2 {"
+ },
+ {
+  "name": "g3-struggle-mirror-record",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                .filter(|_| self.rules.generation <= 3)\n        });",
+  "new": "                .filter(|_| self.rules.generation <= 2)\n        });",
+  "note": "only a forced Struggle (no PP left: the engine's Struggle with no move id) takes this path; the scenarios' Struggle is a known move, recorded by its id"
+ },
+ {
+  "name": "g3-freeze-clause",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "        if self.rules.battle_rules.has(\"freezeclausemod\") {",
+  "new": "        if false && self.rules.battle_rules.has(\"freezeclausemod\") {"
+ },
+ {
+  "name": "g3-reversal-48",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            Script::Reversal if self.rules.generation == 4 => {",
+  "new": "            Script::Reversal if self.rules.generation <= 4 => {"
+ },
+ {
+  "name": "g3-departed-user-ability",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            None => self.sheet(side, user).ability,\n            Some(_) if matches!(self.rules.generation, 3 | 4)",
+  "new": "            None => self.ability(side, user),\n            Some(_) if matches!(self.rules.generation, 3 | 4)"
+ },
+ {
+  "name": "g3-failed-move-record",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if self.rules.generation <= 3 && !gen3_spread && !immune_break {\n                for &t in &hit {",
+  "new": "            if self.rules.generation <= 2 && !gen3_spread && !immune_break {\n                for &t in &hit {"
+ },
+ {
+  "name": "g3-blizzard-hail",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "(Script::SnowAccuracy, Weather::Snow | Weather::Hail) if self.rules.generation >= 4 => {",
+  "new": "(Script::SnowAccuracy, Weather::Snow | Weather::Hail) if self.rules.generation >= 3 => {"
+ },
+ {
+  "name": "g3-bide-sleep",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "        if self.rules.generation == 4\n            && matches!(status, Status::Sleep | Status::Freeze)",
+  "new": "        if self.rules.generation <= 4\n            && matches!(status, Status::Sleep | Status::Freeze)"
+ },
+ {
+  "name": "g3-bide-start-update",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    || data.script == Script::Bide);",
+  "new": "                    || false);"
+ },
+ {
+  "name": "g3-heal-bell-soundproof",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "self.rules.generation <= 4 && data.id == \"healbell\";",
+  "new": "self.rules.generation <= 2 && data.id == \"healbell\";"
+ },
+ {
+  "name": "g3-rapid-spin-self",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if data.script == Script::RapidSpin\n            && self.rules.generation <= 4",
+  "new": "        if data.script == Script::RapidSpin\n            && self.rules.generation <= 2",
+  "note": "the self.onHit frees the user just as the inherited onAfterHit does a moment later: only a handler between them (none in gens 3-4's Rapid Spin hits) could tell"
+ }
+]

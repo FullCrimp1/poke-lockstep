@@ -1,0 +1,60 @@
+Simisear (M) @ Charcoal  
+Ability: Gluttony  
+Level: 50  
+EVs: 2 HP / 32 SpA / 32 Spe  
+Hasty Nature  
+- Flamethrower  
+- Superpower  
+- Taunt  
+- Heat Wave  
+
+Araquanid (F) @ Leftovers  
+Ability: Water Bubble  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 Spe  
+Naive Nature  
+- Liquidation  
+- Skitter Smack  
+- Sticky Web  
+- Facade  
+
+Infernape (F) @ Life Orb  
+Ability: Iron Fist  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Lonely Nature  
+- Flare Blitz  
+- Bulk Up  
+- Aerial Ace  
+- Close Combat  
+
+Mabosstiff (M) @ Black Glasses  
+Ability: Stakeout  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Adamant Nature  
+- Jaw Lock  
+- Body Slam  
+- Comeuppance  
+- Fire Fang  
+
+Spiritomb (F) @ Iron Ball  
+Ability: Pressure  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Relaxed Nature  
+- Foul Play  
+- Trick  
+- Shadow Sneak  
+- Hypnosis  
+
+Excadrill (M) @ Excadrite  
+Ability: Sand Force  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 SpD  
+Careful Nature  
+- Earthquake  
+- Bulldoze  
+- Substitute  
+- Swords Dance  
+

@@ -1,0 +1,7 @@
+[
+ {
+  "name": "guard-try-before-prepare",
+  "old": "                if matches!(data.script, Script::WideGuard | Script::QuickGuard) && !self.will_act()\n                {\n                    break 'used true;\n                }\n",
+  "new": ""
+ }
+]

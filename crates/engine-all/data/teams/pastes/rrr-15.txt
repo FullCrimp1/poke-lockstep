@@ -1,0 +1,60 @@
+Excadrill (M) @ Excadrite  
+Ability: Sand Rush  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Naughty Nature  
+- Earthquake  
+- Aerial Ace  
+- Dig  
+- Stomping Tantrum  
+
+Spiritomb (F) @ Black Glasses  
+Ability: Pressure  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Lonely Nature  
+- Foul Play  
+- Hypnosis  
+- Destiny Bond  
+- Shadow Ball  
+
+Blaziken (M) @ Blazikenite  
+Ability: Blaze  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Brave Nature  
+- Close Combat  
+- Reversal  
+- Shadow Claw  
+- Double-Edge  
+
+Dedenne (M) @ Magnet  
+Ability: Plus  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 SpD  
+Bold Nature  
+- Thunderbolt  
+- U-turn  
+- Magnet Rise  
+- Thunder  
+
+Mimikyu (M) @ Sitrus Berry  
+Ability: Disguise  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Spe  
+Naughty Nature  
+- Play Rough  
+- Curse  
+- Taunt  
+- Drain Punch  
+
+Kleavor (F) @ Hard Stone  
+Ability: Swarm  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Impish Nature  
+- Stone Axe  
+- Sandstorm  
+- Dual Wingbeat  
+- Stone Edge  
+

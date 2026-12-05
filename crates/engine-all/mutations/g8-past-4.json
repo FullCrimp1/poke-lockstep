@@ -1,0 +1,57 @@
+[
+ {
+  "name": "magic-coat-bounce",
+  "old": "                    let prankster = self.st(s, p).volatiles.magic_coat_prankster;\n                    self.magic_bounce(action, data, (s, p), prankster);\n                    try_hit_failed = true;\n                    smart = false;\n                    continue;",
+  "new": "                    let _ = self.st(s, p).volatiles.magic_coat_prankster;"
+ },
+ {
+  "name": "magic-coat-prankster",
+  "old": "                    self.magic_bounce(action, data, (s, p), prankster);",
+  "new": "                    self.magic_bounce(action, data, (s, p), !prankster);"
+ },
+ {
+  "name": "magic-coat-prankster-start",
+  "old": "            self.st_mut(side, user).volatiles.magic_coat_prankster = action.has(Action::PRANKSTER);",
+  "new": "            self.st_mut(side, user).volatiles.magic_coat_prankster = false;"
+ },
+ {
+  "name": "magic-coat-side",
+  "old": "                                self.magic_bounce(action, data, holder, false);\n                                break 'used true;\n                            }\n                            continue;",
+  "new": "                            }\n                            continue;"
+ },
+ {
+  "name": "magic-coat-reflectable",
+  "old": "                    && self.st(s, p).volatiles.one_turn.has(OneTurn::MAGIC_COAT)\n                    && !action.has(Action::BOUNCED)\n                    && data.flags.has(\"reflectable\")",
+  "new": "                    && self.st(s, p).volatiles.one_turn.has(OneTurn::MAGIC_COAT)\n                    && !action.has(Action::BOUNCED)"
+ },
+ {
+  "name": "shell-trap-spring",
+  "old": "                self.st_mut(s, p).volatiles.shell_trap_hit = true;\n",
+  "new": ""
+ },
+ {
+  "name": "shell-trap-physical",
+  "old": "            if held.has(OneTurn::SHELL_TRAP) && s != side && used.physical {",
+  "new": "            if held.has(OneTurn::SHELL_TRAP) && s != side {"
+ },
+ {
+  "name": "shell-trap-ally",
+  "old": "            if held.has(OneTurn::SHELL_TRAP) && s != side && used.physical {",
+  "new": "            if held.has(OneTurn::SHELL_TRAP) && used.physical {"
+ },
+ {
+  "name": "shell-trap-prioritize",
+  "old": "                if let Some(index) = self.queued_move_index(s, p) {\n                    let mut action = self.queue.remove(index);\n                    action.order = 3;\n                    action.set(Action::AFTER_ROUND, false);\n                    self.queue.insert(0, action);\n                }\n            }\n            if held.has(OneTurn::BEAK_BLAST)",
+  "new": "            }\n            if held.has(OneTurn::BEAK_BLAST)"
+ },
+ {
+  "name": "shell-trap-fails",
+  "old": "                && !(trap.one_turn.has(OneTurn::SHELL_TRAP) && trap.shell_trap_hit)",
+  "new": "                && false"
+ },
+ {
+  "name": "shell-trap-reset",
+  "old": "                            self.st_mut(side, action.pokemon).volatiles.shell_trap_hit = false;\n",
+  "new": ""
+ }
+]

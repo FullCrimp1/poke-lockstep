@@ -1,0 +1,7 @@
+[
+ {
+  "name": "later-hit-immune",
+  "old": "                    immune_break = !smart;\n                    break;",
+  "new": "                    immune_break = false;"
+ }
+]

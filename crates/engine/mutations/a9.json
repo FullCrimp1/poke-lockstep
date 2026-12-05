@@ -1,0 +1,158 @@
+[
+ {
+  "name": "forecast",
+  "file": "crates/engine/src/turn/field.rs",
+  "old": "            self.forme_change(side, pokemon, forme);",
+  "new": "            let _ = forme;"
+ },
+ {
+  "name": "forecast-start",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "            Ability::Forecast => self.forecast(side, pokemon),\n",
+  "new": ""
+ },
+ {
+  "name": "cloud-nine-ending",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "                self.st_mut(side, pokemon).ability_state = 1;\n                self.weather_change();",
+  "new": "                self.weather_change();"
+ },
+ {
+  "name": "mimicry",
+  "file": "crates/engine/src/turn/field.rs",
+  "old": "        if self.types(side, pokemon).to_vec() != types {\n            self.set_types(side, pokemon, &types);\n        }",
+  "new": "        let _ = types;"
+ },
+ {
+  "name": "mimicry-start",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "            Ability::Mimicry => self.mimicry(side, pokemon),\n",
+  "new": ""
+ },
+ {
+  "name": "mimicry-terrain-ends",
+  "file": "crates/engine/src/turn/field.rs",
+  "old": "                Dex::get().species(base).types.clone()\n",
+  "new": "                let _ = base;\n                self.types(side, pokemon).to_vec()\n"
+ },
+ {
+  "name": "protean",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            self.set_types(side, user, &[t]);\n            self.st_mut(side, user).ability_state = 1;",
+  "new": "            self.st_mut(side, user).ability_state = 1;"
+ },
+ {
+  "name": "stance-change",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    self.forme_change(side, user, forme);",
+  "new": "                    let _ = forme;"
+ },
+ {
+  "name": "stance-change-shield",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                let forme = if data.id == \"kingsshield\" {\n                    \"aegislash\"",
+  "new": "                let forme = if false {\n                    \"aegislash\""
+ },
+ {
+  "name": "forme-stats",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        state.stats.copy_from_slice(&stats[stat::ATK..=stat::SPE]);\n        state.speed = stats[stat::SPE] as i16;\n        state.set_types = [0, 0];",
+  "new": "        state.speed = stats[stat::SPE] as i16;\n        state.set_types = [0, 0];"
+ },
+ {
+  "name": "forme-speed",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        state.stats.copy_from_slice(&stats[stat::ATK..=stat::SPE]);\n        state.speed = stats[stat::SPE] as i16;\n        state.set_types = [0, 0];",
+  "new": "        state.stats.copy_from_slice(&stats[stat::ATK..=stat::SPE]);\n        state.set_types = [0, 0];"
+ },
+ {
+  "name": "zero-to-hero",
+  "file": "crates/engine/src/turn/switching.rs",
+  "old": "                    self.mon_mut(side, pokemon).set_forme_changed();",
+  "new": "                    let _ = base;"
+ },
+ {
+  "name": "zero-to-hero-stats",
+  "file": "crates/engine/src/turn/mod.rs",
+  "old": "        if mon.forme_changed() {",
+  "new": "        if false {"
+ },
+ {
+  "name": "hunger-switch",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                        self.forme_change(s, p, forme);",
+  "new": "                        let _ = forme;"
+ },
+ {
+  "name": "aura-wheel-hangry",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    Type::Dark\n                } else {\n                    data.move_type",
+  "new": "                    data.move_type\n                } else {\n                    data.move_type"
+ },
+ {
+  "name": "plus-minus",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                Ability::Plus | Ability::Minus if !physical && plus_ally() => {",
+  "new": "                Ability::Plus | Ability::Minus if false => {"
+ },
+ {
+  "name": "plus-minus-self",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                p != user\n                    && (self.has_ability(s, p, Ability::Plus)",
+  "new": "                (p == p)\n                    && (self.has_ability(s, p, Ability::Plus)"
+ },
+ {
+  "name": "magnetic-flux",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                            raised |= self.boost(t, &boosts, (side, user)).unwrap_or(false);",
+  "new": "                            raised |= t.0 == side && boosts[0] == 0;"
+ },
+ {
+  "name": "protean-once",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            && self.st(side, user).ability_state == 0\n            && !action.has(Action::BOUNCED)\n",
+  "new": "            && !action.has(Action::BOUNCED)\n"
+ },
+ {
+  "name": "libero",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        if matches!(self.ability(side, user), Ability::Protean | Ability::Libero)\n",
+  "new": "        if matches!(self.ability(side, user), Ability::Protean)\n"
+ },
+ {
+  "name": "protean-side-move",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                let move_type = self.move_type(side, user, data, struggle);\n                self.protean(action, data, move_type);\n",
+  "new": ""
+ },
+ {
+  "name": "protean-charge-turn",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                        // twoturnmove's onStart then runs PrepareHit (Protean, Libero).\n                        let move_type = self.move_type(side, user, data, struggle);\n                        self.protean(action, data, move_type);\n",
+  "new": ""
+ },
+ {
+  "name": "aurora-veil-try-before-protean",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                if data.id == \"auroraveil\" && self.weather() != Weather::Snow {\n                    break 'used true;\n                }\n                if matches!(data.script, Script::WideGuard | Script::QuickGuard) && !self.will_act()\n                {\n                    break 'used true;\n                }\n                // runEvent('PrepareHit'): Protean's and Libero's.",
+  "new": "                \n                if matches!(data.script, Script::WideGuard | Script::QuickGuard) && !self.will_act()\n                {\n                    break 'used true;\n                }\n                // runEvent('PrepareHit'): Protean's and Libero's."
+ },
+ {
+  "name": "curse-type-at-hit",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                if !self.types(side, user).contains(&Type::Ghost) {",
+  "new": "                if data.target == MoveTarget::SelfTarget {"
+ },
+ {
+  "name": "inactive-user-forme-stats",
+  "file": "crates/engine/src/turn/mod.rs",
+  "old": "            None => self.fresh_state(side, pokemon).stats[stat - stat::ATK],",
+  "new": "            None => self\n                .sheet(side, pokemon)\n                .forme_stats(self.mon(side, pokemon).mega_evolved())[stat],"
+ },
+ {
+  "name": "psychic-terrain-semi-invulnerable",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                    if move_type == Some(Type::Psychic) && self.terrain_grounded(side, user) =>",
+  "new": "                    if move_type == Some(Type::Psychic) && user_grounded =>"
+ }
+]

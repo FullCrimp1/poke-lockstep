@@ -1,0 +1,127 @@
+[
+ {
+  "name": "pinch-quarter",
+  "old": "        4 * hp <= max_hp\n            || 2 * hp <= max_hp",
+  "new": "        3 * hp <= max_hp\n            || 2 * hp <= max_hp"
+ },
+ {
+  "name": "pinch-gluttony-flag",
+  "old": "                && self.st(side, pokemon).ability_state != 0\n    }",
+  "new": "    }",
+  "note": "Equivalent but for a Gluttony holder that gets Gluttony again with no Start (Transform into another Gluttony holder renews abilityState without onStart) while already at half HP and before taking damage; Gluttony's onDamage sets the flag before the HP drops, so every other path is covered by the gluttony-start and pinch scenarios."
+ },
+ {
+  "name": "gluttony-start",
+  "old": "            Ability::Gluttony => self.st_mut(side, pokemon).ability_state = 1,\n",
+  "new": ""
+ },
+ {
+  "name": "pinch-heal-third",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "                let part = match self.rules.generation {\n                    ..=6 => 8,\n                    7 => 2,\n                    _ => 3,\n                };\n                self.heal(side, pokemon, (max_hp / part).max(1) * ripen);",
+  "new": "                let part = match self.rules.generation {\n                    ..=6 => 8,\n                    7 => 2,\n                    _ => 4,\n                };\n                self.heal(side, pokemon, (max_hp / part).max(1) * ripen);"
+ },
+ {
+  "name": "pinch-heal-confusion",
+  "old": "                if self.dex().nature(nature).minus == Some(usize::from(stat)) {",
+  "new": "                if self.dex().nature(nature).plus == Some(usize::from(stat)) {"
+ },
+ {
+  "name": "pinch-heal-heal-block",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            Berry::Sitrus | Berry::Oran | Berry::PinchHeal(_) | Berry::Enigma ",
+  "new": "            Berry::Sitrus | Berry::Oran | Berry::Enigma "
+ },
+ {
+  "name": "pinch-boost-stat",
+  "old": "                    Berry::PinchBoost(stat) => usize::from(stat) - 1,",
+  "new": "                    Berry::PinchBoost(stat) => usize::from(stat) % 5,"
+ },
+ {
+  "name": "ripen-boost",
+  "old": "            _ if cause == BoostCause::Berry && self.ability(side, pokemon) == Ability::Ripen => 2,\n",
+  "new": ""
+ },
+ {
+  "name": "starf-cap",
+  "old": "                let stats: Vec<usize> = (0..5).filter(|&i| stages[i] < 6).collect();\n                if !stats.is_empty() {",
+  "new": "                let stats: Vec<usize> = (0..5).collect();\n                if !stats.is_empty() {"
+ },
+ {
+  "name": "starf-two",
+  "old": "                    boosts[stats[self.rng.sample(stats.len())]] = 2;",
+  "new": "                    boosts[stats[self.rng.sample(stats.len())]] = 1;"
+ },
+ {
+  "name": "lansat-off",
+  "old": "                self.add_volatile((side, pokemon), \"focusenergy\", (side, pokemon));\n            }\n            // +2",
+  "new": "            }\n            // +2"
+ },
+ {
+  "name": "micle-modifier",
+  "old": "            accuracy = calc::modify(accuracy, 4915);",
+  "new": "            accuracy = calc::modify(accuracy, 4096);"
+ },
+ {
+  "name": "micle-kept",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        let micle = self.st(side, user).volatiles.lingering.micle() > 0;\n        if micle {\n            self.st_mut(side, user).volatiles.lingering.set_micle(0);\n            self.reconcile_volatile_order();\n        }\n        // Telekinesis's onAccuracy (priority -1): any move but a one-hit KO hits its holder.",
+  "new": "        let micle = self.st(side, user).volatiles.lingering.micle() > 0;\n        if micle {\n            self.reconcile_volatile_order();\n        }\n        // Telekinesis's onAccuracy (priority -1): any move but a one-hit KO hits its holder."
+ },
+ {
+  "name": "micle-duration",
+  "old": "                \"micleberry\" => lingering.set_micle(2),",
+  "new": "                \"micleberry\" => lingering.set_micle(1),"
+ },
+ {
+  "name": "micle-residual-pinch",
+  "old": "                    if self.item(s, p) == ItemEffect::Berry(Berry::Micle) && self.in_pinch(s, p) {",
+  "new": "                    if self.item(s, p) == ItemEffect::Berry(Berry::Micle) {"
+ },
+ {
+  "name": "jaboca-category",
+  "old": "                ItemEffect::Berry(Berry::Jaboca) => used.physical,",
+  "new": "                ItemEffect::Berry(Berry::Jaboca) => true,"
+ },
+ {
+  "name": "jaboca-ripen",
+  "old": "                    4\n                } else {\n                    8",
+  "new": "                    8\n                } else {\n                    8"
+ },
+ {
+  "name": "kee-category",
+  "old": "                    let wanted = if damage.physical {\n                        Berry::Kee",
+  "new": "                    let wanted = if !damage.physical {\n                        Berry::Kee"
+ },
+ {
+  "name": "enigma-se",
+  "old": "                && self.super_effective_hits & 1 << (s * MAX_TEAM + usize::from(p)) != 0\n                && self.eat_item(s, p, false)",
+  "new": "                && self.eat_item(s, p, false)"
+ },
+ {
+  "name": "enigma-ripen",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    2\n                } else {\n                    1\n                };\n                let max_hp = u32::from(self.base_max_hp(s, p));\n                self.heal(s, p, (max_hp / 4).max(1) * ripen);",
+  "new": "                    1\n                } else {\n                    1\n                };\n                let max_hp = u32::from(self.base_max_hp(s, p));\n                self.heal(s, p, (max_hp / 4).max(1) * ripen);"
+ },
+ {
+  "name": "jaboca-knocked-out",
+  "old": "        if mon.hp == 0 && !matches!(berry, Berry::Jaboca | Berry::Rowap)\n",
+  "new": "        if mon.hp == 0\n"
+ },
+ {
+  "name": "custap-pinch",
+  "old": "                                && self.in_pinch(side, action.pokemon)\n",
+  "new": "\n"
+ },
+ {
+  "name": "custap-eats",
+  "old": "                                && self.eat_item(side, action.pokemon, false)\n",
+  "new": "\n"
+ },
+ {
+  "name": "custap-not-after-up",
+  "old": "                        ItemEffect::Berry(Berry::Custap) => {\n                            !action.has(Action::FRACTION_UP)\n",
+  "new": "                        ItemEffect::Berry(Berry::Custap) => {\n                            true\n"
+ }
+]

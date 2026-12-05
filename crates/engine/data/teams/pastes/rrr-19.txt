@@ -1,0 +1,60 @@
+Armarouge (M) @ Choice Scarf  
+Ability: Weak Armor  
+Level: 50  
+EVs: 32 HP / 2 Def / 32 SpA  
+Modest Nature  
+- Armor Cannon  
+- Scorching Sands  
+- Acid Spray  
+- Meteor Beam  
+
+Absol (M) @ Absolite Z  
+Ability: Pressure  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 SpD  
+Impish Nature  
+- Knock Off  
+- Night Slash  
+- Iron Tail  
+- Snarl  
+
+Talonflame (F) @ Sharp Beak  
+Ability: Gale Wings  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Naive Nature  
+- Brave Bird  
+- Taunt  
+- Temper Flare  
+- Sunny Day  
+
+Decidueye (Decidueye-Hisui) (F) @ Black Belt  
+Ability: Scrappy  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Naughty Nature  
+- Triple Arrows  
+- Smack Down  
+- Swords Dance  
+- Bulk Up  
+
+Golurk  
+Ability: Iron Fist  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 Spe  
+Naughty Nature  
+- Earthquake  
+- Knock Off  
+- Thunder Punch  
+- Thief  
+
+Toxicroak (F) @ Payapa Berry  
+Ability: Dry Skin  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Impish Nature  
+- Close Combat  
+- Shadow Claw  
+- Reversal  
+- Encore  
+

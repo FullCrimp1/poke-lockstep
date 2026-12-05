@@ -1,0 +1,269 @@
+[
+ {
+  "name": "wp-neutral",
+  "old": "                    if self.super_effective_hits & 1 << (s * MAX_TEAM + usize::from(p)) != 0 =>",
+  "new": "                    if self.super_effective_hits & 1 << (s * MAX_TEAM + usize::from(p)) == 0 =>"
+ },
+ {
+  "name": "wp-typemod-threshold",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        if effectiveness > 0 {\n            self.super_effective_hits |= target_bit;",
+  "new": "        if effectiveness >= 0 {\n            self.super_effective_hits |= target_bit;"
+ },
+ {
+  "name": "wp-fixed-damage",
+  "old": "        let target_bit = 1 << (target.0 * MAX_TEAM + usize::from(target.1));\n        self.super_effective_hits &= !target_bit;",
+  "new": "        let target_bit = 1 << (target.0 * MAX_TEAM + usize::from(target.1));\n        self.super_effective_hits |= target_bit;"
+ },
+ {
+  "name": "item-boosts-off",
+  "old": "        if let Some(boosts) = data.boosts {",
+  "new": "        if let Some(boosts) = None::<Boosts> {"
+ },
+ {
+  "name": "type-items-any-type",
+  "old": "                ItemEffect::TypeHitBoost(t) if move_type == Some(t) => {",
+  "new": "                ItemEffect::TypeHitBoost(t) if move_type != Some(t) => {"
+ },
+ {
+  "name": "throat-spray-not-sound",
+  "old": "        if self.item(side, user) == ItemEffect::ThroatSpray && data.flags.has(\"sound\") {",
+  "new": "        if self.item(side, user) == ItemEffect::ThroatSpray && !data.flags.has(\"sound\") {"
+ },
+ {
+  "name": "throat-spray-sheer-force",
+  "old": "            if !sheer_force && held == ItemEffect::ThroatSpray {",
+  "new": "            if held == ItemEffect::ThroatSpray {"
+ },
+ {
+  "name": "throat-spray-field-moves",
+  "old": "                if ok && !neither {\n                    self.throat_spray(side, user, data);",
+  "new": "                if false {\n                    self.throat_spray(side, user, data);"
+ },
+ {
+  "name": "blunder-on-hit",
+  "old": "        if !hit\n            && self.item(side, user) == ItemEffect::BlunderPolicy",
+  "new": "        if hit\n            && self.item(side, user) == ItemEffect::BlunderPolicy"
+ },
+ {
+  "name": "blunder-speed",
+  "old": "            let mut boosts = [0; 7];\n            boosts[4] = 2;\n            self.boost_by((side, user), &boosts, None, BoostCause::Other);",
+  "new": "            let mut boosts = [0; 7];\n            boosts[4] = 1;\n            self.boost_by((side, user), &boosts, None, BoostCause::Other);"
+ },
+ {
+  "name": "blunder-ohko",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                accuracy += u32::from(attacker.level - defender.level);\n            }\n            return self.rng.chance(accuracy, 100);",
+  "new": "                accuracy += u32::from(attacker.level - defender.level);\n            }\n            let hit = self.rng.chance(accuracy, 100);\n            if !hit && self.item(side, user) == ItemEffect::BlunderPolicy {\n                self.use_item_by((side, user), (side, user));\n            }\n            return hit;"
+ },
+ {
+  "name": "room-service-switch-in",
+  "old": "                ItemEffect::Seed(_) | ItemEffect::RoomService => {",
+  "new": "                ItemEffect::Seed(_) => {"
+ },
+ {
+  "name": "room-service-trick-room",
+  "old": "                        self.field.trick_room = if started { 5 } else { 0 };\n                        if started {\n                            self.pseudo_weather_change();",
+  "new": "                        self.field.trick_room = if started { 5 } else { 0 };\n                        if false {\n                            self.pseudo_weather_change();"
+ },
+ {
+  "name": "room-service-gravity",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        }\n        self.pseudo_weather_change();\n        true\n    }",
+  "new": "        }\n        \n        true\n    }"
+ },
+ {
+  "name": "room-service-rooms",
+  "old": "                        *turns = if started { 5 } else { 0 };\n                        if started {",
+  "new": "                        *turns = if started { 5 } else { 0 };\n                        if false {"
+ },
+ {
+  "name": "room-service-fairy-lock",
+  "old": "                            self.field.echoed_voice_first = self.field.echoed_voice > 0;\n                            self.pseudo_weather_change();",
+  "new": "                            self.field.echoed_voice_first = self.field.echoed_voice > 0;"
+ },
+ {
+  "name": "room-service-echoed-voice",
+  "old": "                    field.echoed_voice_first = field.fairy_lock == 0;\n                    self.pseudo_weather_change();",
+  "new": "                    field.echoed_voice_first = field.fairy_lock == 0;"
+ },
+ {
+  "name": "room-service-suppressed",
+  "old": "            if self.item(s, p) == ItemEffect::RoomService && self.field.trick_room > 0 {",
+  "new": "            if self.held_item(s, p) == ItemEffect::RoomService && self.field.trick_room > 0 {"
+ },
+ {
+  "name": "room-service-no-tie",
+  "old": "        self.sort_handlers(&mut handlers);\n        for h in handlers {\n            let (s, p) = h.effect;\n            if self.item(s, p) == ItemEffect::RoomService",
+  "new": "        for h in handlers {\n            let (s, p) = h.effect;\n            if self.item(s, p) == ItemEffect::RoomService"
+ },
+ {
+  "name": "room-service-given",
+  "old": "            ItemEffect::RoomService => self.room_service(side, pokemon),\n",
+  "new": ""
+ },
+ {
+  "name": "adrenaline-not-intimidate",
+  "old": "                            && capped & 1 == 0\n                            && cause == BoostCause::Intimidate",
+  "new": "                            && capped & 1 == 0"
+ },
+ {
+  "name": "adrenaline-capped",
+  "old": "                            && capped & 1 == 0\n",
+  "new": "\n"
+ },
+ {
+  "name": "adrenaline-speed-6",
+  "old": "                        if self.st(side, pokemon).boosts[4] != 6",
+  "new": "                        if true"
+ },
+ {
+  "name": "eject-pack-parting-shot",
+  "old": "                            && !self.move_parting_shot\n",
+  "new": "\n"
+ },
+ {
+  "name": "eject-pack-raises",
+  "old": "                            && boosts.iter().any(|&b| b < 0)",
+  "new": "                            && boosts.iter().any(|&b| b != 0)"
+ },
+ {
+  "name": "eject-pack-no-bench",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        !self.bench(side).is_empty()\n            && !volatiles.commanding\n            && volatiles.commanded == 0\n            && !self.switch_flag_true_on_field()",
+  "new": "        !volatiles.commanding\n            && volatiles.commanded == 0\n            && !self.switch_flag_true_on_field()"
+ },
+ {
+  "name": "eject-pack-ignores-eject-button",
+  "old": "                    !mon.fainted() && mon.switch_flag_true()",
+  "new": "                    false"
+ },
+ {
+  "name": "eject-pack-u-turn-blocks",
+  "old": "                    !mon.fainted() && mon.switch_flag_true()",
+  "new": "                    !mon.fainted() && mon.switch_flag()"
+ },
+ {
+  "name": "eject-pack-switch-in",
+  "old": "                    ItemEffect::EjectPack => {\n                        handlers.push((-4,",
+  "new": "                    ItemEffect::EjectPack if false => {\n                        handlers.push((-4,"
+ },
+ {
+  "name": "eject-pack-residual",
+  "old": "                    ItemEffect::MirrorHerb | ItemEffect::EjectPack => {\n                        Some((29, 8,",
+  "new": "                    ItemEffect::MirrorHerb => {\n                        Some((29, 8,"
+ },
+ {
+  "name": "eject-pack-after-move",
+  "old": "                ItemEffect::EjectPack,\n            ];\n            let opportunist",
+  "new": "            ];\n            let opportunist"
+ },
+ {
+  "name": "mirror-herb-after-move",
+  "old": "                ItemEffect::MirrorHerb,\n                ItemEffect::EjectPack,\n            ];\n            let opportunist",
+  "new": "                ItemEffect::EjectPack,\n            ];\n            let opportunist"
+ },
+ {
+  "name": "mirror-herb-residual",
+  "old": "                    ItemEffect::MirrorHerb | ItemEffect::EjectPack => {\n                        Some((29, 8,",
+  "new": "                    ItemEffect::EjectPack => {\n                        Some((29, 8,"
+ },
+ {
+  "name": "mirror-herb-switch-in",
+  "old": "                    ItemEffect::MirrorHerb => {\n                        handlers.push((-3,",
+  "new": "                    ItemEffect::MirrorHerb if false => {\n                        handlers.push((-3,"
+ },
+ {
+  "name": "mirror-herb-copied-by-opportunist",
+  "old": "        let copied = matches!(cause, BoostCause::Opportunist | BoostCause::MirrorHerb);",
+  "new": "        let copied = matches!(cause, BoostCause::Opportunist);"
+ },
+ {
+  "name": "mirror-herb-copies-opportunist",
+  "old": "                        if holder != target && !copied && boosts.iter().any(|&b| b > 0) =>",
+  "new": "                        if holder != target && boosts.iter().any(|&b| b > 0) =>"
+ },
+ {
+  "name": "mirror-herb-tera",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        let mut handlers = self.waiting_item_handlers(&[ItemEffect::MirrorHerb], |t, kind| {\n            AfterTera::Item(t, kind)\n        });",
+  "new": "        let mut handlers = self.waiting_item_handlers(&[], |t, kind| {\n            AfterTera::Item(t, kind)\n        });",
+  "note": "Unobservable: Mirror Herb is `ready` only between a foe's raise and the next AfterMove, switch-in or residual 29, all of which come before any Terastallization action (raises at a switch-in or the end of the turn are copied there)."
+ },
+ {
+  "name": "waiting-items-mega",
+  "old": "        let mut handlers = self.waiting_item_handlers(&kinds, |t, kind| (t, Some(kind)));\n        handlers.extend(self.opportunist_handlers(|t| (t, None)));",
+  "new": "        let mut handlers = self.waiting_item_handlers(&kinds[..1], |t, kind| (t, Some(kind)));\n        handlers.extend(self.opportunist_handlers(|t| (t, None)));",
+  "note": "Unobservable in gen 9: no Mega Evolution in the gen 9 formats (onAnyAfterMega of White Herb was already untested this way)."
+ },
+ {
+  "name": "power-herb-off",
+  "old": "                        || self.item(side, user) == ItemEffect::PowerHerb",
+  "new": "                        || false && self.item(side, user) == ItemEffect::PowerHerb"
+ },
+ {
+  "name": "power-herb-in-sun",
+  "old": "                    let at_once = at_once\n                        || self.item(side, user) == ItemEffect::PowerHerb\n                            && self.use_item_by((side, user), (side, user));",
+  "new": "                    let at_once = self.item(side, user) == ItemEffect::PowerHerb\n                            && self.use_item_by((side, user), (side, user))\n                        || at_once;"
+ },
+ {
+  "name": "sticky-barb-damage",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    if self.item(s, p) == ItemEffect::StickyBarb {\n                        let max_hp = u32::from(self.base_max_hp(s, p));\n                        self.deal_damage(s, p, (max_hp / 8).max(1));",
+  "new": "                    if self.item(s, p) == ItemEffect::StickyBarb {\n                        let max_hp = u32::from(self.base_max_hp(s, p));\n                        self.deal_damage(s, p, (max_hp / 16).max(1));"
+ },
+ {
+  "name": "sticky-barb-to-holder",
+  "old": "                && self.mon(side, user).item().is_none()\n                && self.contact_checked(side, user, data, used.physical, (side, user))\n                && let Some(barb)",
+  "new": "                && self.contact_checked(side, user, data, used.physical, (side, user))\n                && let Some(barb)"
+ },
+ {
+  "name": "sticky-barb-no-contact",
+  "old": "                && self.mon(side, user).item().is_none()\n                && self.contact_checked(side, user, data, used.physical, (side, user))\n",
+  "new": "                && self.mon(side, user).item().is_none()\n"
+ },
+ {
+  "name": "sticky-hold-keeps-barb",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            && self.dex().item(item).effect != ItemEffect::StickyBarb",
+  "new": ""
+ },
+ {
+  "name": "lagging-tail-off",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                } else if action.kind == ActionKind::Move {\n                    if self.item(side, action.pokemon) == ItemEffect::LaggingTail {\n                        action.set(Action::FRACTION_DOWN, true);",
+  "new": "                } else if action.kind == ActionKind::Move {\n                    if false {\n                        action.set(Action::FRACTION_DOWN, true);"
+ },
+ {
+  "name": "quick-draw-keeps-lag",
+  "old": "                            action.set(Action::FRACTION_UP, true);\n                            action.set(Action::FRACTION_DOWN, false);\n                        }\n                        Ability::Stall",
+  "new": "                            action.set(Action::FRACTION_UP, true);\n                        }\n                        Ability::Stall"
+ },
+ {
+  "name": "destiny-knot-off",
+  "old": "                if self.item(side, pokemon) == ItemEffect::DestinyKnot {",
+  "new": "                if false {"
+ },
+ {
+  "name": "gluttony-no-switch-in",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "        | Ability::PrimordialSea\n        | Ability::DesolateLand\n        | Ability::DeltaStream\n        | Ability::Gluttony",
+  "new": "        | Ability::PrimordialSea\n        | Ability::DesolateLand\n        | Ability::DeltaStream\n        "
+ },
+ {
+  "name": "inert-berry-eat-item-stolen",
+  "old": "                if berry != Berry::Inert {\n                    self.eat_item_event(side, user, item, EatEffect::Stolen);",
+  "new": "                self.eat_item_event(side, user, item, EatEffect::Stolen);\n                if berry != Berry::Inert {"
+ },
+ {
+  "name": "inert-berry-eat-item-flung",
+  "old": "                if berry != Berry::Inert {\n                    self.eat_item_event(s, p, item, EatEffect::Own);",
+  "new": "                self.eat_item_event(s, p, item, EatEffect::Own);\n                if berry != Berry::Inert {"
+ },
+ {
+  "name": "inert-berry-eat-item-cud-chew",
+  "old": "        if effect != ItemEffect::Berry(Berry::Inert) {\n            self.eat_item_event(side, pokemon, item, EatEffect::Own);",
+  "new": "        self.eat_item_event(side, pokemon, item, EatEffect::Own);\n        if effect != ItemEffect::Berry(Berry::Inert) {",
+  "note": "Unobservable: the EatItem it adds runs on a Cud Chew holder, whose only EatItem handler is Cud Chew's own (Cheek Pouch and Ripen need the ability slot), and an inert berry reaches Cud Chew only through a forced eatItem (Stuff Cheeks; Teatime is not implemented)."
+ }
+]

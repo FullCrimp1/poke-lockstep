@@ -1,0 +1,68 @@
+[
+ {
+  "name": "regmd-mean-look-ghost",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            if matches!(data.script, Script::Octolock | Script::MeanLook) {",
+  "new": "            if data.script == Script::Octolock {"
+ },
+ {
+  "name": "regmd-jaw-lock-ghost",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            if data.script == Script::JawLock\n                && !self.trapping_immune(side, user)\n                && !self.trapping_immune(s, p)\n",
+  "new": "            if data.script == Script::JawLock\n"
+ },
+ {
+  "name": "regmd-jaw-lock-trapped",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                && self.st(side, user).volatiles.traps.trapped_by() == 0\n                && self.st(s, p).volatiles.traps.trapped_by() == 0\n",
+  "new": ""
+ },
+ {
+  "name": "regmd-spirit-shackle-ghost",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                    && !self.mon(side, user).fainted()\n                    && !self.trapping_immune(s, p)\n",
+  "new": "                    && !self.mon(side, user).fainted()\n"
+ },
+ {
+  "name": "regmd-trapped-ghost-choices",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            && !self.trapping_immune(side, pokemon)\n    }",
+  "new": "    }"
+ },
+ {
+  "name": "regmd-try-trap-no-immunity-event",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                self.tie_draw(holders.iter().filter(|&&h| h).count());\n",
+  "new": "                self.tie_draw(holders.iter().filter(|&&h| h).count());\n                if holders[0] && !self.trapping_immune(side, pokemon) {\n                    self.immunity_event((side, pokemon));\n                }\n"
+ },
+ {
+  "name": "regmd-last-resort-disable",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            || data.script == Script::LastResort && !self.last_resort_ready(side, pokemon).0\n",
+  "new": ""
+ },
+ {
+  "name": "regmd-battle-bond",
+  "file": "crates/engine/src/turn/switching.rs",
+  "old": "            boosts[0] = 1;\n            boosts[2] = 1;\n            boosts[4] = 1;\n            self.boost((s, p), &boosts, (s, p));\n            self.mon_mut(s, p).set_bond_triggered();",
+  "new": "            self.mon_mut(s, p).set_bond_triggered();"
+ },
+ {
+  "name": "regmd-battle-bond-once",
+  "file": "crates/engine/src/turn/switching.rs",
+  "old": "            && !self.mon(s, p).bond_triggered()\n",
+  "new": ""
+ },
+ {
+  "name": "regmd-water-compaction",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            Ability::WaterCompaction if move_type == Some(Type::Water) => {\n                self.boost((s, p), &raise(1, 2), attacker);",
+  "new": "            Ability::WaterCompaction if move_type == Some(Type::Water) => {\n                self.boost((s, p), &raise(1, 1), attacker);"
+ },
+ {
+  "name": "regmd-base-power-zero",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "        if base_power == 0 {\n            return 0;\n        }\n",
+  "new": ""
+ }
+]

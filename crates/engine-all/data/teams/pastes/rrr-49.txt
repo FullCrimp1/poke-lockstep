@@ -1,0 +1,60 @@
+Kleavor (F) @ Life Orb  
+Ability: Swarm  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Brave Nature  
+- Stone Axe  
+- Smack Down  
+- Double-Edge  
+- Swords Dance  
+
+Samurott (F) @ Mystic Water  
+Ability: Torrent  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 Spe  
+Rash Nature  
+- Hydro Pump  
+- Upper Hand  
+- Hyper Beam  
+- Rain Dance  
+
+Arcanine (M) @ Choice Scarf  
+Ability: Intimidate  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Naughty Nature  
+- Flare Blitz  
+- Wild Charge  
+- Flame Charge  
+- Iron Tail  
+
+Torkoal (M) @ Heat Rock  
+Ability: Drought  
+Level: 50  
+EVs: 2 Def / 32 SpA / 32 Spe  
+Modest Nature  
+- Eruption  
+- Scorching Sands  
+- Weather Ball  
+- Stealth Rock  
+
+Scolipede (F) @ Scolipite  
+Ability: Poison Point  
+Level: 50  
+EVs: 32 Atk / 2 SpD / 32 Spe  
+Adamant Nature  
+- Megahorn  
+- Throat Chop  
+- Rock Tomb  
+- X-Scissor  
+
+Farigiraf (F) @ Sitrus Berry  
+Ability: Cud Chew  
+Level: 50  
+EVs: 32 SpA / 2 SpD / 32 Spe  
+Mild Nature  
+- Psychic  
+- Calm Mind  
+- Trick Room  
+- Light Screen  
+

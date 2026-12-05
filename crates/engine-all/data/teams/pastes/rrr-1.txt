@@ -1,0 +1,60 @@
+Lucario (M) @ Lucarionite  
+Ability: Justified  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Lax Nature  
+- Close Combat  
+- Circle Throw  
+- Zen Headbutt  
+- Extreme Speed  
+
+Pikachu (F) @ Light Ball  
+Ability: Static  
+Level: 50  
+EVs: 2 HP / 32 Def / 32 SpA  
+Quiet Nature  
+- Thunderbolt  
+- Fake Tears  
+- Thunder Wave  
+- Electroweb  
+
+Victreebel (M) @ Victreebelite  
+Ability: Gluttony  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Careful Nature  
+- Power Whip  
+- Swallow  
+- Sleep Powder  
+- Strength Sap  
+
+Glaceon (F) @ Never-Melt Ice  
+Ability: Ice Body  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 Spe  
+Modest Nature  
+- Freeze-Dry  
+- Baton Pass  
+- Wish  
+- Mud Shot  
+
+Basculegion (M) @ Lum Berry  
+Ability: Swift Swim  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Sassy Nature  
+- Last Respects  
+- Outrage  
+- Psychic Fangs  
+- Aqua Jet  
+
+Squawkabilly (Squawkabilly-Yellow) (F) @ Sharp Beak  
+Ability: Hustle  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 Spe  
+Naughty Nature  
+- Brave Bird  
+- Taunt  
+- Aerial Ace  
+- Seed Bomb  
+

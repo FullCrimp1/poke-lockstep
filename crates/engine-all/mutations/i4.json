@@ -1,0 +1,206 @@
+[
+ {
+  "name": "focussash",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                        && self.item(side, pokemon) == ItemEffect::FocusSash",
+  "new": "                        && false"
+ },
+ {
+  "name": "focussash-full",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                    by_move\n                        && full\n                        && damage >= hp\n                        && self.item(side, pokemon) == ItemEffect::FocusSash",
+  "new": "                    by_move\n                        && damage >= hp\n                        && self.item(side, pokemon) == ItemEffect::FocusSash"
+ },
+ {
+  "name": "focussash-used",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                            self.use_item(side, pokemon);\n                            true",
+  "new": "                            true"
+ },
+ {
+  "name": "focusband-roll-first",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                    self.item(side, pokemon) == ItemEffect::FocusBand\n                        && self.rng.chance(n, d)\n                        && damage >= hp\n                        && by_move",
+  "new": "                    self.item(side, pokemon) == ItemEffect::FocusBand\n                        && by_move\n                        && damage >= hp\n                        && self.rng.chance(n, d)"
+ },
+ {
+  "name": "focusband-gather",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "            ItemEffect::FocusBand => {\n                handlers.push(self.handler(target, -40, sub_order::ITEM, OnDamage::FocusBand));\n            }",
+  "new": "            ItemEffect::FocusBand => {}"
+ },
+ {
+  "name": "sturdy-before-sash",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "            Ability::Sturdy if self.rules.generation >= 5 => Some((-30, OnDamage::Sturdy)),",
+  "new": "            Ability::Sturdy if self.rules.generation >= 5 => Some((-50, OnDamage::Sturdy)),"
+ },
+ {
+  "name": "damage-event-stop-at-zero",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                if damage == 0 {\n                    return Some(0);\n                }",
+  "new": ""
+ },
+ {
+  "name": "rockyhelmet",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                let sixth = (u32::from(self.base_max_hp(side, user)) / 6).max(1);\n                self.deal_damage(side, user, sixth);\n",
+  "new": ""
+ },
+ {
+  "name": "rockyhelmet-contact",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if self.item(s, p) == ItemEffect::RockyHelmet && self.mon(side, user).hp > 0 && contact\n",
+  "new": "            if self.item(s, p) == ItemEffect::RockyHelmet && self.mon(side, user).hp > 0\n"
+ },
+ {
+  "name": "afterhit-fainted-user",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                if !self.champions() && self.mon(side, user).hp == 0 {",
+  "new": "                if self.mon(side, user).hp == 0 {"
+ },
+ {
+  "name": "airballoon-grounded",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "                && self.item(side, pokemon) != ItemEffect::AirBalloon",
+  "new": ""
+ },
+ {
+  "name": "airballoon-pop",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            self.pop_air_balloon(s, p);\n            // Jaboca Berry's and Rowap Berry's",
+  "new": "            // Jaboca Berry's and Rowap Berry's"
+ },
+ {
+  "name": "airballoon-pop-sub",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            // AfterSubDamage: Air Balloon pops for a move's hit on the Substitute.\n            self.pop_air_balloon(t.0, t.1);",
+  "new": ""
+ },
+ {
+  "name": "airballoon-unburden",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            self.mon_mut(side, pokemon).set_item(None);\n            self.after_use_item(side, pokemon);",
+  "new": "            self.mon_mut(side, pokemon).set_item(None);"
+ },
+ {
+  "name": "shedshell",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "            && self.item(side, pokemon) != ItemEffect::ShedShell",
+  "new": ""
+ },
+ {
+  "name": "quickclaw",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                        && self.rng.chance(1, 5)",
+  "new": "                        && false"
+ },
+ {
+  "name": "quickclaw-after-quickdraw",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                            !action.has(Action::FRACTION_UP)\n                                && !mycelium_status\n                                && self.rng.chance(1, 5)",
+  "new": "                            !mycelium_status\n                                && self.rng.chance(1, 5)"
+ },
+ {
+  "name": "quickclaw-over-stall",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                        action.set(Action::FRACTION_UP, true);\n                        action.set(Action::FRACTION_DOWN, false);\n                    }",
+  "new": "                        action.set(Action::FRACTION_UP, true);\n                        \n                    }"
+ },
+ {
+  "name": "ejectbutton",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        self.mon_mut(s, p).set_switch_flag(true);\n        self.use_item(s, p);",
+  "new": "        "
+ },
+ {
+  "name": "ejectbutton-status",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            || mon.hp == 0\n            || volatiles.commanding\n            || volatiles.commanded != 0\n            || data.category == Category::Status\n            || data.flags.has(\"futuremove\")",
+  "new": "            || mon.hp == 0\n            || volatiles.commanding\n            || volatiles.commanded != 0\n            || data.flags.has(\"futuremove\")"
+ },
+ {
+  "name": "ejectbutton-once",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "AfterSecondary::EjectButton(t) if !ejected => {",
+  "new": "AfterSecondary::EjectButton(t) if true => {"
+ },
+ {
+  "name": "ejectbutton-priority",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "handlers.push(self.handler(t, 2, sub_order::ITEM, eject));",
+  "new": "handlers.push(self.handler(t, 0, sub_order::ITEM, eject));"
+ },
+ {
+  "name": "aftersecondary-sheer-force",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            self.after_move_secondary(side, user, data, &last_hit_targets, damage);",
+  "new": "            if !self.sheer_force(side, user, data) {\n                self.after_move_secondary(side, user, data, &last_hit_targets, damage);\n            }"
+ },
+ {
+  "name": "aftersecondary-substitute",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        for &(t, _) in targets.iter().filter(|(_, sub)| gen2 || !*sub) {",
+  "new": "        for &(t, _) in targets.iter() {"
+ },
+ {
+  "name": "redcard",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if !self.drag_out_stopped(side, user) {\n            self.mon_mut(side, user).set_force_switch_flag(true);\n        }",
+  "new": ""
+ },
+ {
+  "name": "redcard-dragout",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if !self.drag_out_stopped(side, user) {\n            self.mon_mut(side, user).set_force_switch_flag(true);\n        }",
+  "new": "        self.mon_mut(side, user).set_force_switch_flag(true);"
+ },
+ {
+  "name": "redcard-status",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            || self.mon(s, p).hp == 0\n            || data.category == Category::Status\n        {\n            return;\n        }",
+  "new": "            || self.mon(s, p).hp == 0\n        {\n            return;\n        }"
+ },
+ {
+  "name": "mentalherb",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                self.use_item(side, pokemon);\n                self.cure_mental_herb_conditions(side, pokemon);",
+  "new": "                self.cure_mental_herb_conditions(side, pokemon);"
+ },
+ {
+  "name": "mentalherb-taunt",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                    locks.taunt() > 0,\n                    locks.encore() > 0,",
+  "new": "                    false,\n                    locks.encore() > 0,"
+ },
+ {
+  "name": "whiteherb-reset",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        for stage in &mut self.st_mut(side, pokemon).boosts {\n            *stage = (*stage).max(0);\n        }",
+  "new": ""
+ },
+ {
+  "name": "whiteherb-switch-in",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                handlers.push((priority, rank, 8, (side, pokemon), SwitchIn::WhiteHerb));\n",
+  "new": ""
+ },
+ {
+  "name": "whiteherb-after-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            let kinds = [\n                ItemEffect::WhiteHerb,\n                ItemEffect::MirrorHerb,\n                ItemEffect::EjectPack,",
+  "new": "            let kinds = [\n                ItemEffect::MirrorHerb,\n                ItemEffect::EjectPack,"
+ },
+ {
+  "name": "whiteherb-residual",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    self.white_herb(s, p);\n                    true",
+  "new": "                    true"
+ },
+ {
+  "name": "ejectbutton-emergency-exit",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        let mut ejected = self.switch_flag_true_on_field();\n",
+  "new": "        let mut ejected = false;\n"
+ }
+]

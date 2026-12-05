@@ -1,0 +1,60 @@
+Tauros (Tauros-Paldea-Combat) (M) @ Choice Scarf  
+Ability: Anger Point  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Gentle Nature  
+- Raging Bull  
+- Zen Headbutt  
+- Drill Run  
+- Reversal  
+
+Beartic (M) @ Zoom Lens  
+Ability: Swift Swim  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Hasty Nature  
+- Icicle Crash  
+- Rock Tomb  
+- Body Slam  
+- Charm  
+
+Palafin (M) @ Life Orb  
+Ability: Zero to Hero  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Lonely Nature  
+- Jet Punch  
+- Throat Chop  
+- Drain Punch  
+- Zen Headbutt  
+
+Flapple (M) @ Miracle Seed  
+Ability: Hustle  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Adamant Nature  
+- Grav Apple  
+- Leech Seed  
+- Seed Bomb  
+- Sucker Punch  
+
+Gourgeist (Gourgeist-Large) (F) @ Sitrus Berry  
+Ability: Pickup  
+Level: 50  
+EVs: 32 Atk / 2 SpD / 32 Spe  
+Jolly Nature  
+- Poltergeist  
+- Facade  
+- Explosion  
+- Brutal Swing  
+
+Manectric (F) @ Manectite  
+Ability: Static  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Gentle Nature  
+- Thunderbolt  
+- Light Screen  
+- Charge  
+- Hyper Beam  
+

@@ -1,0 +1,60 @@
+Toxapex (M) @ Leftovers  
+Ability: Limber  
+Level: 50  
+EVs: 32 Def / 2 SpA / 32 Spe  
+Naive Nature  
+- Toxic  
+- Infestation  
+- Toxic Spikes  
+- Body Slam  
+
+Diggersby (M) @ Sitrus Berry  
+Ability: Pickup  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Naive Nature  
+- Earthquake  
+- Facade  
+- Fissure  
+- Dig  
+
+Decidueye (Decidueye-Hisui) (F) @ Black Belt  
+Ability: Scrappy  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Brave Nature  
+- Triple Arrows  
+- Upper Hand  
+- Pluck  
+- Taunt  
+
+Machamp (M) @ Life Orb  
+Ability: Guts  
+Level: 50  
+EVs: 32 Atk / 2 SpD / 32 Spe  
+Jolly Nature  
+- Close Combat  
+- Storm Throw  
+- Thunder Punch  
+- Double-Edge  
+
+Scrafty (F) @ Scraftinite  
+Ability: Moxie  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Brave Nature  
+- Knock Off  
+- Snarl  
+- Facade  
+- Stone Edge  
+
+Meowscarada (M) @ Tanga Berry  
+Ability: Protean  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Brave Nature  
+- Flower Trick  
+- Triple Axel  
+- Bite  
+- Quick Attack  
+

@@ -1,0 +1,346 @@
+[
+ {
+  "name": "z-used-once",
+  "old": "        self.sides[side].z_used = true;\n",
+  "new": ""
+ },
+ {
+  "name": "z-ready-used",
+  "old": "        if self.sides[side].z_used {\n            return None;\n        }\n        let species",
+  "new": "        let species"
+ },
+ {
+  "name": "z-item-user",
+  "old": "            ZCrystal::Signature { users, .. } if !users.contains(&species.name) => None,\n",
+  "new": ""
+ },
+ {
+  "name": "z-slot-pp",
+  "old": "        if self.pp_of(side, pokemon, slot) == 0 {\n            return None;\n        }\n        let dex = self.dex();\n        Some(dex.move_data(dex.z_move_id(",
+  "new": "        let dex = self.dex();\n        Some(dex.move_data(dex.z_move_id("
+ },
+ {
+  "name": "z-must-struggle",
+  "old": "        if !usable.is_empty() {\n            self.z_options(",
+  "new": "        if true {\n            self.z_options("
+ },
+ {
+  "name": "z-status-itself",
+  "old": "            ZCrystal::Type(_) if base.category == Category::Status => base.move_id,\n",
+  "new": ""
+ },
+ {
+  "name": "z-power-table",
+  "old": "            ZCrystal::Type(t) if base.z_move.power > 0 => self.z_move_of_type(*t),\n",
+  "new": ""
+ },
+ {
+  "name": "z-active-power",
+  "old": "                    base_power: u16::from(base.z_move.power),\n",
+  "new": ""
+ },
+ {
+  "name": "z-active-category",
+  "old": "                    category: base.category,\n                    // Copied for Quick Guard.",
+  "new": "                    // Copied for Quick Guard."
+ },
+ {
+  "name": "z-run-power",
+  "old": "                self.run_z_power(side, user, data);\n",
+  "new": ""
+ },
+ {
+  "name": "z-power-contrary",
+  "old": "            _ if cause == BoostCause::ZPower => 1,\n",
+  "new": ""
+ },
+ {
+  "name": "z-heal-block-move",
+  "old": "        self.heal_through(side, pokemon, amount, data.is_z)",
+  "new": "        self.heal_through(side, pokemon, amount, false)"
+ },
+ {
+  "name": "z-heal-replacement",
+  "old": "                    self.sides[side].slot_conditions[slot].heal_replacement = true;\n",
+  "new": ""
+ },
+ {
+  "name": "z-clear-negative",
+  "old": "                for stage in &mut self.st_mut(side, user).boosts {\n                    *stage = (*stage).max(0);\n",
+  "new": "                for stage in &mut self.st_mut(side, user).boosts {\n"
+ },
+ {
+  "name": "z-redirect",
+  "old": "            ZEffect::Redirect => {\n                self.add_volatile((side, user), \"followme\", (side, user));\n            }",
+  "new": "            ZEffect::Redirect => {}"
+ },
+ {
+  "name": "z-crit2",
+  "old": "            ZEffect::Crit2 => {\n                self.add_volatile((side, user), \"focusenergy\", (side, user));\n            }",
+  "new": "            ZEffect::Crit2 => {}"
+ },
+ {
+  "name": "z-curse-ghost",
+  "old": "                if self.types(side, user).contains(&Type::Ghost) {\n                    self.z_heal(side, user);",
+  "new": "                if !self.types(side, user).contains(&Type::Ghost) {\n                    self.z_heal(side, user);"
+ },
+ {
+  "name": "z-protect-pierce",
+  "old": "            if (data.base_move.is_some() || data.z_powered && !data.flags.has(\"protect\"))",
+  "new": "            if (data.base_move.is_some())"
+ },
+ {
+  "name": "z-shield-contact",
+  "old": "            if data.z_or_max_powered()\n                && held.has(OneTurn::PROTECTING)",
+  "new": "            if data.base_move.is_some()\n                && held.has(OneTurn::PROTECTING)"
+ },
+ {
+  "name": "guardian-quarter",
+  "old": "                return if protected { (hp75 + 1) / 4 } else { hp75 }.max(1);",
+  "new": "                return if protected { hp75 / 4 } else { hp75 }.max(1);"
+ },
+ {
+  "name": "guardian-list",
+  "old": "                    OneTurn::SPIKY_SHIELD,\n                ]",
+  "new": "                    OneTurn::SPIKY_SHIELD,\n                    OneTurn::SILK_TRAP,\n                ]"
+ },
+ {
+  "name": "genesis-terrain",
+  "old": "                    self.set_terrain(Terrain::Psychic, (side, user));\n",
+  "new": ""
+ },
+ {
+  "name": "splintered-on-hit",
+  "old": "            // Steel Roller's and Splintered Stormshards' onHit: the terrain ends.\n            if matches!(\n                data.script,\n                Script::SteelRoller | Script::SplinteredStormshards\n            ) {",
+  "new": "            // Steel Roller's and Splintered Stormshards' onHit: the terrain ends.\n            if matches!(data.script, Script::SteelRoller) {"
+ },
+ {
+  "name": "clangorous-sheer-force",
+  "old": "                && !(sheer_force && data.id == \"clangoroussoulblaze\")\n",
+  "new": ""
+ },
+ {
+  "name": "encore-after-z",
+  "old": "                if self.dynamaxed(side, pokemon) || self.last_move_is_z(side, pokemon) {",
+  "new": "                if self.dynamaxed(side, pokemon) {"
+ },
+ {
+  "name": "disable-after-z",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": " || locks.last_move_max()\n                || locks.last_move_z()\n            {",
+  "new": " || locks.last_move_max()\n                \n            {"
+ },
+ {
+  "name": "cursed-body-off-slots",
+  "old": "                if off_slots {\n                    locks.move_disable(None);\n                } else if slot == CALLED {",
+  "new": "                if slot == CALLED {"
+ },
+ {
+  "name": "torment-off-slots",
+  "old": "            || locks.torment()\n                && locks.last_move() == Some(slot)\n                && !self.last_move_off_slots(side, pokemon)",
+  "new": "            || locks.torment()\n                && locks.last_move() == Some(slot)"
+ },
+ {
+  "name": "cantusetwice-off-slots",
+  "old": "            || data.flags.has(\"cantusetwice\")\n                && locks.last_move() == Some(slot)\n                && !self.last_move_off_slots(side, pokemon)",
+  "new": "            || data.flags.has(\"cantusetwice\")\n                && locks.last_move() == Some(slot)"
+ },
+ {
+  "name": "grudge-off-slots",
+  "old": "            && !self.last_z_off_slots(s, p)\n",
+  "new": ""
+ },
+ {
+  "name": "spite-after-z",
+  "old": "        // Spite's and Eerie Spell's: none after a Z-Move (`isZ`).\n        if self.last_move_is_z(side, pokemon) {\n            return 0;\n        }\n",
+  "new": ""
+ },
+ {
+  "name": "copy-last-move-z",
+  "old": "        if self.transformed(side, user) || self.last_move_is_z(target.0, target.1) {",
+  "new": "        if self.transformed(side, user) {"
+ },
+ {
+  "name": "copycat-last-z",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        } else if last.z_powered {\n            LastMove::Z\n",
+  "new": ""
+ },
+ {
+  "name": "last-move-z-flag",
+  "old": "            locks.set_last_move_z(z);\n",
+  "new": ""
+ },
+ {
+  "name": "taunt-z",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        && !(data.is_z && data.z_powered)\n                        && (data.id != \"mefirst\" || self.rules.generation <= 4)",
+  "new": "                        &&  (data.id != \"mefirst\" || self.rules.generation <= 4)"
+ },
+ {
+  "name": "heal-block-z",
+  "old": "                B::HealBlock => data.flags.has(\"heal\") && !data.is_z,",
+  "new": "                B::HealBlock => data.flags.has(\"heal\"),"
+ },
+ {
+  "name": "gravity-z",
+  "old": "                B::Gravity => data.flags.has(\"gravity\") && !data.is_z,",
+  "new": "                B::Gravity => data.flags.has(\"gravity\"),"
+ },
+ {
+  "name": "throat-chop-z",
+  "old": "                B::ThroatChop => data.flags.has(\"sound\") && !z_or_max_powered,",
+  "new": "                B::ThroatChop => data.flags.has(\"sound\"),"
+ },
+ {
+  "name": "imprison-z",
+  "old": "        let z_or_max_powered = data.z_or_max_powered();",
+  "new": "        let z_or_max_powered = data.base_move.is_some();"
+ },
+ {
+  "name": "disable-before-move-z",
+  "old": "                        && !(data.is_z && data.z_powered)\n                }",
+  "new": "                }"
+ },
+ {
+  "name": "gorilla-z-lock",
+  "old": "            && !struggle\n            && !data.z_or_max_powered()\n",
+  "new": "            && !struggle\n            && data.base_move.is_none()\n"
+ },
+ {
+  "name": "ate-z",
+  "old": "            _ if tera_blast || data.is_z && data.category != Category::Status => None,",
+  "new": "            _ if tera_blast => None,"
+ },
+ {
+  "name": "parental-bond-z",
+  "old": "                && !data.is_max\n                && !data.is_z\n                && effects.multihit.is_none()",
+  "new": "                && !data.is_max\n                && effects.multihit.is_none()"
+ },
+ {
+  "name": "weather-ball-z",
+  "old": "        let data = if z && base_data.script == Script::WeatherBall {\n            self.active_z_move(side, user, base_data, base_type)",
+  "new": "        let data = if false {\n            self.active_z_move(side, user, base_data, base_type)"
+ },
+ {
+  "name": "called-as-z",
+  "old": "        if caller.is_z && called.category != Category::Status {",
+  "new": "        if false {"
+ },
+ {
+  "name": "z-priority",
+  "old": "            } else if action.z {\n                self.chosen_z_move(side, action.pokemon, data)",
+  "new": "            } else if false {\n                self.chosen_z_move(side, action.pokemon, data)"
+ },
+ {
+  "name": "z-no-priority-charge",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                && !action.max\n                && !action.z\n                && !gen4_focus\n                && matches!(\n                    self.move_data(usize::from(action.side), action.pokemon, action.move_slot)\n                        .script,\n                    Script::ChillyReception",
+  "new": "                && !action.max\n                &&  !gen4_focus\n                && matches!(\n                    self.move_data(usize::from(action.side), action.pokemon, action.move_slot)\n                        .script,\n                    Script::ChillyReception"
+ },
+ {
+  "name": "z-no-encore-override",
+  "old": "            && !max\n            && !z\n            && locks.encore() > 0",
+  "new": "            && !max\n            && locks.encore() > 0"
+ },
+ {
+  "name": "z-target-type",
+  "old": "            _ if z => {\n                let aim = self.chosen_z_move(side, user, self.aimed_move_data(&action));",
+  "new": "            _ if false => {\n                let aim = self.chosen_z_move(side, user, self.aimed_move_data(&action));"
+ },
+ {
+  "name": "ultra-used-own",
+  "old": "        if mega.ultra {\n            self.sides[side].ultra_used = true;\n        } else {\n            self.sides[side].mega_used = true;\n        }",
+  "new": "        self.sides[side].mega_used = true;"
+ },
+ {
+  "name": "ultra-sheet",
+  "old": "                let id = dex.species_id(\"necrozmaultra\").filter(|_| ultra)?;",
+  "new": "                let id = dex.species_id(\"necrozmaultra\").filter(|_| false)?;"
+ },
+ {
+  "name": "ultra-offered",
+  "old": "        } else if self.can_ultra_burst(side, pokemon) {\n            &[Gimmick::None, Gimmick::UltraBurst]\n",
+  "new": ""
+ },
+ {
+  "name": "tera-z-crystal",
+  "old": "            && sheet\n                .item\n                .is_none_or(|id| self.dex.0.item(id).effect != crate::dex::ItemEffect::ZCrystal)",
+  "new": ""
+ },
+ {
+  "name": "judgment-z-crystal",
+  "old": "                .filter(|&id| self.dex().item(id).z_crystal.is_none())\n",
+  "new": ""
+ },
+ {
+  "name": "z-crystal-stays",
+  "old": "        if self.effect == ItemEffect::ZCrystal {\n            return true;\n        }\n",
+  "new": ""
+ },
+ {
+  "name": "ltbts-category",
+  "old": "            \"lightthatburnsthesky\" => Script::PhotonGeyser,\n",
+  "new": ""
+ },
+ {
+  "name": "round-skips-z",
+  "old": "                    a.kind == ActionKind::Move\n                        && !a.z\n                        && self.aimed_move_data(&a).script == Script::Round",
+  "new": "                    a.kind == ActionKind::Move\n                        && self.aimed_move_data(&a).script == Script::Round"
+ },
+ {
+  "name": "pledge-skips-z",
+  "old": "                    a.kind == ActionKind::Move\n                        && !a.z\n                        && s == side",
+  "new": "                    a.kind == ActionKind::Move\n                        && s == side"
+ },
+ {
+  "name": "z-last-used-type",
+  "old": "        if z && base_data.category != Category::Status && self.slot_of(side, user).is_some() {",
+  "new": "        if false && base_data.category != Category::Status && self.slot_of(side, user).is_some() {",
+  "note": "Only differs under Electrify or Ion Deluge (which change the Z-Move's type but not lastMoveUsed's, a damaging move's own object), read by Conversion 2: no scenario combines them."
+ },
+ {
+  "name": "z-illusion-ends",
+  "old": "        self.st_mut(side, user)\n            .volatiles\n            .assorted\n            .set_illusion(false);\n        self.sides[side].z_used = true;",
+  "new": "        self.sides[side].z_used = true;",
+  "note": "Showdown's dump has no `illusion`; a Z-Move's user is its own species in the dump either way, and the engine reads the flag only on damaging hits and Mega/Ultra forme changes, which an ended Illusion skips in both engines alike."
+ },
+ {
+  "name": "magic-bounce-fresh",
+  "old": "            Some(id) if data.z_powered => self.dex().move_data(id),",
+  "new": "            Some(id) if false => self.dex().move_data(id),",
+  "note": "The bounced copy (status) and the Z copy have the same data but is_z/z_powered, which only BeforeMove and the ModifyMove stops read, and a bounced move runs neither: unobservable."
+ },
+ {
+  "name": "sleep-talk-z-filter",
+  "old": "                                && !(data.is_z && data.base_power != 1)\n",
+  "new": ""
+ },
+ {
+  "name": "instruct-after-z",
+  "old": "                if self.dynamaxed(s, p) || locks.last_move_max() || self.last_move_is_z(s, p) {",
+  "new": "                if self.dynamaxed(s, p) || locks.last_move_max() {"
+ },
+ {
+  "name": "copycat-is-z",
+  "old": "if called_data.flags.has(\"failcopycat\") || called_data.is_max || called_data.is_z {",
+  "new": "if called_data.flags.has(\"failcopycat\") || called_data.is_max {"
+ },
+ {
+  "name": "z-blocks-dynamax",
+  "old": "            && self.z_crystal(side, pokemon).is_none()",
+  "new": "",
+  "note": "Needs a gen 8 Z-Crystal holder offered Dynamax: the gen 8 sweeps (Z-Crystal-heavy teams) would show Showdown refusing it."
+ },
+ {
+  "name": "gen7-slow-start-z-category",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                            data.move_id.map_or(\n                                // Struggle, loaded apart, has no move id but its own.\n                                !data.id.is_empty() && data.category == Category::Physical,\n                                |id| self.dex().move_data(id).category == Category::Physical,\n                            )",
+  "new": "                            data.category == Category::Physical"
+ },
+ {
+  "name": "gen7-kings-shield-z",
+  "old": "            drop[0] = if self.rules.generation <= 7 { -2 } else { -1 };\n            self.boost(user, &drop, (s, p));",
+  "new": "            drop[0] = -1;\n            self.boost(user, &drop, (s, p));"
+ }
+]

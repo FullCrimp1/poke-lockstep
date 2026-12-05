@@ -1,0 +1,7 @@
+[
+ {
+  "name": "metronome-order-reconcile",
+  "old": "            // Gone from the order now: Trick or Switcheroo giving the item back in this move\n            // adds it again at the end.\n            self.reconcile_volatile_order();\n",
+  "new": ""
+ }
+]

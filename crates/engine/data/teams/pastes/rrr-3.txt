@@ -1,0 +1,60 @@
+Gengar (F) @ Gengarite  
+Ability: Cursed Body  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 Spe  
+Bold Nature  
+- Shadow Ball  
+- Sludge Bomb  
+- Will-O-Wisp  
+- Thunder  
+
+Squawkabilly (Squawkabilly-Yellow) (F) @ Sharp Beak  
+Ability: Hustle  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Adamant Nature  
+- Brave Bird  
+- Feather Dance  
+- Aerial Ace  
+- Quick Attack  
+
+Garchomp (M) @ Garchompite  
+Ability: Rough Skin  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 SpD  
+Sassy Nature  
+- Earthquake  
+- Dragon Rush  
+- Thunder Fang  
+- Bulldoze  
+
+Tauros (M) @ Life Orb  
+Ability: Anger Point  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Brave Nature  
+- Raging Bull  
+- Rock Tomb  
+- Wild Charge  
+- Megahorn  
+
+Venusaur (M) @ Venusaurite  
+Ability: Overgrow  
+Level: 50  
+EVs: 32 SpA / 2 SpD / 32 Spe  
+Timid Nature  
+- Sludge Bomb  
+- Leaf Storm  
+- Acid Spray  
+- Energy Ball  
+
+Flapple (F) @ Sitrus Berry  
+Ability: Ripen  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Naughty Nature  
+- Grav Apple  
+- Growth  
+- Dragon Rush  
+- U-turn  
+

@@ -1,0 +1,74 @@
+[
+ {
+  "name": "d14-g4-perish-song-sash",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if !stopped\n                && self.rules.generation == 4\n",
+  "new": "            if !stopped\n                && self.rules.generation == 5\n"
+ },
+ {
+  "name": "d14-sash-volatile-ordered",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                mask |= 1u128 << SASH_VOLATILE;",
+  "new": "                mask |= 0;"
+ },
+ {
+  "name": "d14-fainted-holder-eats-nothing",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            || mon.fainted()\n            || mon.revived_in_place()",
+  "new": "            || mon.revived_in_place()"
+ },
+ {
+  "name": "d14-transform-max-pp-by-user-pp-ups",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                let ups = own[i].map_or(0, |m| {",
+  "new": "                let ups = own[0].map_or(0, |m| {"
+ },
+ {
+  "name": "d14-g4-transform-keeps-max-pp",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "        if transform.species.is_some() && self.rules.generation <= 4 {",
+  "new": "        if transform.species.is_some() && self.rules.generation <= 3 {"
+ },
+ {
+  "name": "d14-encored-pursuit-volatile",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                if (2..=4).contains(&self.rules.generation)\n                    && self.dex().move_data(known).id == \"pursuit\"",
+  "new": "                if (2..=1).contains(&self.rules.generation)\n                    && self.dex().move_data(known).id == \"pursuit\""
+ },
+ {
+  "name": "d14-encored-pursuit-no-target-loc",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                    self.st_mut(side, pokemon).volatiles.pursuit_loc = 0;\n",
+  "new": "                    self.st_mut(side, pokemon).volatiles.pursuit_loc = 1;\n"
+ },
+ {
+  "name": "d14-g3-follow-me-ran-only-until-applied",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                let redirect = Some((holder, redirect != Redirect::Volatile(OneTurn::SPOTLIGHT)));\n                return (redirect, follow_me_ran);",
+  "new": "                let redirect = Some((holder, redirect != Redirect::Volatile(OneTurn::SPOTLIGHT)));\n                let _ = follow_me_ran;\n                return (redirect, 0b11);"
+ },
+ {
+  "name": "d14-g3-fainted-future-user-ability",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Some(_) if matches!(self.rules.generation, 3 | 4) && self.mon(side, user).fainted() => {",
+  "new": "            Some(_) if matches!(self.rules.generation, 4) && self.mon(side, user).fainted() => {"
+ },
+ {
+  "name": "d14-g3-modify-damage-before-roll",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        let gen3_modify_damage = (self.rules.generation == 3)",
+  "new": "        let gen3_modify_damage = (self.rules.generation == 0)"
+ },
+ {
+  "name": "d14-g2-locked-on-secondary-boosts",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    if secondary.boosts.is_some()\n                        && !self.mon(s, p).fainted()\n                        && self.gen2_locked_on_hidden(side, user, (s, p))",
+  "new": "                    if secondary.boosts.is_some()\n                        && !self.mon(s, p).fainted()\n                        && self.gen2_locked_on_hidden(side, user, (s, p))\n                        && false"
+ },
+ {
+  "name": "d14-g2-locked-on-primary-boosts",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if effects.boosts.is_some()\n                && !self.mon(s, p).fainted()\n                && self.gen2_locked_on_hidden(side, user, (s, p))",
+  "new": "            if effects.boosts.is_some()\n                && !self.mon(s, p).fainted()\n                && self.gen2_locked_on_hidden(side, user, (s, p))\n                && false"
+ }
+]

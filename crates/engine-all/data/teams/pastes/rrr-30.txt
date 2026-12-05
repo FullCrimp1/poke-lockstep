@@ -1,0 +1,60 @@
+Bellibolt (M) @ Zoom Lens  
+Ability: Damp  
+Level: 50  
+EVs: 32 SpA / 2 SpD / 32 Spe  
+Hasty Nature  
+- Parabolic Charge  
+- Zap Cannon  
+- Electric Terrain  
+- Charge Beam  
+
+Squawkabilly (Squawkabilly-Yellow) (M) @ Life Orb  
+Ability: Intimidate  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Adamant Nature  
+- Brave Bird  
+- U-turn  
+- Quick Attack  
+- Aerial Ace  
+
+Scolipede (M) @ Scolipite  
+Ability: Poison Point  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Brave Nature  
+- Megahorn  
+- Double Hit  
+- Pin Missile  
+- Stomping Tantrum  
+
+Rotom (Rotom-Mow) @ Choice Scarf  
+Ability: Levitate  
+Level: 50  
+EVs: 2 HP / 32 Def / 32 SpA  
+Lax Nature  
+- Leaf Storm  
+- Thunder  
+- Discharge  
+- Foul Play  
+
+Archaludon (F) @ Leftovers  
+Ability: Stamina  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 SpD  
+Quiet Nature  
+- Electro Shot  
+- Iron Defense  
+- Stealth Rock  
+- Flash Cannon  
+
+Grimmsnarl (M) @ Fairy Feather  
+Ability: Prankster  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Spe  
+Adamant Nature  
+- Spirit Break  
+- Brick Break  
+- Sucker Punch  
+- Taunt  
+

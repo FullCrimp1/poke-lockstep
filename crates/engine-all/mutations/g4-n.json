@@ -1,0 +1,261 @@
+[
+ {
+  "name": "g4-acupressure-substitute",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "|| self.rules.generation == 4 && self.st(s, p).volatiles.substitute > 0",
+  "new": "|| self.rules.generation == 5 && self.st(s, p).volatiles.substitute > 0"
+ },
+ {
+  "name": "g4-confusion-unaware-defense",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "|| target == (side, user) && self.unaware_ignores((side, user), target, true)",
+  "new": "|| false && self.unaware_ignores((side, user), target, true)"
+ },
+ {
+  "name": "g4-crash-chople",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                && !self.move_crash_damage\n",
+  "new": ""
+ },
+ {
+  "name": "g4-heal-bell-soundproof",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "let soundproof_counts = self.rules.generation <= 4 && data.id == \"healbell\";",
+  "new": "let soundproof_counts = self.rules.generation <= 3 && data.id == \"healbell\";"
+ },
+ {
+  "name": "g4-heal-bell-benched-soundproof",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                                self.sheet(side, pokemon).ability\n                            };\n                            if soundproof_counts",
+  "new": "                                Ability::NoAbility\n                            };\n                            if soundproof_counts"
+ },
+ {
+  "name": "g4-attacked-by-not-on-substitute",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        || !shielded.get(i).copied().unwrap_or(false))",
+  "new": "                        || shielded.get(i).is_some())"
+ },
+ {
+  "name": "g4-attacked-by-after-accuracy-break",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    accuracy_break = true;\n",
+  "new": ""
+ },
+ {
+  "name": "g4-life-orb-volatile-dumped",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "                if self.life_orb_volatile & 1 << (side * MAX_TEAM + usize::from(p)) != 0\n                    && !self.sides[side].team[usize::from(p)].fainted()",
+  "new": "                if false\n                    && !self.sides[side].team[usize::from(p)].fainted()"
+ },
+ {
+  "name": "g4-life-orb-volatile-not-dumped-fainted",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "                    && !self.sides[side].team[usize::from(p)].fainted()\n",
+  "new": ""
+ },
+ {
+  "name": "g4-pursuit-at-switch-last-move",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                    self.last_move = data.move_id.map_or(LastMove::None, LastMove::Move);\n",
+  "new": ""
+ },
+ {
+  "name": "g4-crash-redirected-target",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            fail_target = last_target.or(fail_target);\n",
+  "new": ""
+ },
+ {
+  "name": "g4-choice-item-no-on-start",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "                if !matches!(self.rules.generation, 3 | 4) =>",
+  "new": "                if !matches!(self.rules.generation, 3) =>"
+ },
+ {
+  "name": "g4-self-destruct-needs-target",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                && (self.rules.generation != 4 || !targets.is_empty())",
+  "new": "                && (self.rules.generation != 0 || !targets.is_empty())"
+ },
+ {
+  "name": "g4-dream-eater-substitute",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    && !(gen4 && self.st(s, p).volatiles.substitute > 0)",
+  "new": "                    && !(false && self.st(s, p).volatiles.substitute > 0)"
+ },
+ {
+  "name": "g4-benched-source-compound-eyes",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            None => self.sheet(side, user).ability,\n            Some(_) if matches!(self.rules.generation, 3 | 4) && self.mon(side, user).fainted() => {",
+  "new": "            None => Ability::NoAbility,\n            Some(_) if matches!(self.rules.generation, 3 | 4) && self.mon(side, user).fainted() => {"
+ },
+ {
+  "name": "g4-fainted-source-compound-eyes",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Some(_) if matches!(self.rules.generation, 3 | 4) && self.mon(side, user).fainted() => {",
+  "new": "            Some(_) if matches!(self.rules.generation, 3 | 0) && self.mon(side, user).fainted() => {"
+ },
+ {
+  "name": "g4-feint-on-try",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "if data.script == Script::Feint && self.rules.generation == 4 {",
+  "new": "if data.script == Script::Feint && self.rules.generation == 0 {"
+ },
+ {
+  "name": "g4-metronome-own-moves",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        !own.contains(&Some(m))\n",
+  "new": "                        true\n"
+ },
+ {
+  "name": "g4-metronome-gravity",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                            && !(gravity && flags.has(\"gravity\"))\n",
+  "new": ""
+ },
+ {
+  "name": "g4-metronome-heal-block",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                            && !(heal_block && flags.has(\"heal\"))\n",
+  "new": ""
+ },
+ {
+  "name": "g4-beat-up-user-needs-no-status",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                let mon = self.mon(side, p);\n                !mon.fainted() && mon.status == Status::None\n",
+  "new": "                let mon = self.mon(side, p);\n                !mon.fainted() && (p == user || mon.status == Status::None)\n"
+ },
+ {
+  "name": "g4-beat-up-power-10",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Script::BeatUp if self.rules.generation == 4 => 10,",
+  "new": "Script::BeatUp if self.rules.generation == 4 => 20,"
+ },
+ {
+  "name": "g4-beat-up-base-attack",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        if gen4_beat_up {\n            let member",
+  "new": "        if false {\n            let member"
+ },
+ {
+  "name": "g4-beat-up-base-defense",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        if !beat_up_holders.is_empty() {",
+  "new": "        if false {"
+ },
+ {
+  "name": "g4-beat-up-typeless",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "if struggle || data.script == Script::BeatUp && (2..=4).contains(&self.rules.generation) {",
+  "new": "if struggle || data.script == Script::BeatUp && (2..=3).contains(&self.rules.generation) {"
+ },
+ {
+  "name": "g4-beat-up-volatile",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                .insert(OneTurn::BEAT_UP);",
+  "new": "                .remove(OneTurn::BEAT_UP);"
+ },
+ {
+  "name": "g4-beat-up-foe-defense-any-attacker",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                .filter(|&(s, p)| self.st(s, p).volatiles.one_turn.has(OneTurn::BEAT_UP))\n                .collect()",
+  "new": "                .filter(|&(s, p)| self.st(s, p).volatiles.one_turn.has(OneTurn::BEAT_UP) && s == side)\n                .collect()"
+ },
+ {
+  "name": "g4-beat-up-holders-tie",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        for &holder in &beat_up_holders {\n            handlers.push(",
+  "new": "        for &holder in beat_up_holders.iter().take(1) {\n            handlers.push("
+ },
+ {
+  "name": "g4-calling-move-accuracy-step",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                self.accuracy_check(side, user, data, physical, (side, user), false);",
+  "new": "                let _ = physical;"
+ },
+ {
+  "name": "g4-future-hit-attacked-by",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    self.record_attacked_by(source, data, t);",
+  "new": "                    let _ = t;"
+ },
+ {
+  "name": "g4-klutz-ignore-klutz-item",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            }) && !matches!(held, ItemEffect::PowerItem | ItemEffect::AbilityShield)",
+  "new": "            }) && !matches!(held, ItemEffect::Other)"
+ },
+ {
+  "name": "g4-pursuit-keeps-destiny-bond",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                3 | 4 => false,\n                2 => {",
+  "new": "                3 | 4 => true,\n                2 => {"
+ },
+ {
+  "name": "g4-conversion-2-beat-up",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                ActiveState::UNKNOWN_TYPE\n",
+  "new": "                ActiveState::TYPELESS\n"
+ },
+ {
+  "name": "g4-sash-future-hit",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            self.sash_volatile |= 1 << (target.0 * MAX_TEAM + usize::from(target.1));",
+  "new": "            let _ = target;"
+ },
+ {
+  "name": "g4-sash-volatile-dumped",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "                if self.sash_volatile & bit != 0 && !self.sides[side].team[usize::from(p)].fainted()",
+  "new": "                if false && !self.sides[side].team[usize::from(p)].fainted()"
+ },
+ {
+  "name": "g4-volatiles-kept-at-a-residual-end",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                if !self.is_ended() {\n                    self.sash_volatile = 0;",
+  "new": "                if true {\n                    self.sash_volatile = 0;",
+  "note": "Seen only when the residual ends the battle with a holder's volatile up (the same battle): the sweeps catch it."
+ },
+ {
+  "name": "g4-copycat-no-move-does-nothing",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    LastMove::None if self.rules.generation == 5 => break 'used true,",
+  "new": "                    LastMove::None if (4..=5).contains(&self.rules.generation) => break 'used true,"
+ },
+ {
+  "name": "g4-healing-wish-last-move",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        // Gen 4's onSwitchIn also sets `target.lastMove = this.lastMove` (Mimic reads it).\n        if self.rules.generation == 4",
+  "new": "        // Gen 4's onSwitchIn also sets `target.lastMove = this.lastMove` (Mimic reads it).\n        if self.rules.generation == 0"
+ },
+ {
+  "name": "g4-encore-passed-last-move",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                let passed = (self.rules.generation == 4 && locks.last_move() == Some(CALLED))",
+  "new": "                let passed = (self.rules.generation == 0 && locks.last_move() == Some(CALLED))"
+ },
+ {
+  "name": "g4-sleep-talk-choicelock",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    && (state.volatiles.assorted.choice_lock().is_some()",
+  "new": "                    && (false"
+ },
+ {
+  "name": "g4-quick-powder-transformed",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                        && if self.rules.generation == 4 {",
+  "new": "                        && if self.rules.generation == 0 {"
+ },
+ {
+  "name": "klutz-fling-whatever-the-item",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    self.ignoring_item(side, user) || self.has_ability(side, user, Ability::Klutz)",
+  "new": "                    self.ignoring_item(side, user)"
+ },
+ {
+  "name": "g3-pursuit-keeps-destiny-bond",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "                if !matches!(self.rules.generation, 3 | 4) =>\n            {",
+  "new": "                if self.rules.generation != 4 =>\n            {"
+ }
+]

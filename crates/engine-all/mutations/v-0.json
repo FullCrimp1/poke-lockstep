@@ -1,0 +1,55 @@
+[
+ {
+  "name": "predlc-illuminate-tryboost",
+  "old": "            Ability::Illuminate if self.rules.generation <= 8 || self.gen9_predlc() => {}",
+  "new": "            Ability::Illuminate if self.rules.generation <= 8 => {}"
+ },
+ {
+  "name": "predlc-illuminate-evasion",
+  "old": "                    Ability::Illuminate => self.rules.generation >= 9 && !self.gen9_predlc(),",
+  "new": "                    Ability::Illuminate => self.rules.generation >= 9,"
+ },
+ {
+  "name": "predlc-protosynthesis-weather-id",
+  "old": "                let off = !on && !(self.gen9_predlc() && self.field.weather == Weather::Sun);",
+  "new": "                let off = !on;"
+ },
+ {
+  "name": "predlc-paradox-no-ignoring-ability",
+  "old": "            && (self.gen9_predlc() || self.ability(side, pokemon) != Ability::NoAbility);",
+  "new": "            && self.ability(side, pokemon) != Ability::NoAbility;",
+  "note": "unobservable in gen9predlc: its Protosynthesis and Quark Drive are cantsuppress, and notransform (a transformed holder ignores the ability, but its volatile ended with the old ability at Transform and noCopy keeps it from being copied), so the volatile and an ignored ability never meet"
+ },
+ {
+  "name": "dlc1-disguise-rollout",
+  "old": "                        if self.rules.generation <= 7 || self.gen8_dlc1() {\n                            self.miss_rollout_contact();",
+  "new": "                        if self.rules.generation <= 7 {\n                            self.miss_rollout_contact();"
+ },
+ {
+  "name": "dlc1-ice-face-rollout",
+  "old": "                        if self.gen8_dlc1() {\n                            self.miss_rollout_contact();",
+  "new": "                        if false {\n                            self.miss_rollout_contact();"
+ },
+ {
+  "name": "dlc1-disguise-transformed",
+  "old": "                        && self.disguised(side, pokemon)\n                        && !(self.gen8_dlc1() && self.transformed(side, pokemon))",
+  "new": "                        && self.disguised(side, pokemon)",
+  "note": "unobservable: Disguise is notransform, so a transformed holder ignores it (ignoringAbility) and its onDamage never runs"
+ },
+ {
+  "name": "dlc1-ice-face-transformed",
+  "old": "                        && self.ice_faced(side, pokemon)\n                        && !(self.gen8_dlc1() && self.transformed(side, pokemon))",
+  "new": "                        && self.ice_faced(side, pokemon)",
+  "note": "unobservable: Ice Face is notransform, so a transformed holder ignores it (ignoringAbility) and its onDamage never runs"
+ },
+ {
+  "name": "snatch-sort-only-snatchable",
+  "old": "        let mut holders: Handlers<(usize, u8)> = Handlers::new();\n        for s in [user_side, 1 - user_side] {",
+  "new": "        if !data.flags.has(\"snatch\") || data.is_z || data.is_max || self.snatching {\n            return false;\n        }\n        let mut holders: Handlers<(usize, u8)> = Handlers::new();\n        for s in [user_side, 1 - user_side] {"
+ },
+ {
+  "name": "snatch-holders-side-0-first",
+  "old": "        for s in [user_side, 1 - user_side] {",
+  "new": "        for s in [0, 1 - 0] {"
+ }
+]

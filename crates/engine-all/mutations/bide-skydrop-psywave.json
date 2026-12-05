@@ -1,0 +1,264 @@
+[
+ {
+  "name": "psywave-floor",
+  "old": "            Script::Psywave => return (self.psywave_roll(side, user) / 100).max(1),",
+  "new": "            Script::Psywave => return self.psywave_roll(side, user).div_ceil(100).max(1),"
+ },
+ {
+  "name": "psywave-range",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        self.rng.random_range(50, 151) * level",
+  "new": "        self.rng.random_range(50, 150) * level"
+ },
+ {
+  "name": "psywave-sub-whole",
+  "old": "                self.super_effective_hits &= !target_bit;\n                self.psywave_roll(side, user)\n",
+  "new": "                self.super_effective_hits &= !target_bit;\n                self.psywave_roll(side, user) / 100 * 100\n"
+ },
+ {
+  "name": "sub-fraction-dump",
+  "old": "            let fields = if self.substitute.is_multiple_of(100) {",
+  "new": "            let fields = if self.substitute.is_multiple_of(1) {"
+ },
+ {
+  "name": "metal-burst-sub-hundredths",
+  "old": "                    150 * u32::from(taken)",
+  "new": "                    100 * u32::from(taken)"
+ },
+ {
+  "name": "bide-lock",
+  "old": "            .or_else(|| (self.bide.duration() > 0).then(|| self.bide.slot()))\n",
+  "new": ""
+ },
+ {
+  "name": "bide-before-move-callback",
+  "old": "            || data.script == Script::Bide && self.st(side, user).volatiles.bide.duration() > 0\n",
+  "new": ""
+ },
+ {
+  "name": "bide-record",
+  "old": "                .record(damage, pokemon_code(source.0, source.1));",
+  "new": "                .record(0, pokemon_code(source.0, source.1));"
+ },
+ {
+  "name": "bide-record-source",
+  "old": "                .record(damage, pokemon_code(source.0, source.1));",
+  "new": "                .record(damage, pokemon_code(side, pokemon));"
+ },
+ {
+  "name": "bide-double",
+  "old": "            Script::BideHit => return 2 * u32::from(self.st(side, user).volatiles.bide.total()),",
+  "new": "            Script::BideHit => return u32::from(self.st(side, user).volatiles.bide.total()),"
+ },
+ {
+  "name": "bide-ghost",
+  "old": "                if data.script == Script::BideHit && !self.bide_hit_reaches(t) {\n                    sub_blocked[i] = true;\n                    damages.push(None);",
+  "new": "                if data.script == Script::BideHit && false {\n                    sub_blocked[i] = true;\n                    damages.push(None);"
+ },
+ {
+  "name": "bide-foresight",
+  "old": "            || self.st(s, p).volatiles.foresight && types.contains(&Type::Ghost)\n",
+  "new": ""
+ },
+ {
+  "name": "bide-active",
+  "old": "        let target = if self.slot_of(s, p).is_some() && !self.mon(s, p).fainted() {",
+  "new": "        let target = if self.slot_of(s, p).is_some() {"
+ },
+ {
+  "name": "bide-aborted",
+  "old": "            // bide's onMoveAborted: it ends.\n            self.st_mut(side, user).volatiles.bide = Default::default();\n",
+  "new": ""
+ },
+ {
+  "name": "bide-residual",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    push(\n                        v.bide.duration() > 0 && !gen1,\n                        NO_ORDER,\n                        ResidualEffect::Bide,\n                    );",
+  "new": "                    push(\n                        false && !gen1,\n                        NO_ORDER,\n                        ResidualEffect::Bide,\n                    );"
+ },
+ {
+  "name": "bide-protean",
+  "old": "        self.protean(&action, data, Some(Type::Normal));\n",
+  "new": ""
+ },
+ {
+  "name": "bide-tie",
+  "old": "                volatiles.lingering.destiny_bond(),\n                volatiles.bide.duration() > 0,\n",
+  "new": "                volatiles.lingering.destiny_bond(),\n"
+ },
+ {
+  "name": "bide-no-damage",
+  "old": "        if bide.source() == 0 || bide.total() == 0 {\n            return;",
+  "new": "        if bide.source() == 0 {\n            return;",
+  "note": "record() stores only damage above 0, so a source is never kept with a total of 0: the check is Showdown's, unreachable here."
+ },
+ {
+  "name": "skydrop-lift-sure-hit",
+  "old": "                || data.script == Script::SkyDrop && self.move_sky_drop_lift;",
+  "new": ";"
+ },
+ {
+  "name": "skydrop-lift-contact",
+  "old": "            && !(data.script == Script::SkyDrop && self.move_sky_drop_lift)\n",
+  "new": ""
+ },
+ {
+  "name": "skydrop-lift-flag",
+  "old": "            data.script == Script::SkyDrop && !self.sky_drop_holder(side, user);",
+  "new": "            data.script == Script::SkyDrop;"
+ },
+ {
+  "name": "skydrop-trap",
+  "old": "            || self\n                .sky_drops()\n                .any(|(holder, lifted)| holder.0 != side && lifted == (side, pokemon))\n",
+  "new": ""
+ },
+ {
+  "name": "skydrop-before-move",
+  "old": "                    let held =\n                        self.st(s, p).volatiles.charging.sky_drop() == pokemon_code(side, user);",
+  "new": "                    let held = false;"
+ },
+ {
+  "name": "skydrop-null",
+  "old": "            let result = if recharging || held_aloft {",
+  "new": "            let result = if recharging {"
+ },
+ {
+  "name": "skydrop-move-actions",
+  "old": "                        state.active_move_actions = state.active_move_actions.saturating_sub(1);\n",
+  "new": ""
+ },
+ {
+  "name": "skydrop-tracks",
+  "old": "                let tracks = matches!(data.script, Script::SnipeShot | Script::SkyDrop)",
+  "new": "                let tracks = matches!(data.script, Script::SnipeShot)"
+ },
+ {
+  "name": "skydrop-tracks-get-target",
+  "old": "                if (matches!(data.script, Script::SnipeShot | Script::SkyDrop)",
+  "new": "                if (matches!(data.script, Script::SnipeShot)"
+ },
+ {
+  "name": "skydrop-follow-me",
+  "old": "            if valid && !powder_immune && !aloft {",
+  "new": "            if valid && !powder_immune {"
+ },
+ {
+  "name": "skydrop-drag-out",
+  "old": "            || self\n                .sky_drops()\n                .any(|(holder, lifted)| holder == (side, pokemon) || lifted == (side, pokemon))\n",
+  "new": ""
+ },
+ {
+  "name": "skydrop-mega",
+  "old": "                && !self.sky_dropped(usize::from(mega.side), mega.pokemon)\n",
+  "new": ""
+ },
+ {
+  "name": "skydrop-invulnerable",
+  "old": "        if hiding.is_none() && !sky {\n            return false;\n        }",
+  "new": "        if hiding.is_none() {\n            return false;\n        }"
+ },
+ {
+  "name": "skydrop-holder-hits-lifted",
+  "old": "            (t == holder || t == lifted) && !((side, user) == holder && t == lifted)\n",
+  "new": "            t == holder || t == lifted\n"
+ },
+ {
+  "name": "skydrop-in-the-air",
+  "old": "        hiding.is_some() && !reaches.contains(&id) || sky && !IN_THE_AIR.contains(&id)",
+  "new": "        hiding.is_some() && !reaches.contains(&id) || sky"
+ },
+ {
+  "name": "skydrop-lifted-semi-invulnerable",
+  "old": "            None => self.sky_dropped_by(side, pokemon).map(|_| \"skydrop\"),",
+  "new": "            None => None,"
+ },
+ {
+  "name": "skydrop-weight",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        || self.rules.generation >= 6 && self.get_weight(t.0, t.1) >= 2000\n",
+  "new": ""
+ },
+ {
+  "name": "skydrop-substitute",
+  "old": "                    if self.st(t.0, t.1).volatiles.substitute > 0\n                        || t.0 == side\n",
+  "new": "                    if t.0 == side\n"
+ },
+ {
+  "name": "skydrop-ally",
+  "old": "                    if self.st(t.0, t.1).volatiles.substitute > 0\n                        || t.0 == side\n",
+  "new": "                    if self.st(t.0, t.1).volatiles.substitute > 0\n"
+ },
+ {
+  "name": "skydrop-flying",
+  "old": "                    if pokemon_code(t.0, t.1) != lifted\n                        || self.types(t.0, t.1).contains(&Type::Flying)\n",
+  "new": "                    if pokemon_code(t.0, t.1) != lifted\n"
+ },
+ {
+  "name": "skydrop-wrong-target",
+  "old": "                    if pokemon_code(t.0, t.1) != lifted\n                        || self.types(t.0, t.1).contains(&Type::Flying)\n",
+  "new": "                    if self.types(t.0, t.1).contains(&Type::Flying)\n"
+ },
+ {
+  "name": "skydrop-move-fail",
+  "old": "            && data.script == Script::SkyDrop\n            && self.slot_of(side, user).is_some()\n            && self.st(side, user).volatiles.charging.two_turn() == 1\n",
+  "new": "            && data.script == Script::SkyDrop\n            && false\n"
+ },
+ {
+  "name": "skydrop-gravity",
+  "old": "                if matches!(self.semi_invulnerable(s, p), Some(\"fly\" | \"bounce\"))\n                    || self.sky_drop_holder(s, p)\n",
+  "new": "                if matches!(self.semi_invulnerable(s, p), Some(\"fly\" | \"bounce\"))\n"
+ },
+ {
+  "name": "skydrop-eject-button",
+  "old": "            || self.called_back == pokemon_code(s, p)\n            || self.sky_dropped(s, p)\n",
+  "new": "            || self.called_back == pokemon_code(s, p)\n"
+ },
+ {
+  "name": "skydrop-snatch",
+  "old": "            .find(|&(s, p)| !self.sky_dropped(s, p))",
+  "new": "            .find(|_| true)"
+ },
+ {
+  "name": "skydrop-wonder-guard",
+  "old": "                    && !(data.script == Script::SkyDrop && !self.sky_drop_holder(side, user))\n",
+  "new": ""
+ },
+ {
+  "name": "skydrop-base-power",
+  "old": "            let effect = BasePower::Chain(doubles.then_some(2 * calc::MOD_1));\n            handlers.push(self.handler(holder, 0, sub_order::CONDITION, effect));",
+  "new": "            let effect = BasePower::Chain(None.filter(|_| doubles));\n            handlers.push(self.handler(holder, 0, sub_order::CONDITION, effect));",
+  "note": "onAnyBasePower doubles Gust and Twister only when the attacker is the holder or the Pokemon it lifted (runEvent('BasePower') has the attacker as its target): the holder is locked into Sky Drop and the lifted one cannot move. Only the handler's place in the sort shows (a tie needs an equally fast condition handler at priority 0)."
+ },
+ {
+  "name": "skydrop-protean",
+  "old": "                    charging.set_sky_drop(pokemon_code(t.0, t.1));\n                    self.protean(action, data, move_type);\n",
+  "new": "                    charging.set_sky_drop(pokemon_code(t.0, t.1));\n",
+  "note": "twoturnmove's onStart PrepareHit comes right after trySpreadMoveHit's own: Protean (once per switch-in from gen 9; gen 8's every move) has already made the user Flying, so the second call changes nothing."
+ },
+ {
+  "name": "skydrop-called-target-loc",
+  "old": "                    let target_loc = if caller_slot.is_none() {\n                        action.target\n                    } else {\n                        self.loc_of(side, t)\n                    };",
+  "new": "                    let target_loc = action.target;",
+  "note": "A called move's action already carries its target's location (Metronome, Copycat and Mirror Move aim it at the target they drew), so action.target and loc_of(target) agree; they would differ only if the lifted target were redirected, which tracksTarget prevents."
+ },
+ {
+  "name": "calling-move-try-primary-hit",
+  "old": "            if data.script == Script::Copycat {\n                // spreadMoveHit's TryPrimaryHit at the user comes before the onHit.\n                self.try_primary_hit_ties(side, user);\n",
+  "new": "            if data.script == Script::Copycat {\n"
+ },
+ {
+  "name": "mimic-copied-target",
+  "old": "            state.mimic_target = copied_target;\n",
+  "new": ""
+ },
+ {
+  "name": "bide-innards-out",
+  "old": "                Ability::InnardsOut if holder_down && user_hp && data.script != Script::BideHit => {",
+  "new": "                Ability::InnardsOut if holder_down && user_hp => {"
+ },
+ {
+  "name": "mystery-berry-g-max-in-slot",
+  "old": "            && (!locks.last_move_max() || max_in_slot)",
+  "new": "            && !locks.last_move_max()"
+ }
+]

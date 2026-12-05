@@ -1,0 +1,20 @@
+[
+ {
+  "name": "draft-factory-team-preview",
+  "file": "crates/engine-all/src/formats.rs",
+  "old": "                team_preview: f.team_preview,\n",
+  "new": "                team_preview: f.team_preview && !f.battle_rules.iter().any(|r| r == \"teracaptain\"),\n"
+ },
+ {
+  "name": "tera-captain-rule",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "            && (sheet.tera_captain || !self.battle_rules.has(\"teracaptain\"))\n",
+  "new": ""
+ },
+ {
+  "name": "tera-captain-from-set",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "            tera_captain: set.extra.tera_captain,\n",
+  "new": "            tera_captain: false,\n"
+ }
+]

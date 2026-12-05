@@ -1,0 +1,14 @@
+[
+ {
+  "name": "fling-fainted-user-keeps-item",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                if self.mon(side, pokemon).hp == 0 {\n                    let mon = self.mon_mut(side, pokemon);\n                    let item = mon.item();",
+  "new": "                if false {\n                    let mon = self.mon_mut(side, pokemon);\n                    let item = mon.item();"
+ },
+ {
+  "name": "predlc-notransform-from-data",
+  "file": "crates/engine-all/src/dex.rs",
+  "old": "                    .is_some_and(|v| v.as_i64().unwrap_or(0) != 0)\n            })\n            .map(|a| a.id.clone())",
+  "new": "                    .is_some_and(|v| v.as_i64().unwrap_or(0) != 0)\n                    && !matches!(a.id.as_str(), \"orichalcumpulse\" | \"hadronengine\" | \"commander\")\n            })\n            .map(|a| a.id.clone())"
+ }
+]

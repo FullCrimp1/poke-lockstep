@@ -1,0 +1,60 @@
+Gogoat (F) @ Miracle Seed  
+Ability: Sap Sipper  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Brave Nature  
+- Horn Leech  
+- Wild Charge  
+- Grassy Terrain  
+- Stomping Tantrum  
+
+Chimecho (M) @ Life Orb  
+Ability: Levitate  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Mild Nature  
+- Psychic  
+- Snarl  
+- Recover  
+- Energy Ball  
+
+Heliolisk (F) @ Magnet  
+Ability: Solar Power  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 Spe  
+Modest Nature  
+- Thunderbolt  
+- Shed Tail  
+- Dark Pulse  
+- Eerie Impulse  
+
+Meowstic (M) @ Fairy Feather  
+Ability: Prankster  
+Level: 50  
+EVs: 2 Def / 32 SpA / 32 Spe  
+Timid Nature  
+- Alluring Voice  
+- Psyshock  
+- Stored Power  
+- Tickle  
+
+Banette (F) @ Banettite  
+Ability: Cursed Body  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Hasty Nature  
+- Poltergeist  
+- Thunder Wave  
+- Foul Play  
+- Will-O-Wisp  
+
+Mawile (M) @ Mawilite  
+Ability: Sheer Force  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 SpD  
+Brave Nature  
+- Iron Head  
+- Rock Slide  
+- Giga Impact  
+- Icy Wind  
+

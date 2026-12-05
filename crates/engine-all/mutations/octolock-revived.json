@@ -1,0 +1,8 @@
+[
+ {
+  "name": "octolock-revived-source",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "            && !mon.revived_in_place()\n            && !self.newly_switched(s, p)",
+  "new": "            && !self.newly_switched(s, p)"
+ }
+]

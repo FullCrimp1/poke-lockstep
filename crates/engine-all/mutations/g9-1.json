@@ -1,0 +1,431 @@
+[
+ {
+  "name": "tera-offered",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "} else if self.can_terastallize(side, pokemon) {",
+  "new": "} else if false && self.can_terastallize(side, pokemon) {"
+ },
+ {
+  "name": "tera-once-per-side",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "            && !tera_used\n",
+  "new": ""
+ },
+ {
+  "name": "tera-used-set",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        self.sides[side].tera_used = true;\n",
+  "new": ""
+ },
+ {
+  "name": "tera-not-champions",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "            && !self.dex.0.champions\n            && !self.battle_rules.has(\"terastalclause\")",
+  "new": "            && !self.battle_rules.has(\"terastalclause\")"
+ },
+ {
+  "name": "tera-not-mega-holders",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "            && sheet.mega.is_none_or(|m| m.primal)\n",
+  "new": ""
+ },
+ {
+  "name": "terastal-clause",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "            && !self.battle_rules.has(\"terastalclause\")\n",
+  "new": ""
+ },
+ {
+  "name": "natdex-primal-ultra",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "(species.is_mega || species.primal_or_ultra)",
+  "new": "species.is_mega"
+ },
+ {
+  "name": "natdex-mega",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "(species.is_mega || species.primal_or_ultra)",
+  "new": "species.primal_or_ultra"
+ },
+ {
+  "name": "natdex-ultra",
+  "file": "crates/engine-all/src/dex.rs",
+  "old": "primal_or_ultra: s.is_primal || s.forme == \"Ultra\",",
+  "new": "primal_or_ultra: s.is_primal,"
+ },
+ {
+  "name": "tera-type-default",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "None => dex.species(species).types[0],",
+  "new": "None => Type::Normal,"
+ },
+ {
+  "name": "dump-terastallized",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": ".then(|| sheet.tera_type.name().to_string()),",
+  "new": ".then(|| \"Normal\".to_string()),"
+ },
+ {
+  "name": "dump-can-terastallize",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "                    let can_tera = rules.can_terastallize(&sheets[index], self.tera_used)\n                        && !transformed_tera\n                        && !self.team[index].tera_lost();",
+  "new": "                    let can_tera = rules.can_terastallize(&sheets[index], false)\n                        && !transformed_tera\n                        && !self.team[index].tera_lost();"
+ },
+ {
+  "name": "tera-action-order",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "ActionKind::Terastallize => 106,",
+  "new": "ActionKind::Terastallize => 201,"
+ },
+ {
+  "name": "tera-defensive-type",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        self.tera_types(side, pokemon)\n            .unwrap_or_else(|| self.pre_tera_types(side, pokemon))",
+  "new": "        self.pre_tera_types(side, pokemon)"
+ },
+ {
+  "name": "tera-base-types",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        self.tera_types(side, pokemon)\n            .unwrap_or_else(|| self.base_types_of(self.st(side, pokemon), side, pokemon))",
+  "new": "        self.base_types_of(self.st(side, pokemon), side, pokemon)"
+ },
+ {
+  "name": "stellar-keeps-types",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "(self.mon(side, pokemon).terastallized() && tera != Type::Stellar).then_some(",
+  "new": "(self.mon(side, pokemon).terastallized()).then_some("
+ },
+ {
+  "name": "settype-fails",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "            || self.mon(side, pokemon).terastallized()\n",
+  "new": ""
+ },
+ {
+  "name": "addtype-fails",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "if self.types(s, p).contains(&new) || self.mon(s, p).terastallized() {",
+  "new": "if self.types(s, p).contains(&new) {"
+ },
+ {
+  "name": "tera-drops-added-type",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        self.sides[side].tera_used = true;\n        self.st_mut(side, pokemon).added_type = 0;\n",
+  "new": "        self.sides[side].tera_used = true;\n"
+ },
+ {
+  "name": "roost-stays-flying",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "        if (one_turn == Some(OneTurn::ROOST) || id == \"tarshot\")\n            && self.mon(side, pokemon).terastallized()\n        {",
+  "new": "        if (one_turn == Some(OneTurn::ROOST) || id == \"tarshot\")\n            && false\n        {"
+ },
+ {
+  "name": "stab-2x-off",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "if tera == Some(t) && self.pre_tera_types(side, user).contains(&t) {",
+  "new": "if false && tera == Some(t) {"
+ },
+ {
+  "name": "stab-2x-new-type",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "if tera == Some(t) && self.pre_tera_types(side, user).contains(&t) {",
+  "new": "if tera == Some(t) {"
+ },
+ {
+  "name": "stab-old-types",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "let is_stab = force || current || self.pre_tera_types(side, user).contains(&t);",
+  "new": "let is_stab = force || current;"
+ },
+ {
+  "name": "adaptability-current-types",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "if ability == Ability::Adaptability && (force || current) {",
+  "new": "if ability == Ability::Adaptability && (force || is_stab) {"
+ },
+ {
+  "name": "adaptability-2.25",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                        9216\n",
+  "new": "                        2 * calc::MOD_1\n"
+ },
+ {
+  "name": "stellar-once-per-type",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "if self.mon(side, user).stellar_boosted & bit == 0 || self.move_stellar_boosted {",
+  "new": "if true {"
+ },
+ {
+  "name": "stellar-every-hit",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "if self.mon(side, user).stellar_boosted & bit == 0 || self.move_stellar_boosted {",
+  "new": "if self.mon(side, user).stellar_boosted & bit == 0 {"
+ },
+ {
+  "name": "stellar-records-type",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                        self.mon_mut(side, user).stellar_boosted |= bit;\n",
+  "new": ""
+ },
+ {
+  "name": "stellar-non-stab-1.2",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "stab = if is_stab { 2 * calc::MOD_1 } else { 4915 };",
+  "new": "stab = if is_stab { 2 * calc::MOD_1 } else { calc::MOD_1 };"
+ },
+ {
+  "name": "stellar-stab-2",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "stab = if is_stab { 2 * calc::MOD_1 } else { 4915 };",
+  "new": "stab = if is_stab { calc::MOD_1_5 } else { 4915 };"
+ },
+ {
+  "name": "stellar-terapagos-every-time",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "if self.dex().species(self.species_of(side, user)).id != \"terapagosstellar\" {",
+  "new": "if self.dex().species(self.species_of(side, user)).id != \"terapagosstellar\" || true {"
+ },
+ {
+  "name": "floor-60",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                base_power = 60;\n",
+  "new": ""
+ },
+ {
+  "name": "floor-not-priority",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                && data.priority <= 0\n",
+  "new": ""
+ },
+ {
+  "name": "floor-not-multihit",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                && data.effects.multihit.is_none()\n                && !callback",
+  "new": "                && !callback"
+ },
+ {
+  "name": "floor-not-callback",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                && !callback\n",
+  "new": ""
+ },
+ {
+  "name": "floor-current-types",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                source_types.contains(&t)\n",
+  "new": "                self.pre_tera_types(side, user).contains(&t)\n"
+ },
+ {
+  "name": "floor-stellar-unboosted",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "t == Type::Unknown || self.mon(side, user).stellar_boosted & (1 << t as u32) == 0",
+  "new": "t == Type::Unknown"
+ },
+ {
+  "name": "floor-stellar-typeless",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "t == Type::Unknown || self.mon(side, user).stellar_boosted & (1 << t as u32) == 0",
+  "new": "self.mon(side, user).stellar_boosted & (1 << t as u32) == 0",
+  "note": "equivalent: stab() returns before recording `???`, so its bit is never set and the floor applies either way"
+ },
+ {
+  "name": "floor-typeless-not-normal",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "let t = move_type.unwrap_or(Type::Unknown);",
+  "new": "let t = move_type.unwrap_or(Type::Normal);"
+ },
+ {
+  "name": "stellar-super-effective-on-tera",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            if stellar_on_tera {\n                return 1;",
+  "new": "            if stellar_on_tera {\n                return 0;"
+ },
+ {
+  "name": "tera-blast-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            // onModifyType: the Tera type.\n            Some(tera)\n",
+  "new": "            // onModifyType: the Tera type.\n            Some(tera).filter(|_| false).or(Some(Type::Normal))\n"
+ },
+ {
+  "name": "tera-blast-physical-strict",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "physical = stat(stat::ATK) > stat(stat::SPA);",
+  "new": "physical = stat(stat::ATK) >= stat(stat::SPA);"
+ },
+ {
+  "name": "tera-blast-boosts",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    self.st(side, user).boosts[i - 1],\n",
+  "new": "                    0,\n"
+ },
+ {
+  "name": "tera-blast-category-needs-tera",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            || data.script == Script::TeraBlast && self.mon(side, user).terastallized()\n            || data.script == Script::TeraStarstorm",
+  "new": "            || data.script == Script::TeraBlast\n            || data.script == Script::TeraStarstorm"
+ },
+ {
+  "name": "tera-blast-stellar-100",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Some(Type::Stellar) => 100,",
+  "new": "Some(Type::Stellar) => 80,"
+ },
+ {
+  "name": "tera-blast-stellar-atk-drop",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            drop[0] = -1;\n            drop[2] = -1;\n",
+  "new": "            drop[2] = -1;\n"
+ },
+ {
+  "name": "tera-blast-stellar-spa-drop",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            drop[0] = -1;\n            drop[2] = -1;\n",
+  "new": "            drop[0] = -1;\n"
+ },
+ {
+  "name": "tera-blast-stellar-roll",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            self.rng.skip(100);\n            let mut drop = [0; 7];\n            drop[0] = -1;\n            drop[2] = -1;",
+  "new": "            let mut drop = [0; 7];\n            drop[0] = -1;\n            drop[2] = -1;"
+ },
+ {
+  "name": "faint-ends-tera",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                mon.set_terastallized(false);\n",
+  "new": ""
+ },
+ {
+  "name": "morpeko-keeps-hangry",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        {\n            self.mon_mut(side, pokemon).set_forme_changed();\n        }\n        // AfterTerastallization: Mirror Herb's and Opportunist's (onAny), and the Pokémon's\n        // Teraform Zero (a Terapagos-Stellar clears the weather and the terrain).\n        #[derive(Clone, Copy)]\n        enum AfterTera {\n            Item((usize, u8), ItemEffect),\n            Opportunist((usize, u8)),\n            TeraformZero,\n        }\n        let mut handlers = self.waiting_item_handlers(&[ItemEffect::MirrorHerb], |t, kind| {",
+  "new": "        {\n            \n        }\n        // AfterTerastallization: Mirror Herb's and Opportunist's (onAny), and the Pokémon's\n        // Teraform Zero (a Terapagos-Stellar clears the weather and the terrain).\n        #[derive(Clone, Copy)]\n        enum AfterTera {\n            Item((usize, u8), ItemEffect),\n            Opportunist((usize, u8)),\n            TeraformZero,\n        }\n        let mut handlers = self.waiting_item_handlers(&[ItemEffect::MirrorHerb], |t, kind| {"
+ },
+ {
+  "name": "morpeko-regresses-on-faint",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                if mon.terastallized() && morpeko && !transformed {\n                    mon.clear_forme_changed();\n                }",
+  "new": "                if mon.terastallized() && morpeko && !transformed {\n                    \n                }"
+ },
+ {
+  "name": "hunger-switch-stops",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                        && !self.mon(s, p).terastallized()\n",
+  "new": ""
+ },
+ {
+  "name": "transform-stellar-fails",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            || self.terastallized_type(side, user) == Some(Type::Stellar)\n",
+  "new": ""
+ },
+ {
+  "name": "transform-ogerpon-terapagos",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                && (self.mon(side, user).terastallized() || self.mon(s, p).terastallized())",
+  "new": "                && false"
+ },
+ {
+  "name": "opportunist-after-tera",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                AfterTera::Opportunist(t) => self.opportunist_copy(t),",
+  "new": "                AfterTera::Opportunist(_) => {}",
+  "note": "no scenario yet: a raise can only be waiting when a Terastallize action runs if it came in an Update after the residuals (a pinch berry like Liechi, Commander's), none of them supported yet; every supported raise is followed by a flush (AfterMove, SwitchIn at -3, Residual order 29)"
+ },
+ {
+  "name": "sleep-clause-rule",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "        if self.rules.battle_rules.has(\"sleepclausemod\") {\n            handlers.push(Handler::unheld(",
+  "new": "        if true {\n            handlers.push(Handler::unheld("
+ },
+ {
+  "name": "sleep-clause-foe-only",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                    status == Status::Sleep\n                        && source.0 != side\n                        && self.sides[side].team[..usize::from(self.sides[side].team_size)]\n                            .iter()",
+  "new": "                    status == Status::Sleep\n                        &&  self.sides[side].team[..usize::from(self.sides[side].team_size)]\n                            .iter()"
+ },
+ {
+  "name": "sleep-clause-hp",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "m.hp > 0 && m.status == Status::Sleep",
+  "new": "m.status == Status::Sleep",
+  "note": "a fainted Pokémon's status is fnt once faint messages run; only a sleeper at 0 HP waiting for them differs, and the one way to sleep another Pokémon in that window, Relic Song (spread, secondaries after every hit), is not supported yet"
+ },
+ {
+  "name": "sleep-clause-by-foe",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "&& m.status == Status::Sleep && m.slept_by_foe())",
+  "new": "&& m.status == Status::Sleep)"
+ },
+ {
+  "name": "sleep-clause-ally-source",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "mon.set_slept_by_foe(source.0 != side);",
+  "new": "mon.set_slept_by_foe(true);"
+ },
+ {
+  "name": "sleep-clause-rest",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                mon.status = Status::Sleep;\n                mon.set_slept_by_foe(false);\n                mon.status_time = 3;",
+  "new": "                mon.status = Status::Sleep;\n                \n                mon.status_time = 3;"
+ },
+ {
+  "name": "shaymin-freeze",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "        if status == Status::Freeze\n            && self.dex().species(self.species_of(side, pokemon)).id == \"shayminsky\"",
+  "new": "        if status == Status::Burn\n            && self.dex().species(self.species_of(side, pokemon)).id == \"shayminsky\""
+ },
+ {
+  "name": "shaymin-stats",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "            state.stats.copy_from_slice(&stats[stat::ATK..=stat::SPE]);\n            state.speed = stats[stat::SPE] as i16;\n            state.set_types = [0, 0];",
+  "new": "            state.set_types = [0, 0];"
+ },
+ {
+  "name": "shaymin-natural-cure",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "            self.set_ability((side, pokemon), Ability::NaturalCure);\n        }\n        self.after_set_status",
+  "new": "        }\n        self.after_set_status"
+ },
+ {
+  "name": "shaymin-bench-ability",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "                        fresh.ability = Ability::NaturalCure;\n",
+  "new": ""
+ },
+ {
+  "name": "shaymin-switch-in-ability",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "                state.ability = Ability::NaturalCure;\n",
+  "new": ""
+ },
+ {
+  "name": "shaymin-species",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "                \"shayminsky\" => \"shaymin\",\n",
+  "new": ""
+ },
+ {
+  "name": "mustpressure-no-target",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "if data.flags.has(\"mustpressure\") && !targets.is_empty() {",
+  "new": "if data.flags.has(\"mustpressure\") {"
+ },
+ {
+  "name": "wish-turn-16-bits",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "c.wish_turn = turn;",
+  "new": "c.wish_turn = turn % 256;"
+ },
+ {
+  "name": "overflowed-turn-custom-game",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "if self.rules.generation >= 8 && !self.rules.math_trunc() {",
+  "new": "if self.rules.generation >= 8 {"
+ },
+ {
+  "name": "overflowed-turn-wraps",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "if self.rules.generation >= 8 && !self.rules.math_trunc() {",
+  "new": "if false {"
+ }
+]

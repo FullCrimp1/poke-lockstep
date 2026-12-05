@@ -1,0 +1,36 @@
+# Build, lint and test on every push: scripts/check.sh, with the pinned Showdown built for the
+# comparison tests (they replay their battles in Showdown through the driver).
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Rust toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Showdown builds, cached by pin
+        id: pins
+        run: echo "key=showdown-$(git rev-parse HEAD:vendor/pokemon-showdown)-$(git rev-parse HEAD:vendor/showdown-all)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: showdown
+        with:
+          path: |
+            vendor/pokemon-showdown
+            vendor/showdown-all
+          key: ${{ steps.pins.outputs.key }}
+      - name: Build the pinned Showdown
+        if: steps.showdown.outputs.cache-hit != 'true'
+        run: scripts/setup-showdown.sh
+      - name: Check (fmt, clippy, tests, driver tests)
+        run: scripts/check.sh

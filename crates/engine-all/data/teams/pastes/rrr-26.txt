@@ -1,0 +1,60 @@
+Scolipede (F) @ Scolipite  
+Ability: Poison Point  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Adamant Nature  
+- Megahorn  
+- Cross Poison  
+- Iron Tail  
+- Giga Impact  
+
+Houndstone (F) @ Spell Tag  
+Ability: Fluffy  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Spe  
+Lonely Nature  
+- Last Respects  
+- Thunder Fang  
+- Night Shade  
+- Zen Headbutt  
+
+Dragonite (F) @ Dragoninite  
+Ability: Multiscale  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Careful Nature  
+- Dragon Rush  
+- Draco Meteor  
+- Ice Punch  
+- Ice Spinner  
+
+Runerigus (M) @ Zoom Lens  
+Ability: Wandering Spirit  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Brave Nature  
+- Earthquake  
+- Poltergeist  
+- Stone Edge  
+- Power Split  
+
+Infernape (F) @ Life Orb  
+Ability: Iron Fist  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Naughty Nature  
+- Flare Blitz  
+- Body Slam  
+- Rock Slide  
+- Throat Chop  
+
+Umbreon (M) @ Leftovers  
+Ability: Synchronize  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 Spe  
+Jolly Nature  
+- Foul Play  
+- Detect  
+- Facade  
+- Substitute  
+

@@ -1,0 +1,140 @@
+[
+ {
+  "name": "trap-ghost",
+  "file": "crates/engine/src/turn/field.rs",
+  "old": "        self.types(side, pokemon).contains(&Type::Ghost)\n    }\n\n    /// `getTypes(true)`",
+  "new": "        false\n    }\n\n    /// `getTypes(true)`"
+ },
+ {
+  "name": "trap-ghost2",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            && !self.trapping_immune(side, pokemon)\n",
+  "new": ""
+ },
+ {
+  "name": "trap-trapped",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            || traps.trapped_by() != 0\n",
+  "new": "\n"
+ },
+ {
+  "name": "trap-octolock",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            || active(traps.octolock())\n",
+  "new": "\n"
+ },
+ {
+  "name": "trap-fairylock",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            || self.field.fairy_lock > 0\n",
+  "new": "\n"
+ },
+ {
+  "name": "trap-bind",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            || traps.bind() > 0 && active(traps.bind_source())\n",
+  "new": "\n"
+ },
+ {
+  "name": "trap-bind-source",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            || traps.bind() > 0 && active(traps.bind_source())\n",
+  "new": "            || traps.bind() > 0\n"
+ },
+ {
+  "name": "release-off",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "                if traps.trapped_by() == code && self.sides[s].team[usize::from(p)].hp > 0 {",
+  "new": "                if false {"
+ },
+ {
+  "name": "jawlock-self",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                self.add_volatile((side, user), \"trapped\", (s, p));\n",
+  "new": "\n"
+ },
+ {
+  "name": "meanlook-fail",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "did = Some(self.add_volatile((s, p), \"trapped\", (side, user)));",
+  "new": "self.add_volatile((s, p), \"trapped\", (side, user)); did = Some(true);"
+ },
+ {
+  "name": "shackle-off",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                    self.add_volatile((s, p), \"trapped\", (side, user));\n                }\n                // Throat Chop",
+  "new": "                }\n                // Throat Chop"
+ },
+ {
+  "name": "bind-duration",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "self.rng.random_range(5, 7) as u8",
+  "new": "self.rng.random_range(4, 6) as u8"
+ },
+ {
+  "name": "bind-order",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "push(v.traps.bind() > 0, 13, ResidualEffect::Bind);",
+  "new": "push(v.traps.bind() > 0, 14, ResidualEffect::Bind);"
+ },
+ {
+  "name": "bind-release",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                let source = traps.bind_source();\n                if !self.still_holds(source) {",
+  "new": "                let source = traps.bind_source();\n                if false && !self.still_holds(source) {"
+ },
+ {
+  "name": "bind-restack",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "\"partiallytrapped\" => state.volatiles.traps.bind() > 0,",
+  "new": "\"partiallytrapped\" => false,"
+ },
+ {
+  "name": "octo-ghost",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                hit.retain(|&(s, p)| !self.trapping_immune(s, p));",
+  "new": "                hit.retain(|&(s, p)| {\n                    let _ = (s, p);\n                    true\n                });"
+ },
+ {
+  "name": "octo-drop",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                drop[1] = -1;\n                drop[3] = -1;",
+  "new": "                drop[1] = -1;\n                drop[3] = 0;"
+ },
+ {
+  "name": "octo-release",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                let source = self.st(side, pokemon).volatiles.traps.octolock();\n                if !self.still_holds(source) {",
+  "new": "                let source = self.st(side, pokemon).volatiles.traps.octolock();\n                if false && !self.still_holds(source) {"
+ },
+ {
+  "name": "octo-order",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "push(v.traps.octolock() != 0, 14, ResidualEffect::Octolock);",
+  "new": "push(v.traps.octolock() != 0, 13, ResidualEffect::Octolock);"
+ },
+ {
+  "name": "octo-restack",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "\"octolock\" => state.volatiles.traps.octolock() != 0,",
+  "new": "\"octolock\" => false,"
+ },
+ {
+  "name": "fairy-duration",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                            self.field.fairy_lock = 2;",
+  "new": "                            self.field.fairy_lock = 3;"
+ },
+ {
+  "name": "fairy-restack",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                        ok &= self.field.fairy_lock == 0;",
+  "new": "                        ok &= true;"
+ },
+ {
+  "name": "trap-sort",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "self.tie_draw(holders.iter().filter(|&&h| h).count());",
+  "new": "let _ = holders;"
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "name": "team-sort-without-preview",
+  "old": "        if self.rules.team_preview {\n            let mut team = Vec::new();",
+  "new": "        {\n            let mut team = Vec::new();"
+ },
+ {
+  "name": "held-struggle-not-struggle",
+  "old": "let struggle = action.move_slot == STRUGGLE || data.id == \"struggle\";",
+  "new": "let struggle = action.move_slot == STRUGGLE;"
+ },
+ {
+  "name": "held-struggle-unsupported",
+  "old": "    if m.id == \"struggle\" {\n        return None;\n    }\n",
+  "new": ""
+ },
+ {
+  "name": "struggle-spends-held-pp",
+  "old": "        if action.move_slot == STRUGGLE\n            && !locked\n            && let Some(slot)",
+  "new": "        if false\n            && !locked\n            && let Some(slot)"
+ },
+ {
+  "name": "dancer-called-result",
+  "old": "if !external && did_something && data.flags.has(\"dance\") {",
+  "new": "if !external && result == MoveResult::Success && data.flags.has(\"dance\") {"
+ },
+ {
+  "name": "last-successful-called",
+  "old": "        self.field.last_successful_move = if did_something {",
+  "new": "        self.field.last_successful_move = if result == MoveResult::Success {"
+ },
+ {
+  "name": "held-struggle-choice-lock",
+  "old": "                    self.held_struggle(side, user).unwrap_or(STRUGGLE)",
+  "new": "                    STRUGGLE"
+ },
+ {
+  "name": "dire-claw-secondary-effect",
+  "old": "                    let effect = StatusEffect::Secondary;\n",
+  "new": "                    let effect = StatusEffect::Other;\n"
+ },
+ {
+  "name": "puppeteer-any-effect",
+  "old": "                        && target != holder\n                        && effect == StatusEffect::Other",
+  "new": "                        && target != holder\n                        && effect != StatusEffect::ToxicSpikes"
+ },
+ {
+  "name": "beat-up-set-species",
+  "old": "            let set_species = self.sheet(side, p).set_species;\n",
+  "new": "            let set_species = self.sheet(side, p).species;\n"
+ },
+ {
+  "name": "micle-gone-in-residual",
+  "old": "                if turns == 0 {\n                    return false;\n                }\n                lingering.set_micle(turns - 1);",
+  "new": "                lingering.set_micle(turns.wrapping_sub(1) & 3);"
+ },
+ {
+  "name": "mask-needs-a-type",
+  "old": "            SpeciesItem::Mask(forme) => return base.name.starts_with(forme),",
+  "new": "            SpeciesItem::Mask(forme) => return t.is_some() && base.name.starts_with(forme),"
+ },
+ {
+  "name": "booster-started-kept",
+  "old": "        incoming_mon.clear_booster_started();\n",
+  "new": ""
+ },
+ {
+  "name": "encore-curse-target",
+  "old": "            target = self.random_target(side, user, written);",
+  "new": "            target = self.random_target(side, user, data.target);"
+ },
+ {
+  "name": "wind-rider-mold-breaker",
+  "old": "                Ability::WindRider\n                    if self.breakable_ability(holder.0, holder.1) == Ability::WindRider =>",
+  "new": "                Ability::WindRider =>"
+ },
+ {
+  "name": "embody-aspect-once",
+  "old": "                    && self.st(side, pokemon).ability_state == 0\n",
+  "new": "\n"
+ }
+]

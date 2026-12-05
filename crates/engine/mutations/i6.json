@@ -1,0 +1,220 @@
+[
+ {
+  "name": "mega-offered",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "        self.sheet(side, pokemon).mega.is_some() && !self.sides[side].mega_used",
+  "new": "        false"
+ },
+ {
+  "name": "mega-side-used",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        self.sides[side].mega_used = true;\n",
+  "new": ""
+ },
+ {
+  "name": "mega-order",
+  "file": "crates/engine/src/turn/mod.rs",
+  "old": "            ActionKind::MegaEvo => 104,",
+  "new": "            ActionKind::MegaEvo => 201,"
+ },
+ {
+  "name": "mega-not-queued",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "            if let Some(mega) = mega.take() {",
+  "new": "            if let Some(mega) = mega.take().filter(|_| false) {"
+ },
+ {
+  "name": "mega-flag",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        self.mon_mut(side, pokemon).set_mega_evolved();\n",
+  "new": ""
+ },
+ {
+  "name": "mega-stats",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        state\n            .stats\n            .copy_from_slice(&mega.stats[stat::ATK..=stat::SPE]);\n",
+  "new": ""
+ },
+ {
+  "name": "mega-speed",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        state.speed = mega.stats[stat::SPE] as i16;\n",
+  "new": ""
+ },
+ {
+  "name": "mega-types",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        state.set_types = [0, 0];\n        state.set_added_type(0);\n        state.removed_types = 0;\n        state.set_move_result(MoveResult::Success);",
+  "new": "        state.set_move_result(MoveResult::Success);"
+ },
+ {
+  "name": "mega-move-result",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        state.set_move_result(MoveResult::Success);\n",
+  "new": "",
+  "note": "Mega Evolution's moveThisTurnResult = true is overwritten by the Pokémon's own move in every case the engine can reach (BeforeMove sets it when the move is stopped); only Truant's onStart reads it in between, and Truant is not in Champions (engine-all's truant_given_to_a_pokemon_that_mega_evolved_this_turn_makes_it_loaf catches its copy)"
+ },
+ {
+  "name": "mega-illusion",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "            state.ability = Ability::NoAbility;\n            self.mon_mut(side, pokemon).set_kept_illusion(true);\n",
+  "new": ""
+ },
+ {
+  "name": "mega-ability",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "            self.set_ability((side, pokemon), mega.ability);",
+  "new": "            let _ = mega.ability;"
+ },
+ {
+  "name": "mega-transform",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "            state.transform.species = Some(mega.species);",
+  "new": "            let _ = mega.species;"
+ },
+ {
+  "name": "mega-after-mega-white-herb",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                (t, Some(_)) => self.white_herb(t.0, t.1),",
+  "new": "                (_, Some(_)) => {}"
+ },
+ {
+  "name": "mega-base-ability",
+  "file": "crates/engine/src/battle.rs",
+  "old": "            Some(forme) if mega => forme.ability,",
+  "new": "            Some(forme) if mega && false => forme.ability,"
+ },
+ {
+  "name": "mega-switch-in-stats",
+  "file": "crates/engine/src/battle.rs",
+  "old": "            Some(ref forme) if mega => &forme.stats,",
+  "new": "            Some(ref forme) if mega && false => &forme.stats,"
+ },
+ {
+  "name": "mega-base-species",
+  "file": "crates/engine/src/battle.rs",
+  "old": "        if let Some(mega) = sheet.mega.filter(|_| self.mega_evolved()) {",
+  "new": "        if let Some(mega) = sheet.mega.filter(|_| false) {"
+ },
+ {
+  "name": "mega-two-per-side",
+  "file": "crates/battle-api/src/lib.rs",
+  "old": "!same_switch && !(gimmick_of(a).is_some() && gimmick_of(a) == gimmick_of(b))",
+  "new": "!same_switch",
+  "note": "Scenarios script legal choices only: caught by the engine unit test battle::tests::a_side_offers_one_mega_evolution_at_a_time and by --battles (Showdown rejects a second Mega Evolution)."
+ },
+ {
+  "name": "stone-take",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "        if self.item_stays_with(item, (side, pokemon)) {\n            return None;\n        }\n",
+  "new": ""
+ },
+ {
+  "name": "stone-unburden-first",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "        self.unburden_on_item_gone(side, pokemon);\n        if self.item_stays_with(item, (side, pokemon)) {\n            return None;\n        }",
+  "new": "        if self.item_stays_with(item, (side, pokemon)) {\n            return None;\n        }\n        self.unburden_on_item_gone(side, pokemon);"
+ },
+ {
+  "name": "stone-knock-off-power",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                    .is_some_and(|item| !self.item_stays_with(item, target)) =>",
+  "new": "                    .is_some() =>"
+ },
+ {
+  "name": "stone-fling",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    || item.is_some_and(|id| self.item_stays_with(id, (side, user)))\n",
+  "new": ""
+ },
+ {
+  "name": "stone-thief-receiver",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                if self.item_stays_with(item, (side, user)) || !self.give_item(side, user, item) {",
+  "new": "                if !self.give_item(side, user, item) {"
+ },
+ {
+  "name": "stone-trick-receiver",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                    || mine.is_some_and(|item| self.item_stays_with(item, (s, p)))\n",
+  "new": ""
+ },
+ {
+  "name": "stone-trick-kept",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                let kept = had_yours.is_some() && yours.is_none()\n                    || had_mine.is_some() && mine.is_none()\n                    || yours.is_none() && mine.is_none();",
+  "new": "                let kept = yours.is_none() && mine.is_none();"
+ },
+ {
+  "name": "stone-exact-formes",
+  "file": "crates/engine/src/dex.rs",
+  "old": "        if matches!(self.id.as_str(), \"floettite\" | \"meowsticite\") {",
+  "new": "        if false {"
+ },
+ {
+  "name": "stone-other-species",
+  "file": "crates/engine/src/dex.rs",
+  "old": "            self.mega_stone.contains_key(&base.base_species)",
+  "new": "            true"
+ },
+ {
+  "name": "modify-move-throat-chop",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    Modify::ThroatChop => data.flags.has(\"sound\"),",
+  "new": "                    Modify::ThroatChop => false,"
+ },
+ {
+  "name": "modify-move-heal-block",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    Modify::HealBlock => data.flags.has(\"heal\"),",
+  "new": "                    Modify::HealBlock => false,"
+ },
+ {
+  "name": "modify-secondaries-ties",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                self.ability_handler_ties(&holders);\n            }\n            let dusted",
+  "new": "                let _ = holders;\n            }\n            let dusted"
+ },
+ {
+  "name": "ability-order-set-ability",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "        self.st_mut(side, pokemon).ability = ability;\n        self.renew_ability_state(side, pokemon);",
+  "new": "        self.st_mut(side, pokemon).ability = ability;"
+ },
+ {
+  "name": "ability-order-transform",
+  "file": "crates/engine/src/turn/switching.rs",
+  "old": "        self.st_mut(side, user).ability = them.ability;\n        self.renew_ability_state(side, user);",
+  "new": "        self.st_mut(side, user).ability = them.ability;"
+ },
+ {
+  "name": "ability-order-redirect",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "                let order = self.sides[s].ability_order[slot];",
+  "new": "                let order = self.sides[s].switch_order[slot];"
+ },
+ {
+  "name": "two-turn-try-add-volatile",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                        self.try_add_volatile_abilities((side, user), \"twoturnmove\");\n                        self.try_add_volatile_abilities((side, user), &data.id);\n",
+  "new": ""
+ },
+ {
+  "name": "sparkling-aria-try-add-volatile",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                    } else if self.mon(s, p).hp > 0 && self.try_add_volatile_abilities((s, p), id) {",
+  "new": "                    } else if self.mon(s, p).hp > 0 {"
+ },
+ {
+  "name": "stall-restart-event",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "        if id == \"stall\" && self.st(side, pokemon).volatiles.stall_power() > 0 && mon.hp > 0 {",
+  "new": "        if false {"
+ },
+ {
+  "name": "mega-kept-illusion",
+  "file": "crates/engine/src/turn/switching.rs",
+  "old": "            || self.mon(s, p).kept_illusion()\n",
+  "new": ""
+ }
+]

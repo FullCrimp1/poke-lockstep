@@ -1,0 +1,60 @@
+Gourgeist (F) @ Spell Tag  
+Ability: Insomnia  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 SpD  
+Careful Nature  
+- Poltergeist  
+- Leech Seed  
+- Shadow Sneak  
+- Light Screen  
+
+Mamoswine (M) @ Soft Sand  
+Ability: Snow Cloak  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Adamant Nature  
+- Earthquake  
+- Icicle Spear  
+- Endeavor  
+- Bite  
+
+Dedenne (M) @ Sitrus Berry  
+Ability: Cheek Pouch  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 SpD  
+Quiet Nature  
+- Thunderbolt  
+- Super Fang  
+- Magnet Rise  
+- Endeavor  
+
+Musharna (F) @ Leftovers  
+Ability: Synchronize  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Mild Nature  
+- Moonblast  
+- Shadow Ball  
+- Future Sight  
+- Yawn  
+
+Gyarados (M) @ Gyaradosite  
+Ability: Moxie  
+Level: 50  
+EVs: 32 Atk / 32 SpD / 2 Spe  
+Lonely Nature  
+- Waterfall  
+- Thunder Wave  
+- Payback  
+- Iron Head  
+
+Stunfisk (Stunfisk-Galar) (M) @ Zoom Lens  
+Ability: Mimicry  
+Level: 50  
+EVs: 32 Atk / 32 SpD / 2 Spe  
+Careful Nature  
+- Snap Trap  
+- Fissure  
+- Earthquake  
+- Ice Fang  
+

@@ -1,0 +1,130 @@
+[
+ {
+  "name": "update-skip-insomnia",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace",
+  "new": "        !matches!(\n            state.ability,\n            Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace"
+ },
+ {
+  "name": "update-skip-vitalspirit",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace",
+  "new": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace"
+ },
+ {
+  "name": "update-skip-limber",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace",
+  "new": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace"
+ },
+ {
+  "name": "update-skip-immunity",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace",
+  "new": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace"
+ },
+ {
+  "name": "update-skip-magmaarmor",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace",
+  "new": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace"
+ },
+ {
+  "name": "update-skip-waterbubble",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace",
+  "new": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace"
+ },
+ {
+  "name": "update-skip-thermalexchange",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace",
+  "new": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace"
+ },
+ {
+  "name": "update-skip-oblivious",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace",
+  "new": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace"
+ },
+ {
+  "name": "update-skip-owntempo",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace",
+  "new": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::Disguise\n                | Ability::Trace"
+ },
+ {
+  "name": "update-skip-disguise",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace",
+  "new": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Trace"
+ },
+ {
+  "name": "update-skip-trace",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                | Ability::Trace",
+  "new": "        !matches!(\n            state.ability,\n            Ability::Insomnia\n                | Ability::VitalSpirit\n                | Ability::Limber\n                | Ability::Immunity\n                | Ability::MagmaArmor\n                | Ability::WaterBubble\n                | Ability::ThermalExchange\n                | Ability::WaterVeil\n                | Ability::Oblivious\n                | Ability::OwnTempo\n                | Ability::Disguise\n                "
+ },
+ {
+  "name": "update-skip-attract",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        ) && volatiles.assorted.attract() == 0\n",
+  "new": "        )\n"
+ },
+ {
+  "name": "update-skip-syrupbomb",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "            && volatiles.lingering.syrup_bomb() == 0\n",
+  "new": ""
+ },
+ {
+  "name": "update-skip-fling",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "            && !volatiles.assorted.fling()\n",
+  "new": ""
+ },
+ {
+  "name": "update-skip-berry",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                ItemEffect::Berry(berry) => !self.berry_condition(side, pokemon, berry),\n",
+  "new": ""
+ },
+ {
+  "name": "update-skip-mentalherb",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                ItemEffect::MentalHerb => false,\n",
+  "new": ""
+ },
+ {
+  "name": "aftermove-skip-whiteherb",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                waiting |= matches!(\n                    self.held_item(s, p),\n                    ItemEffect::WhiteHerb | ItemEffect::MirrorHerb\n                );",
+  "new": "                waiting |= matches!(self.held_item(s, p), ItemEffect::MirrorHerb);"
+ },
+ {
+  "name": "aftermove-skip-opportunist",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "opportunist |= self.st(s, p).ability == Ability::Opportunist;",
+  "new": ""
+ },
+ {
+  "name": "damage-terrain-grounded-off",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "let terrain_up = terrain != Terrain::None;",
+  "new": "let terrain_up = false;"
+ },
+ {
+  "name": "choices-fastpath-switch",
+  "file": "crates/battle-api/src/lib.rs",
+  "old": "if !matches!(a, SlotAction::Switch { .. }) && gimmick_of(a).is_none() {",
+  "new": "if gimmick_of(a).is_none() {",
+  "note": "caught only by the random battles (--battles)"
+ },
+ {
+  "name": "choices-fastpath-mega",
+  "file": "crates/battle-api/src/lib.rs",
+  "old": "if !matches!(a, SlotAction::Switch { .. }) && gimmick_of(a).is_none() {",
+  "new": "if !matches!(a, SlotAction::Switch { .. }) {",
+  "note": "caught only by the random battles (--battles)"
+ }
+]

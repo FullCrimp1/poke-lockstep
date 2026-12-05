@@ -1,0 +1,7 @@
+[
+ {
+  "name": "after-move-fainted-user",
+  "old": "        if gathers && let Some(slot) = self.slot_of(side, user) {",
+  "new": "        if let Some(slot) = self.slot_of(side, user) {"
+ }
+]

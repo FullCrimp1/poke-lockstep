@@ -1,0 +1,303 @@
+[
+ {
+  "name": "static-status",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    Ability::Static => Status::Paralysis,",
+  "new": "                    Ability::Static => Status::Burn,"
+ },
+ {
+  "name": "contact-status-contact",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::Static | Ability::FlameBody | Ability::PoisonPoint\n                if contact\n                    && if self.rules.generation <= 3 {\n                        self.rng.chance(1, 3)\n                    } else {\n                        self.rng.chance(3, 10)\n                    } =>",
+  "new": "            Ability::Static | Ability::FlameBody | Ability::PoisonPoint\n                if  if self.rules.generation <= 3 {\n                        self.rng.chance(1, 3)\n                    } else {\n                        self.rng.chance(3, 10)\n                    } =>"
+ },
+ {
+  "name": "flame-body",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    Ability::FlameBody => Status::Burn,",
+  "new": "                    Ability::FlameBody => Status::Poison,"
+ },
+ {
+  "name": "effect-spore-powder",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::EffectSpore if contact && self.powder_affects(attacker) => {",
+  "new": "            Ability::EffectSpore if contact => {"
+ },
+ {
+  "name": "effect-spore-odds",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "self.rng.interval(100, &[11, 21, 30])",
+  "new": "self.rng.interval(100, &[15, 21, 30])"
+ },
+ {
+  "name": "gooey",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::Gooey | Ability::TanglingHair if contact => {",
+  "new": "            Ability::Gooey | Ability::TanglingHair if false => {"
+ },
+ {
+  "name": "cute-charm",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                self.add_volatile_from(attacker, \"attract\", (s, p), \"cutecharm\");",
+  "new": "                let _ = attacker;"
+ },
+ {
+  "name": "cursed-body",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                self.add_volatile_from(attacker, \"disable\", (s, p), \"cursedbody\");",
+  "new": "                let _ = attacker;"
+ },
+ {
+  "name": "cursed-body-already",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                if self.st(attacker.0, attacker.1).volatiles.locks.disable() == 0\n",
+  "new": "                if true\n"
+ },
+ {
+  "name": "cursed-body-duration",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                    Some(turns) => turns + u8::from(!will_move),\n                    None => 5 - u8::from(will_move || using),\n                };\n                locks.set_disable(turns, 0);",
+  "new": "                    Some(turns) => turns + u8::from(!will_move),\n                    None => 5 - u8::from(will_move ),\n                };\n                locks.set_disable(turns, 0);"
+ },
+ {
+  "name": "seed-sower",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::SeedSower => self.set_terrain(Terrain::Grassy, (s, p)),",
+  "new": "            Ability::SeedSower => {}"
+ },
+ {
+  "name": "sand-spit",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::SandSpit => {\n                self.set_weather(Weather::Sand, (s, p), true);\n            }",
+  "new": "            Ability::SandSpit => {}"
+ },
+ {
+  "name": "spicy-spray",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::SpicySpray => {\n                self.try_set_status(attacker, Status::Burn, (s, p));",
+  "new": "            Ability::SpicySpray => {\n                let _ = attacker;"
+ },
+ {
+  "name": "rough-skin",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    self.deal_damage(side, user, (max_hp / 8).max(1));",
+  "new": "                    let _ = max_hp;"
+ },
+ {
+  "name": "aftermath",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                Ability::Aftermath if contact && holder_down && user_hp => {",
+  "new": "                Ability::Aftermath if false => {"
+ },
+ {
+  "name": "aftermath-damp",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                    if effect == DamageEffect::Aftermath\n                        && self.breakable_ability(s, p) == Ability::Damp\n                    {",
+  "new": "                    if false {"
+ },
+ {
+  "name": "innards-out",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                Ability::InnardsOut if holder_down && user_hp && data.script != Script::BideHit => {",
+  "new": "                Ability::InnardsOut if false && data.script != Script::BideHit => {"
+ },
+ {
+  "name": "innards-out-total",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    let damage = lost + before;",
+  "new": "                    let damage = lost + 0 * before;"
+ },
+ {
+  "name": "poison-touch",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if poison_touch\n",
+  "new": "            if false\n"
+ },
+ {
+  "name": "poison-touch-shield-dust",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                && !suppressed\n                && !self.has_ability(s, p, Ability::ShieldDust)\n                && self.item(s, p) != ItemEffect::CovertCloak\n                && self.rng.chance(3, 10)",
+  "new": "                && !suppressed\n                &&  self.item(s, p) != ItemEffect::CovertCloak\n                && self.rng.chance(3, 10)"
+ },
+ {
+  "name": "mummy",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            ability @ (Ability::Mummy | Ability::LingeringAroma)\n                if contact",
+  "new": "            ability @ Ability::LingeringAroma\n                if contact"
+ },
+ {
+  "name": "wandering-spirit",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                self.skill_swap(attacker, (s, p));",
+  "new": "                let _ = attacker;"
+ },
+ {
+  "name": "pickpocket",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                AfterSecondary::Pickpocket(t) => {\n                    self.pickpocket(t, (side, user), data, damage.physical)\n                }",
+  "new": "                AfterSecondary::Pickpocket(_) => {}"
+ },
+ {
+  "name": "magician",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if !sheer_force && self.ability(side, user) == Ability::Magician {",
+  "new": "            if false {"
+ },
+ {
+  "name": "magician-held-item",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": " if held == ItemEffect::LifeOrb\n",
+  "new": " if self.item(side, user) == ItemEffect::LifeOrb\n"
+ },
+ {
+  "name": "synchronize",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                        self.try_set_status(source, status, target);\n                    }\n                }\n                AfterSetStatus::PoisonPuppeteer(holder) => {\n                    if self.ability(holder.0, holder.1) == Ability::PoisonPuppeteer\n                        && source == holder\n                        && target != holder\n                        && effect == StatusEffect::Other",
+  "new": "                        \n                    }\n                }\n                AfterSetStatus::PoisonPuppeteer(holder) => {\n                    if self.ability(holder.0, holder.1) == Ability::PoisonPuppeteer\n                        && source == holder\n                        && target != holder\n                        && effect == StatusEffect::Other"
+ },
+ {
+  "name": "synchronize-sleep",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "            && !matches!(status, Status::Sleep | Status::Freeze)\n",
+  "new": "            && status != Status::Freeze\n"
+ },
+ {
+  "name": "synchronize-hazard",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                        && effect != StatusEffect::ToxicSpikes\n                        && !matches!(status, Status::Sleep | Status::Freeze)",
+  "new": "                        && !matches!(status, Status::Sleep | Status::Freeze)"
+ },
+ {
+  "name": "corrosion",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "            && self.has_ability(source.0, source.1, Ability::Corrosion);",
+  "new": "            && false;"
+ },
+ {
+  "name": "merciless",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            let merciless = self.ability(side, user) == Ability::Merciless",
+  "new": "            let merciless = false"
+ },
+ {
+  "name": "stench",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            ) || self.ability(side, user) == Ability::Stench && self.rules.generation >= 5);",
+  "new": "            ) || false && self.rules.generation >= 5);"
+ },
+ {
+  "name": "shadow-tag",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "                        gen3 || !self.has_ability(side, pokemon, Ability::ShadowTag)\n",
+  "new": "                        false\n"
+ },
+ {
+  "name": "run-away",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "            && !(self.champions() && self.ability(side, pokemon) == Ability::RunAway)",
+  "new": "            && true"
+ },
+ {
+  "name": "shadow-tag-ties",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                if trappers.len() >= 2 {\n                    self.ability_handler_ties(&trappers);\n                }\n                // runEvent('MaybeTrapPokemon')",
+  "new": "                // runEvent('MaybeTrapPokemon')"
+ },
+ {
+  "name": "active-pokemon-use-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        self.active_pokemon = pokemon_code(side, user);\n        self.active_move = data.move_id;",
+  "new": "        \n        self.active_move = data.move_id;"
+ },
+ {
+  "name": "skill-swap-any-hp",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        self.ability_start_any_hp(target.0, target.1);",
+  "new": "        self.ability_start(target.0, target.1);"
+ },
+ {
+  "name": "poison-touch-gathered",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if poison_touch\n",
+  "new": "            if self.ability(side, user) == Ability::PoisonTouch\n"
+ },
+ {
+  "name": "sheer-force-once",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "    pub(super) fn sheer_force(&self, _side: usize, _user: u8, _data: &MoveData) -> bool {\n        self.move_sheer_force\n    }",
+  "new": "    pub(super) fn sheer_force(&self, side: usize, user: u8, data: &MoveData) -> bool {\n        self.sheer_force_applies(side, user, data)\n    }"
+ },
+ {
+  "name": "inactive-damage",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "        if self.mon(side, pokemon).revived_in_place() || self.slot_of(side, pokemon).is_none() {",
+  "new": "        if self.mon(side, pokemon).revived_in_place() {"
+ },
+ {
+  "name": "wide-guard-pierce",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    if self.sides[s].wide_guard && guarded {\n                        if !pierces {",
+  "new": "                    if self.sides[s].wide_guard && guarded {\n                        if true {"
+ },
+ {
+  "name": "gem-unburden-order",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            // useItem's AfterUseItem (Unburden's volatile) comes before `gem`.\n            self.reconcile_volatile_order();\n",
+  "new": ""
+ },
+ {
+  "name": "maybe-trap-tie",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                if trappers.len() >= 2 && (!ghost || self.st(side, pokemon).unknown_type()) {",
+  "new": "                if false {"
+ },
+ {
+  "name": "pickpocket-physical",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            || !self.makes_contact(source.0, source.1, data, physical)",
+  "new": "            || !self.makes_contact(source.0, source.1, data, false)"
+ },
+ {
+  "name": "emergency-exit",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        if matches!(ability, Ability::EmergencyExit | Ability::WimpOut)",
+  "new": "        if matches!(ability, Ability::WimpOut)"
+ },
+ {
+  "name": "emergency-exit-crossing",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        if hp == 0 || 2 * hp > max || 2 * before <= max {\n            return;\n        }\n        let ability",
+  "new": "        if hp == 0 || 2 * hp > max  {\n            return;\n        }\n        let ability"
+ },
+ {
+  "name": "emergency-exit-targets",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    self.emergency_exit_if_crossed(t, hurt + cur);",
+  "new": "                    let _ = (t, hurt, cur);"
+ },
+ {
+  "name": "emergency-exit-sheer-force",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if !sheer_force || self.champions() {",
+  "new": "            if true {"
+ },
+ {
+  "name": "emergency-exit-residual",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "            if action.kind == ActionKind::Residual {\n                for &(t, before) in &hp_before {\n                    self.emergency_exit_if_crossed(t, before);\n                }\n            }\n",
+  "new": ""
+ },
+ {
+  "name": "emergency-exit-status-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    let cur = if kept.len() == 1 {\n                        total\n                    } else if let Some(d) = d {",
+  "new": "                    let cur = if kept.len() == 1 && d.is_some() {\n                        total\n                    } else if let Some(d) = d {"
+ },
+ {
+  "name": "emergency-exit-future-sight",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            // The hit loop's EmergencyExit check for its one target.\n            for &t in &kept {",
+  "new": "            // The hit loop's EmergencyExit check for its one target.\n            for &t in kept.iter().take(0) {",
+  "note": "The residual's own Emergency Exit check (HP before the residual) also sees Future Sight's damage unless something heals the holder back above half before the residual ends (Grassy Terrain, as in sweep offset 9000); hard to stage exactly."
+ }
+]

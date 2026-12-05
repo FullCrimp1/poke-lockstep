@@ -1,0 +1,533 @@
+[
+ {
+  "name": "steelworker-type",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::Steelworker if move_type == Some(Type::Steel) => {",
+  "new": "Ability::Steelworker => {"
+ },
+ {
+  "name": "transistor-modifier",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                Ability::Transistor if move_type == Some(Type::Electric) => {\n                    StatModifier::Chain(if self.rules.generation <= 8 {\n                        calc::MOD_1_5\n                    } else {\n                        5325\n                    })",
+  "new": "                Ability::Transistor if move_type == Some(Type::Electric) => {\n                    StatModifier::Chain(if self.rules.generation <= 8 {\n                        calc::MOD_1_5\n                    } else {\n                        6144\n                    })"
+ },
+ {
+  "name": "dragons-maw-type",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::DragonsMaw if move_type == Some(Type::Dragon) => {",
+  "new": "Ability::DragonsMaw => {"
+ },
+ {
+  "name": "rocky-payload-type",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::RockyPayload if move_type == Some(Type::Rock) => {",
+  "new": "Ability::RockyPayload => {"
+ },
+ {
+  "name": "defeatist-threshold",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::Defeatist if 2 * user_hp <= user_max =>",
+  "new": "Ability::Defeatist if 2 * user_hp < user_max =>"
+ },
+ {
+  "name": "gorilla-tactics-special",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            Ability::GorillaTactics if physical => Some(1),",
+  "new": "            Ability::GorillaTactics => Some(1),",
+  "note": "equivalent: the handler's effect checks `physical` too, and an empty priority-1 handler ties with nothing (Light Ball's is an item's)"
+ },
+ {
+  "name": "gorilla-tactics-boost",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                Ability::GorillaTactics if physical && !self.dynamaxed(side, user) => {\n                    StatModifier::Chain(calc::MOD_1_5)",
+  "new": "                Ability::GorillaTactics if physical && !self.dynamaxed(side, user) => {\n                    StatModifier::None"
+ },
+ {
+  "name": "gorilla-tactics-before-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": ".is_some_and(|locked| locked != Some(data.id.as_str()))",
+  "new": ".is_some_and(|locked| locked != Some(data.id.as_str()) && false)"
+ },
+ {
+  "name": "gorilla-tactics-lock",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            && self.ability(side, user) == Ability::GorillaTactics\n            && self.st(side, user).ability_state == 0",
+  "new": "            && self.ability(side, user) == Ability::GorillaTactics\n            && self.st(side, user).ability_state == 9"
+ },
+ {
+  "name": "gorilla-tactics-disable",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "                && state.ability_state != slot + 1",
+  "new": "                && state.ability_state == 99"
+ },
+ {
+  "name": "hadron-engine-terrain",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::HadronEngine if !physical && self.field.terrain == Terrain::Electric => {",
+  "new": "Ability::HadronEngine if !physical => {"
+ },
+ {
+  "name": "hadron-engine-start",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "Ability::ElectricSurge | Ability::HadronEngine => {",
+  "new": "Ability::ElectricSurge => {"
+ },
+ {
+  "name": "toxic-boost-physical",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "if physical && matches!(user_mon.status, Status::Poison | Status::Toxic) =>",
+  "new": "if matches!(user_mon.status, Status::Poison | Status::Toxic) =>"
+ },
+ {
+  "name": "flare-boost-burn",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::FlareBoost if !physical && user_mon.status == Status::Burn => {",
+  "new": "Ability::FlareBoost if !physical => {"
+ },
+ {
+  "name": "battery-special",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::Battery if ally && !physical => Some(5325),",
+  "new": "Ability::Battery if ally => Some(5325),"
+ },
+ {
+  "name": "battery-ally",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::Battery if ally && !physical => Some(5325),",
+  "new": "Ability::Battery if !physical => Some(5325),"
+ },
+ {
+  "name": "power-spot-ally",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::PowerSpot if ally => Some(5325),",
+  "new": "Ability::PowerSpot => Some(5325),"
+ },
+ {
+  "name": "galvanize-type",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "        Ability::Galvanize => Some(Type::Electric),\n",
+  "new": ""
+ },
+ {
+  "name": "normalize-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            Ability::Normalize if !NORMALIZE_KEEPS.contains(&data.id.as_str()) => {",
+  "new": "            Ability::Normalize if false => {"
+ },
+ {
+  "name": "ate-boost-priority",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            | Ability::Galvanize\n            | Ability::Normalize\n            | Ability::Reckless => Some(23),",
+  "new": "            | Ability::Reckless => Some(23),"
+ },
+ {
+  "name": "dark-aura",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                Ability::DarkAura => (&mut dark, Ability::DarkAura),\n",
+  "new": ""
+ },
+ {
+  "name": "aura-break-modifier",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "let aura_modifier = if self.move_aura_break { 3072 } else { 5448 };",
+  "new": "let aura_modifier = 5448;"
+ },
+ {
+  "name": "aura-break-breakable",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": ".any(|&(s, p)| self.breakable_ability(s, p) == Ability::AuraBreak)",
+  "new": ".any(|&(s, p)| self.ability(s, p) == Ability::AuraBreak)"
+ },
+ {
+  "name": "tinted-lens",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::TintedLens if effectiveness < 0 => 2 * calc::MOD_1,",
+  "new": "Ability::TintedLens if effectiveness < 0 => calc::MOD_1,"
+ },
+ {
+  "name": "neuroforce",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::Neuroforce if effectiveness > 0 => 5120,",
+  "new": "Ability::Neuroforce if effectiveness >= 0 => 5120,"
+ },
+ {
+  "name": "prism-armor-breakable",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "ability @ (Ability::PrismArmor | Ability::ShadowShield) => ability,",
+  "new": "ability @ Ability::ShadowShield => ability,"
+ },
+ {
+  "name": "shadow-shield-breakable",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "ability @ (Ability::PrismArmor | Ability::ShadowShield) => ability,",
+  "new": "ability @ Ability::PrismArmor => ability,"
+ },
+ {
+  "name": "shadow-shield-full-hp",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                Ability::Multiscale | Ability::ShadowShield\n                    if target_mon.hp >= target_mon.max_hp() =>",
+  "new": "                Ability::Multiscale | Ability::ShadowShield\n                    if target_mon.hp > 0 =>"
+ },
+ {
+  "name": "prism-armor-super-effective",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::Filter | Ability::SolidRock | Ability::PrismArmor if effectiveness > 0 => {",
+  "new": "Ability::Filter | Ability::SolidRock | Ability::PrismArmor => {"
+ },
+ {
+  "name": "ice-scales-special",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::IceScales if !used.physical => calc::MOD_0_5,",
+  "new": "Ability::IceScales => calc::MOD_0_5,"
+ },
+ {
+  "name": "teravolt",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "Ability::MoldBreaker | Ability::Teravolt | Ability::Turboblaze\n",
+  "new": "Ability::MoldBreaker | Ability::Turboblaze\n"
+ },
+ {
+  "name": "turboblaze",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "Ability::MoldBreaker | Ability::Teravolt | Ability::Turboblaze\n",
+  "new": "Ability::MoldBreaker | Ability::Teravolt\n"
+ },
+ {
+  "name": "full-metal-body",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "Ability::ClearBody | Ability::WhiteSmoke | Ability::FullMetalBody if from_other => {",
+  "new": "Ability::ClearBody | Ability::WhiteSmoke if from_other => {"
+ },
+ {
+  "name": "full-metal-body-breakable",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "ability @ (Ability::Scrappy | Ability::FullMetalBody) => ability,",
+  "new": "ability @ Ability::Scrappy => ability,"
+ },
+ {
+  "name": "full-metal-body-own",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "Ability::ClearBody | Ability::WhiteSmoke | Ability::FullMetalBody if from_other => {",
+  "new": "Ability::ClearBody | Ability::WhiteSmoke | Ability::FullMetalBody => {"
+ },
+ {
+  "name": "minds-eye-accuracy",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "Ability::KeenEye | Ability::Illuminate | Ability::MindsEye if from_other => {",
+  "new": "Ability::KeenEye | Ability::Illuminate if from_other => {"
+ },
+ {
+  "name": "minds-eye-evasion",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "Ability::KeenEye | Ability::Illuminate | Ability::MindsEye ",
+  "new": "Ability::KeenEye | Ability::Illuminate  "
+ },
+ {
+  "name": "minds-eye-immunity",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "Ability::Scrappy | Ability::MindsEye\n",
+  "new": "Ability::Scrappy\n"
+ },
+ {
+  "name": "triage",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "Ability::Triage if data.flags.has(\"heal\") => action.priority += 3,",
+  "new": "Ability::Triage if data.flags.has(\"heal\") => action.priority += 1,"
+ },
+ {
+  "name": "serene-grace",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if self.move_serene_grace {\n            2 * chance",
+  "new": "        if self.move_serene_grace {\n            chance"
+ },
+ {
+  "name": "serene-grace-self",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                Some(c) => self.rng.roll_below(100, self.secondary_chance(doubled(*c))),",
+  "new": "                Some(c) => self.rng.roll_below(100, doubled(*c)),"
+ },
+ {
+  "name": "wonder-skin",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "(wonder_skin.then_some(50), modifier)",
+  "new": "(None, modifier)"
+ },
+ {
+  "name": "wonder-skin-breakable",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "&& self.breakable_ability(target.0, target.1) == Ability::WonderSkin;",
+  "new": "&& self.ability(target.0, target.1) == Ability::WonderSkin;"
+ },
+ {
+  "name": "wonder-skin-numeric",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "let status_numeric = data.category == Category::Status && move_accuracy.is_some();",
+  "new": "let status_numeric = data.category == Category::Status;",
+  "note": "equivalent: a move whose accuracy is `true` returns before the accuracy Wonder Skin sets is read"
+ },
+ {
+  "name": "victory-star-side",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "let next = (holder.0 == side\n",
+  "new": "let next = (true\n"
+ },
+ {
+  "name": "victory-star",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": ".then_some(4506);",
+  "new": ".then_some(4096);"
+ },
+ {
+  "name": "propeller-tail",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "Ability::Stalwart | Ability::PropellerTail\n",
+  "new": "Ability::Stalwart\n"
+ },
+ {
+  "name": "ruin-holder-immune",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "let effect = if immune || self.ability(s, p) != ruin {",
+  "new": "let effect = if self.ability(s, p) != ruin {"
+ },
+ {
+  "name": "ruin-once",
+  "file": "crates/engine-all/src/turn/events.rs",
+  "old": "if self.move_ruined[stat] == holder {",
+  "new": "if true {"
+ },
+ {
+  "name": "ruin-defense",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "let ruin = if def == stat::DEF { 2 } else { 3 };",
+  "new": "let ruin = if def == stat::DEF { 3 } else { 2 };"
+ },
+ {
+  "name": "ruin-attack",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "self.push_ruin_handlers(&mut handlers, (side, user), if physical { 0 } else { 1 });",
+  "new": "self.push_ruin_handlers(&mut handlers, (side, user), if physical { 1 } else { 0 });"
+ },
+ {
+  "name": "normalize-future-sight-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "if self.rules.generation >= 6 && self.has_ability(side, user, Ability::Normalize) {",
+  "new": "if self.rules.generation >= 6 && false {"
+ },
+ {
+  "name": "normalize-future-sight-boost",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        !data.flags.has(\"futuremove\")\n            && !(self.rules.generation <= 6 && self.ability(side, user) == Ability::Normalize)\n            && own.is_some()",
+  "new": "         !(self.rules.generation <= 6 && self.ability(side, user) == Ability::Normalize)\n            && own.is_some()"
+ },
+ {
+  "name": "orichalcum-pulse-sun",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::OrichalcumPulse if physical && self.weather_is_sun((side, user)) => {",
+  "new": "Ability::OrichalcumPulse if physical => {"
+ },
+ {
+  "name": "orichalcum-pulse-start",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                    Ability::Drought | Ability::OrichalcumPulse => Weather::Sun,",
+  "new": "                    Ability::Drought => Weather::Sun,\n                    Ability::OrichalcumPulse => Weather::Sand,"
+ },
+ {
+  "name": "air-lock",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "Ability::CloudNine | Ability::AirLock)",
+  "new": "Ability::CloudNine)"
+ },
+ {
+  "name": "misty-surge",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "Ability::MistySurge => self.set_terrain(Terrain::Misty, (side, pokemon)),",
+  "new": "Ability::MistySurge => {}"
+ },
+ {
+  "name": "storm-drain-redirect",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                    Ability::StormDrain => Some(Type::Water),",
+  "new": "                    Ability::StormDrain => None,"
+ },
+ {
+  "name": "storm-drain-absorb",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            | (Ability::StormDrain, Some(Type::Water))\n                if self.rules.generation >= 5 =>\n            {",
+  "new": "            | (Ability::StormDrain, Some(Type::Grass))\n                if self.rules.generation >= 5 =>\n            {"
+ },
+ {
+  "name": "strong-weather-blocks",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        let blocked = !weather.strong()",
+  "new": "        let blocked = false"
+ },
+ {
+  "name": "strong-weather-replaced",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        let blocked = !weather.strong()",
+  "new": "        let blocked = true"
+ },
+ {
+  "name": "strong-weather-duration",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        self.field.weather_turns = if weather.strong() || by_ability && self.rules.generation <= 5 {\n            0",
+  "new": "        self.field.weather_turns = if weather.strong() || by_ability && self.rules.generation <= 5 {\n            5"
+ },
+ {
+  "name": "strong-weather-heir",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                Some((s, p)) => self.field.weather_source = pokemon_code(s, p),",
+  "new": "                Some(_) => self.clear_weather(),"
+ },
+ {
+  "name": "strong-weather-source",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        if self.field.weather_source == pokemon_code(side, pokemon) {",
+  "new": "        if true {"
+ },
+ {
+  "name": "strong-weather-try-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        Weather::HeavyRain => Type::Fire,",
+  "new": "                        Weather::HeavyRain => Type::Water,"
+ },
+ {
+  "name": "strong-weather-try-move-null",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        return Some(false);\n                    }\n                }\n            }\n        }\n        None",
+  "new": "                        return Some(true);\n                    }\n                }\n            }\n        }\n        None"
+ },
+ {
+  "name": "heavy-rain-damage",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            (Weather::Rain | Weather::HeavyRain, Some(Type::Water))",
+  "new": "            (Weather::Rain, Some(Type::Water))"
+ },
+ {
+  "name": "harsh-sun-damage",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            | (Weather::Sun | Weather::HarshSun, Some(Type::Fire)) => calc::MOD_1_5,",
+  "new": "            | (Weather::Sun, Some(Type::Fire)) => calc::MOD_1_5,"
+ },
+ {
+  "name": "weather-base",
+  "file": "crates/engine-all/src/dex.rs",
+  "old": "            Weather::HeavyRain => Weather::Rain,\n            Weather::HarshSun => Weather::Sun,\n            weather => weather,",
+  "new": "            weather => weather,"
+ },
+ {
+  "name": "strong-winds-weather-ball",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    Weather::None | Weather::StrongWinds\n",
+  "new": "                    Weather::None\n"
+ },
+ {
+  "name": "delta-stream",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": " if strong_winds && d == Type::Flying && e > 0 {",
+  "new": " if strong_winds && d == Type::Flying && e > 9 {"
+ },
+ {
+  "name": "weather-residual-strong",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "        if matches!(\n            self.field.weather,\n            Weather::Sand | Weather::Snow | Weather::Hail\n        ) && effective == Weather::None",
+  "new": "        if !matches!(self.field.weather, Weather::Rain | Weather::Sun | Weather::Hail\n        ) && effective == Weather::None"
+ },
+ {
+  "name": "protosynthesis-sun",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "            Ability::Protosynthesis => {\n                let on = self.weather() == Weather::Sun;\n                let off = !on && !(self.gen9_predlc() && self.field.weather == Weather::Sun);\n                (on, off, \"protosynthesis\")",
+  "new": "            Ability::Protosynthesis => {\n                let on = self.weather() .base() == Weather::Sun;\n                let off = !on && !(self.gen9_predlc() && self.field.weather == Weather::Sun);\n                (on, off, \"protosynthesis\")"
+ },
+ {
+  "name": "protosynthesis-ends",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        } else if off && paradox != 0 && paradox & crate::battle::Volatiles::PARADOX_BOOSTER == 0 {",
+  "new": "        } else if off && false {"
+ },
+ {
+  "name": "protosynthesis-weather-change",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "            if self.st(s, p).ability == Ability::Protosynthesis {\n                self.paradox_change(s, p);",
+  "new": "            if self.st(s, p).ability == Ability::Protosynthesis {"
+ },
+ {
+  "name": "quark-drive-terrain-change",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "            if self.st(s, p).ability == Ability::QuarkDrive {\n                self.paradox_change(s, p);",
+  "new": "            if self.st(s, p).ability == Ability::QuarkDrive {"
+ },
+ {
+  "name": "paradox-best-stat-tie",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                .rev()\n                .max_by_key(|&i| self.unmodified_stat(side, pokemon, i))",
+  "new": "                .max_by_key(|&i| self.unmodified_stat(side, pokemon, i))"
+ },
+ {
+  "name": "paradox-attack",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        let applies = best == stat\n            && (self.gen9_predlc() || self.ability(side, pokemon) != Ability::NoAbility);",
+  "new": "        let applies = false;"
+ },
+ {
+  "name": "paradox-speed",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                    state.volatiles.paradox_stat() == Some(stat::SPE)",
+  "new": "                    false"
+ },
+ {
+  "name": "paradox-booster-kept",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        } else if off && paradox != 0 && paradox & crate::battle::Volatiles::PARADOX_BOOSTER == 0 {",
+  "new": "        } else if off && paradox != 0  {"
+ },
+ {
+  "name": "booster-energy-update",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "            if self.item(side, pokemon) == ItemEffect::BoosterEnergy {\n                self.booster_energy_update(side, pokemon);",
+  "new": "            if self.item(side, pokemon) == ItemEffect::BoosterEnergy {"
+ },
+ {
+  "name": "booster-energy-start",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        self.mon_mut(side, pokemon).set_booster_started();\n        self.booster_energy_update(side, pokemon);",
+  "new": "        self.mon_mut(side, pokemon).set_booster_started();",
+  "note": "unobservable: an Update follows its SwitchIn handler (and the hit that gives it the item) before anything reads the boost, and starts it then"
+ },
+ {
+  "name": "booster-energy-paradox",
+  "file": "crates/engine-all/src/dex.rs",
+  "old": "            return PARADOX_SPECIES.contains(&base.name.as_str());",
+  "new": "            return false;"
+ },
+ {
+  "name": "flower-gift-forme",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "            (true, false) => \"cherrimsunshine\",",
+  "new": "            (true, false) => return,"
+ },
+ {
+  "name": "flower-gift-attack",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            self.push_flower_gift_handlers(&mut handlers, (side, user), if gen4 { 0 } else { 3 });",
+  "new": ""
+ },
+ {
+  "name": "flower-gift-special-defense",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            self.push_flower_gift_handlers(&mut handlers, target, priority);",
+  "new": ""
+ },
+ {
+  "name": "flower-gift-breakable",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                let applies = self.breakable_ability(s, p) == Ability::FlowerGift",
+  "new": "                let applies = self.ability(s, p) == Ability::FlowerGift"
+ },
+ {
+  "name": "booster-energy-magic-room",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                if self.item(side, pokemon) == ItemEffect::BoosterEnergy {\n                    self.booster_energy_start(side, pokemon);",
+  "new": "                if true {\n                    self.booster_energy_start(side, pokemon);"
+ }
+]

@@ -1,0 +1,93 @@
+[
+ {
+  "name": "level-clause-hp-no-level",
+  "old": "            core + level + 10\n",
+  "new": "            core + 10\n"
+ },
+ {
+  "name": "level-clause-points-plain",
+  "old": "let points = (2 * u32::from(stat_points[i])).saturating_sub(1);",
+  "new": "let points = 2 * u32::from(stat_points[i]);"
+ },
+ {
+  "name": "level-clause-no-nature",
+  "old": "            natured(core + 5, i, nature, true)\n",
+  "new": "            core + 5\n"
+ },
+ {
+  "name": "level-clause-standard-formula",
+  "old": "        StatFormula::ChampionsLevel => {\n            champions_level_stats(species.base_stats, spread.evs, level, nature)\n        }",
+  "new": "        StatFormula::ChampionsLevel => standard_stats(species.base_stats, spread, level, nature, true),"
+ },
+ {
+  "name": "level-clause-rule-ignored",
+  "old": "if self.dex.0.champions && self.battle_rules.has(\"levelclausemod\") {",
+  "new": "if false && self.battle_rules.has(\"levelclausemod\") {"
+ },
+ {
+  "name": "whole-champions-dex-not-champions",
+  "old": "            champions: raw.meta.module.as_deref() == Some(\"champions\")\n                ||",
+  "new": "            champions: false\n                ||"
+ },
+ {
+  "name": "champions-by-pool-address",
+  "old": "        self.rules.dex.0.champions\n",
+  "new": "        std::ptr::eq(self.rules.dex.0, Dex::champions())\n"
+ },
+ {
+  "name": "max-pp-by-pool-address",
+  "old": "            max_pp[i] = if dex.champions {",
+  "new": "            max_pp[i] = if std::ptr::eq(dex, Dex::champions()) {"
+ },
+ {
+  "name": "mega-by-pool-address",
+  "old": "                    if dex.champions {\n                        stones.get(&dex.species(species).name)",
+  "new": "                    if std::ptr::eq(dex, Dex::champions()) {\n                        stones.get(&dex.species(species).name)"
+ },
+ {
+  "name": "freeze-dump-by-pool-address",
+  "old": "Status::Freeze if !dex.champions => Default::default(),",
+  "new": "Status::Freeze if !std::ptr::eq(dex, Dex::champions()) => Default::default(),"
+ },
+ {
+  "name": "tera-by-stat-formula",
+  "old": "            && !self.dex.0.champions\n",
+  "new": "            && self.stat_formula() != calc::StatFormula::Champions\n"
+ },
+ {
+  "name": "wimp-out-base-in-champions",
+  "old": "            if !self.champions() {\n                for side in 0..2 {\n                    for slot in 0..self.active_per_side() {\n                        if let Some(p) = self.sides[side].active[slot] {\n                            self.mon_mut(side, p).set_switch_flag(false);",
+  "new": "            if !self.champions() || ability == Ability::WimpOut {\n                for side in 0..2 {\n                    for slot in 0..self.active_per_side() {\n                        if let Some(p) = self.sides[side].active[slot] {\n                            self.mon_mut(side, p).set_switch_flag(false);"
+ },
+ {
+  "name": "sleep-clause-never-stops",
+  "old": "                SetStatus::SleepClause => {\n                    status == Status::Sleep\n",
+  "new": "                SetStatus::SleepClause => {\n                    false\n"
+ },
+ {
+  "name": "sleep-clause-ignores-allies",
+  "old": "                    status == Status::Sleep\n                        && source.0 != side\n",
+  "new": "                    status == Status::Sleep\n"
+ },
+ {
+  "name": "sleep-clause-gathered-for-sleep-only",
+  "old": "        if self.rules.battle_rules.has(\"sleepclausemod\") {",
+  "new": "        if status == Status::Sleep && self.rules.battle_rules.has(\"sleepclausemod\") {"
+ },
+ {
+  "name": "sleep-clause-before-the-event",
+  "old": "        self.sort_handlers(&mut handlers);\n        for &h in &handlers {\n            let stops = match h.effect {\n                // Comatose's",
+  "new": "        if self.rules.battle_rules.has(\"sleepclausemod\")\n            && status == Status::Sleep\n            && source.0 != side\n            && self.sides[side].team[..usize::from(self.sides[side].team_size)]\n                .iter()\n                .any(|m| m.hp > 0 && m.status == Status::Sleep && m.slept_by_foe())\n        {\n            return false;\n        }\n        self.sort_handlers(&mut handlers);\n        for &h in &handlers {\n            let stops = match h.effect {\n                // Comatose's"
+ },
+ {
+  "name": "terrain-sub-order-field",
+  "old": "    pub const TERRAIN: u8 = 0;",
+  "new": "    pub const TERRAIN: u8 = 5;"
+ },
+ {
+  "name": "reg-mc-formats-whole-dex",
+  "old": "        let dex = if REG_MC_FORMATS.contains(&format) {",
+  "new": "        let dex = if false {",
+  "note": "Not observable: the champions mod's whole dex holds the Reg M-C pool's entries with the same data (tools/datagen export.test.js checks it); only the ids differ, which no dump shows. The list keeps sleek's formats on sleek's file."
+ }
+]

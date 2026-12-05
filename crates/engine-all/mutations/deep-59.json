@@ -1,0 +1,234 @@
+[
+ {
+  "name": "fling-try-add-volatile",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                self.try_add_volatile_abilities((side, user), \"fling\");",
+  "new": ""
+ },
+ {
+  "name": "tar-shot-after-delta-stream",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    let e = if strong_winds && d == Type::Flying && e > 0 {\n                        0\n                    } else {\n                        e\n                    };\n                    e + i8::from(tar_shot && i == 0)",
+  "new": "                    let e = e + i8::from(tar_shot && i == 0);\n                    if strong_winds && d == Type::Flying && e > 0 {\n                        0\n                    } else {\n                        e\n                    }"
+ },
+ {
+  "name": "choicelock-try-add-volatile",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                self.try_add_volatile_abilities((side, user), \"choicelock\");",
+  "new": ""
+ },
+ {
+  "name": "gem-try-add-volatile",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            self.try_add_volatile_abilities((side, user), \"gem\");",
+  "new": ""
+ },
+ {
+  "name": "unburden-add-volatile-events",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "                self.immunity_event((side, pokemon));\n                self.try_add_volatile_abilities((side, pokemon), \"unburden\");",
+  "new": ""
+ },
+ {
+  "name": "rage-powder-immunity-event",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                    self.immunity_event((side, user));\n                    self.has_ability(side, user, Ability::Overcoat)",
+  "new": "                    self.has_ability(side, user, Ability::Overcoat)"
+ },
+ {
+  "name": "charge-turn-snatch-sort",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        self.protean(action, data, move_type);\n                        if gen3 {\n                            self.snatch((side, user), data);\n                        }",
+  "new": "                        self.protean(action, data, move_type);"
+ },
+ {
+  "name": "charge-turn-immunity-event",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        if gen3 {\n                            self.immunity_event((side, user));\n                        }\n                        self.try_add_volatile_abilities((side, user), \"twoturnmove\");",
+  "new": "                        self.try_add_volatile_abilities((side, user), \"twoturnmove\");"
+ },
+ {
+  "name": "sky-drop-charge-snatch-sort",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    self.protean(action, data, move_type);\n                    if gen5 {\n                        self.snatch((side, user), data);\n                    }",
+  "new": "                    self.protean(action, data, move_type);",
+  "note": "Sky Drop's charging turn with two tied Snatch holders: not scripted (same code as the other charge moves, whose scenario catches charge-turn-snatch-sort)"
+ },
+ {
+  "name": "forme-regression-keeps-same-base-hp",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                    if regressed_hp_changes {\n                        mon.set_max_hp(sheet_max_hp);\n                    }",
+  "new": "                    mon.set_max_hp(sheet_max_hp);"
+ },
+ {
+  "name": "metronome-item-switch-in-try-add-volatile",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                        self.try_add_volatile_abilities((side, pokemon), \"metronome\");\n                    }\n                    let state",
+  "new": "                    }\n                    let state"
+ },
+ {
+  "name": "metronome-item-given-try-add-volatile",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "                    self.try_add_volatile_abilities((side, pokemon), \"metronome\");",
+  "new": ""
+ },
+ {
+  "name": "flash-fire-immunity-event",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    self.immunity_event((s, p));\n                    self.try_add_volatile_abilities((s, p), \"flashfire\");",
+  "new": "                    self.try_add_volatile_abilities((s, p), \"flashfire\");"
+ },
+ {
+  "name": "lock-on-try-add-volatile",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    self.try_add_volatile_abilities((side, user), \"lockon\");",
+  "new": ""
+ },
+ {
+  "name": "zen-mode-immunity-event",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                    self.immunity_event((side, pokemon));\n                    self.try_add_volatile_abilities((side, pokemon), \"zenmode\");",
+  "new": "                    self.try_add_volatile_abilities((side, pokemon), \"zenmode\");"
+ },
+ {
+  "name": "psych-up-crit-copy-events",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        self.crit_volatile_copy_events(to, &theirs);\n",
+  "new": ""
+ },
+ {
+  "name": "transform-crit-copy-events",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            self.crit_volatile_copy_events((side, user), &them);\n",
+  "new": ""
+ },
+ {
+  "name": "try-hit-side-soundproof-sort",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                            || matches!(state.ability, Ability::SapSipper | Ability::Soundproof)",
+  "new": "                            || matches!(state.ability, Ability::SapSipper)"
+ },
+ {
+  "name": "ripen-sorted-with-unnerve",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            Ability::Berserk | Ability::AngerShell\n        ) {\n            holders.push((side, pokemon));",
+  "new": "            Ability::Berserk | Ability::AngerShell | Ability::Ripen\n        ) {\n            holders.push((side, pokemon));"
+ },
+ {
+  "name": "g5-nature-power-faints-between-updates",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    let user_down = self.mon(side, user).hp == 0;\n                    self.faint_messages(user_down);\n                    self.update(); // eachEvent('Update')",
+  "new": "                    self.update(); // eachEvent('Update')"
+ },
+ {
+  "name": "champions-z-curse-get-target",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            _ if action.has(Action::SELF_CURSE) && data.script == Script::Curse && !z => {",
+  "new": "            _ if action.has(Action::SELF_CURSE) && data.script == Script::Curse => {"
+ },
+ {
+  "name": "keen-eye-suppressed-by-own-move-before-gen8",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                && match self.breakable_ability(side, user) {\n                    // (Gen 5's Keen Eye",
+  "new": "                && match self.ability(side, user) {\n                    // (Gen 5's Keen Eye"
+ },
+ {
+  "name": "z-assist-aims-as-z-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                let aim = if called_data.is_z {\n                    called_data\n                } else {\n                    dex.move_data(called)\n                };",
+  "new": "                let aim = dex.move_data(called);"
+ },
+ {
+  "name": "z-sleep-talk-aims-as-z-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                let aim = if called.is_z { called } else { aim };\n",
+  "new": "",
+  "note": "Z-Sleep Talk calling a damaging move whose own target is its user: Bide is nosleeptalk, and no other damaging move aims at its user, so the Z-Move and the move as written draw alike; kept for fidelity with useMoveInner"
+ },
+ {
+  "name": "z-copycat-aims-as-z-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    self.called_target(side, user, if as_z.is_z { as_z } else { called_data });",
+  "new": "                    self.called_target(side, user, called_data);",
+  "note": "needs a Z-Copycat copying Bide (the only damaging move aimed at its user): not scripted; Assist's spec, the same change, is caught"
+ },
+ {
+  "name": "z-metronome-aims-as-z-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                let aim = if called_data.is_z {\n                    called_data\n                } else {\n                    self.dex().move_data(called)\n                };",
+  "new": "                let aim = self.dex().move_data(called);",
+  "note": "needs a Z-Metronome drawing Bide from its pool of hundreds: not scripted; Assist's spec, the same change, is caught"
+ },
+ {
+  "name": "max-move-self-effect-not-infiltrating",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            let infiltrator = std::mem::replace(&mut self.infiltrator, 0);\n",
+  "new": "            let infiltrator = self.infiltrator;\n"
+ },
+ {
+  "name": "counter-before-turn-add-volatile-events",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                    self.immunity_event((side, pokemon));\n                    self.try_add_volatile_abilities((side, pokemon), id);\n",
+  "new": "                    let _ = id;\n"
+ },
+ {
+  "name": "power-trick-immunity-event",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            }) {\n                // addVolatile's Immunity event first (its sort can draw; gens 3+).\n                if self.rules.generation >= 3 {\n                    self.immunity_event(target);\n                }\n                self.try_add_volatile_abilities(target, id);\n            }\n            let state = self.st_mut(side, pokemon);\n            let flag = if shift {\n",
+  "new": "            }) {\n                self.try_add_volatile_abilities(target, id);\n            }\n            let state = self.st_mut(side, pokemon);\n            let flag = if shift {\n"
+ },
+ {
+  "name": "lockedmove-immunity-event",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            } else {\n                // addVolatile's Immunity event first (its sort can draw; gens 3+).\n                if self.rules.generation >= 3 {\n                    self.immunity_event(target);\n                }\n                self.try_add_volatile_abilities(target, id);\n                let turns = self.rng.random_range(2, 4) as u8;\n",
+  "new": "            } else {\n                self.try_add_volatile_abilities(target, id);\n                let turns = self.rng.random_range(2, 4) as u8;\n"
+ },
+ {
+  "name": "uproar-immunity-event",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                    return false;\n                }\n                // addVolatile's Immunity event first (its sort can draw; gens 3+).\n                if self.rules.generation >= 3 {\n                    self.immunity_event(target);\n                }\n                self.try_add_volatile_abilities(target, id);\n",
+  "new": "                    return false;\n                }\n                self.try_add_volatile_abilities(target, id);\n"
+ },
+ {
+  "name": "smack-down-immunity-event",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            // TryAddVolatile (no ability stops it, but its sort can draw).\n            // addVolatile's Immunity event first (its sort can draw; gens 3+).\n            if self.rules.generation >= 3 {\n                self.immunity_event(target);\n            }\n            self.try_add_volatile_abilities(target, id);\n",
+  "new": "            // TryAddVolatile (no ability stops it, but its sort can draw).\n            self.try_add_volatile_abilities(target, id);\n"
+ },
+ {
+  "name": "flower-gift-breakable",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        if self.breakable_ability(side, pokemon) != Ability::FlowerGift",
+  "new": "        if self.ability(side, pokemon) != Ability::FlowerGift"
+ },
+ {
+  "name": "bide-hit-keeps-contact-under-long-reach",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            && !(self.has_ability(side, user, Ability::LongReach) && data.script != Script::BideHit)",
+  "new": "            && !self.has_ability(side, user, Ability::LongReach)"
+ },
+ {
+  "name": "snatched-swallow-skips-stockpile-check",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                data.script == Script::Swallow && self.snatching && self.rules.generation >= 5;",
+  "new": "                data.script == Script::Swallow && !self.snatching && self.rules.generation >= 5;"
+ },
+ {
+  "name": "swallow-failed-heal-null-before-gen8",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                // Gens 4-7 return null, not NOT_FAIL (their Swallow's onHit): the hit fails.\n                if not_fail && self.rules.generation <= 7 {",
+  "new": "                // Gens 4-7 return null, not NOT_FAIL (their Swallow's onHit): the hit fails.\n                if not_fail && self.rules.generation <= 3 {"
+ },
+ {
+  "name": "z-strength-sap-through-heal-block",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "        self.heal_through(side, pokemon, amount, z)\n",
+  "new": "        self.heal_through(side, pokemon, amount, false)\n"
+ },
+ {
+  "name": "charge-turn-events-gens-3-4",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        let gen3 = self.rules.generation >= 3;\n",
+  "new": "                        let gen3 = self.rules.generation >= 5;\n"
+ }
+]

@@ -1,0 +1,60 @@
+Zoroark (M) @ Mental Herb  
+Ability: Illusion  
+Level: 50  
+EVs: 2 HP / 32 SpA / 32 SpD  
+Mild Nature  
+- Night Daze  
+- Nasty Plot  
+- Calm Mind  
+- Fake Tears  
+
+Forretress (M) @ Occa Berry  
+Ability: Overcoat  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Naughty Nature  
+- Iron Head  
+- Body Press  
+- Curse  
+- Metal Sound  
+
+Azumarill (F) @ Mystic Water  
+Ability: Sap Sipper  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Naive Nature  
+- Liquidation  
+- Play Rough  
+- Focus Punch  
+- Charm  
+
+Clawitzer (F) @ Life Orb  
+Ability: Mega Launcher  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 Spe  
+Rash Nature  
+- Water Pulse  
+- Mud-Slap  
+- Dark Pulse  
+- Aqua Jet  
+
+Kommo-o (M) @ Roseli Berry  
+Ability: Bulletproof  
+Level: 50  
+EVs: 2 Atk / 32 SpA / 32 Spe  
+Mild Nature  
+- Clanging Scales  
+- Taunt  
+- Upper Hand  
+- Scale Shot  
+
+Medicham (F) @ Choice Scarf  
+Ability: Pure Power  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 SpD  
+Brave Nature  
+- Close Combat  
+- High Jump Kick  
+- Blaze Kick  
+- Body Slam  
+

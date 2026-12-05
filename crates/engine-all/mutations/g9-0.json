@@ -1,0 +1,369 @@
+[
+ {
+  "name": "paralysis",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "B::Paralysis => self.rng.chance(1, if self.champions() { 8 } else { 4 }),",
+  "new": "B::Paralysis => self.rng.chance(1, 8),"
+ },
+ {
+  "name": "sleep-turns",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "Status::Sleep => (self.rng.random_range(2, 5) as u8, 0),",
+  "new": "Status::Sleep => ([2u8, 3, 3][self.rng.sample(3)], 0),"
+ },
+ {
+  "name": "freeze-thaw-odds",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                            self.rng.chance(1, 5)\n",
+  "new": "                            self.rng.chance(1, 4)\n"
+ },
+ {
+  "name": "freeze-dump-counters",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "                Status::Freeze if !dex.champions => Default::default(),\n",
+  "new": ""
+ },
+ {
+  "name": "freeze-counter",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "            Status::Freeze if champions => (3, 0),",
+  "new": "            Status::Freeze => (3, 0),",
+  "note": "equivalent: the base game's freeze never reads its counter, and the dump leaves it out"
+ },
+ {
+  "name": "disable-cantusetwice",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "&& !(self.champions() && data.flags.has(\"cantusetwice\"))",
+  "new": "&& !data.flags.has(\"cantusetwice\")"
+ },
+ {
+  "name": "disable-cantusetwice-champions",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "&& !(self.champions() && data.flags.has(\"cantusetwice\"))",
+  "new": ""
+ },
+ {
+  "name": "max-pp",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "calc::max_pp(rules.generation, data.pp, data.no_pp_boosts, &data.id)",
+  "new": "calc::champions_max_pp(data.pp, data.no_pp_boosts)"
+ },
+ {
+  "name": "max-pp-trump-card",
+  "file": "crates/engine-all/src/calc.rs",
+  "old": "let ups = if id == \"trumpcard\" { 0 } else { 3 };",
+  "new": "let ups = 3;"
+ },
+ {
+  "name": "max-pp-gen-1-2",
+  "file": "crates/engine-all/src/calc.rs",
+  "old": "        pp - ups\n",
+  "new": "        pp\n"
+ },
+ {
+  "name": "trick-room-negated",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "let speed = if trick_room { 10_000 - speed } else { speed };",
+  "new": "let speed = if trick_room { -speed } else { speed };"
+ },
+ {
+  "name": "trick-room-13-bits",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "            } else {\n                speed % 8192\n            }",
+  "new": "            } else {\n                speed\n            }"
+ },
+ {
+  "name": "math-trunc-speed",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "            if self.rules.math_trunc() {\n                speed\n",
+  "new": "            if false {\n                speed\n"
+ },
+ {
+  "name": "gyro-ball-stat-speed",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "let speed = |b: &Battle, (s, p): (usize, u8)| b.stat_speed(s, p);",
+  "new": "let speed = |b: &Battle, (s, p): (usize, u8)| b.action_speed(s, p).unsigned_abs();"
+ },
+ {
+  "name": "math-trunc-nature",
+  "file": "crates/engine-all/src/calc.rs",
+  "old": "let cut = |product: u32| if wraps { product % 65536 } else { product };",
+  "new": "let cut = |product: u32| if wraps || true { product % 65536 } else { product };"
+ },
+ {
+  "name": "nature-16-bits",
+  "file": "crates/engine-all/src/calc.rs",
+  "old": "let cut = |product: u32| if wraps { product % 65536 } else { product };",
+  "new": "let cut = |product: u32| if wraps { product } else { product };"
+ },
+ {
+  "name": "damage-16-bits",
+  "file": "crates/engine-all/src/calc.rs",
+  "old": "if input.wraps { d % 65536 } else { d }",
+  "new": "d",
+  "note": "a hit of 65536 or more knocks out wrapped or not: only a total just past a multiple of 65536 shows it"
+ },
+ {
+  "name": "math-trunc-damage",
+  "file": "crates/engine-all/src/calc.rs",
+  "old": "if input.wraps { d % 65536 } else { d }",
+  "new": "d % 65536",
+  "note": "a hit of 65536 or more knocks out wrapped or not: only a total just past a multiple of 65536 shows it"
+ },
+ {
+  "name": "confusion-16-bits",
+  "file": "crates/engine-all/src/calc.rs",
+  "old": "let base = if wraps { base & 0xffff } else { base };",
+  "new": "let base = if wraps { base } else { base };",
+  "note": "confusion's base damage reaches 65536 only with an Attack-to-Defense ratio beyond any in a scenario's reach"
+ },
+ {
+  "name": "times-attacked-switch",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            if champions {\n                out.set_times_attacked(0);\n            }",
+  "new": "            out.set_times_attacked(0);"
+ },
+ {
+  "name": "times-attacked-baton-pass",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            Copy::BatonPass => {\n                if champions {\n                    self.mon_mut(side, incoming).set_times_attacked(0);\n                }",
+  "new": "            Copy::BatonPass => {\n                self.mon_mut(side, incoming).set_times_attacked(0);"
+ },
+ {
+  "name": "times-attacked-shed-tail",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            Copy::ShedTail => {\n                if champions {\n                    self.mon_mut(side, incoming).set_times_attacked(0);\n                }",
+  "new": "            Copy::ShedTail => {\n                self.mon_mut(side, incoming).set_times_attacked(0);"
+ },
+ {
+  "name": "times-attacked-faint",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                if champions {\n                    mon.set_times_attacked(0);\n                } else if !transformed {",
+  "new": "                mon.set_times_attacked(0);\n                if !champions && !transformed {"
+ },
+ {
+  "name": "forme-regression",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                    mon.clear_mega_evolved();\n",
+  "new": ""
+ },
+ {
+  "name": "forme-regression-transformed",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                } else if !transformed {",
+  "new": "                } else {"
+ },
+ {
+  "name": "mega-base-species",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "                    stones\n                            .get(base_species)\n                            .filter(|&mega| *mega != dex.species(species).name)",
+  "new": "                    stones\n                            .get(& dex.species(species).name)"
+ },
+ {
+  "name": "mega-not-itself",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "                        .filter(|&mega| *mega != dex.species(species).name)\n",
+  "new": ""
+ },
+ {
+  "name": "after-hit-fainted-user",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "if !self.champions() && self.mon(side, user).hp == 0 {",
+  "new": "if false && self.mon(side, user).hp == 0 {"
+ },
+ {
+  "name": "sheer-force-after-move-secondary",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if !self.champions()\n            && self.sheer_force(side, user, data)\n            && self.has_ability(side, user, Ability::SheerForce)\n        {\n            return;\n        }\n",
+  "new": ""
+ },
+ {
+  "name": "berserk-sheer-force",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "let sheer_force = !self.champions()",
+  "new": "let sheer_force = false"
+ },
+ {
+  "name": "sheer-force-self",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            && !self.sheer_force(side, user, data)\n        {\n            let lands",
+  "new": "        {\n            let lands"
+ },
+ {
+  "name": "eject-button-attacker",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if !self.champions() {\n            self.mon_mut(side, user).set_switch_flag(false);\n        }\n",
+  "new": ""
+ },
+ {
+  "name": "emergency-exit-switch-flags",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            if !self.champions() {\n                for side in 0..2 {",
+  "new": "            if false {\n                for side in 0..2 {"
+ },
+ {
+  "name": "healer",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "self.rng.chance(3, 10)",
+  "new": "self.rng.chance(1, 2)"
+ },
+ {
+  "name": "salt-cure-water",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "(true, false) => 4,",
+  "new": "(true, false) => 8,"
+ },
+ {
+  "name": "salt-cure-other",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    (true, false) => 4,\n                    (false, false) => 8,\n                };",
+  "new": "                    (true, false) => 4,\n                    (false, false) => 16,\n                };"
+ },
+ {
+  "name": "unseen-fist",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "if data.flags.has(\"protect\") && !(unseen_fist && !self.champions()) {",
+  "new": "if data.flags.has(\"protect\") {"
+ },
+ {
+  "name": "run-away",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "&& !(self.champions() && self.ability(side, pokemon) == Ability::RunAway)",
+  "new": "&& self.ability(side, pokemon) != Ability::RunAway"
+ },
+ {
+  "name": "fake-out-choosable",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "self.champions() && data.script == Script::FirstTurnOnly",
+  "new": "data.script == Script::FirstTurnOnly"
+ },
+ {
+  "name": "belch",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "\"belch\" => !self.mon(side, pokemon).ate_berry(),",
+  "new": "\"belch\" => false,"
+ },
+ {
+  "name": "stuff-cheeks",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "\"stuffcheeks\" => !matches!(self.held_item(side, pokemon), ItemEffect::Berry(_)),",
+  "new": "\"stuffcheeks\" => false,"
+ },
+ {
+  "name": "stuff-cheeks-suppressed",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "\"stuffcheeks\" => !matches!(self.held_item(side, pokemon), ItemEffect::Berry(_)),",
+  "new": "\"stuffcheeks\" => !matches!(self.item(side, pokemon), ItemEffect::Berry(_)),"
+ },
+ {
+  "name": "encore-override",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if !self.champions()\n            && !external\n            && !struggle\n            && !max\n            && !z\n            && locks.encore() > 0",
+  "new": "        if false\n            && !external\n            && !struggle\n            && !max\n            && !z\n            && locks.encore() > 0"
+ },
+ {
+  "name": "encore-requeue",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                if self.champions()\n                    && will_move",
+  "new": "                if will_move"
+ },
+ {
+  "name": "type-lock",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "self.rules.generation >= 5 && (base == \"Arceus\" || base == \"Silvally\")",
+  "new": "self.rules.generation >= 5 && base == \"\""
+ },
+ {
+  "name": "type-lock-burn-up",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            && !self.type_locked(side, user)\n",
+  "new": ""
+ },
+ {
+  "name": "mimikyu-totem-disguise",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "\"mimikyu\" | \"mimikyutotem\"",
+  "new": "\"mimikyu\""
+ },
+ {
+  "name": "mimikyu-totem-busted",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "                \"mimikyutotem\" => \"mimikyubustedtotem\",\n",
+  "new": ""
+ },
+ {
+  "name": "eternamax-transform",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            || self.dex().species(self.species_of(s, p)).id == \"eternatuseternamax\"\n",
+  "new": ""
+ },
+ {
+  "name": "battle-bond",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            && self.has_ability(s, p, Ability::BattleBond)\n",
+  "new": "            && false\n"
+ },
+ {
+  "name": "battle-bond-once",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            && !self.mon(s, p).bond_triggered()\n",
+  "new": ""
+ },
+ {
+  "name": "hydro-steam",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            _ if hydro_steam => calc::MOD_1_5,\n",
+  "new": ""
+ },
+ {
+  "name": "gust-fly",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "\n                || state == \"fly\" && matches!(data.id.as_str(), \"gust\" | \"twister\");",
+  "new": ";"
+ },
+ {
+  "name": "twister-bounce",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "let doubles = matches!(data.id.as_str(), \"gust\" | \"twister\");",
+  "new": "let doubles = false;"
+ },
+ {
+  "name": "grassy-terrain-min-heal",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                        // heal() makes any fraction at least 1 (a max HP under 16).\n                        let amount = (u32::from(self.base_max_hp(s, p)) / 16).max(1);",
+  "new": "                        // heal() makes any fraction at least 1 (a max HP under 16).\n                        let amount = u32::from(self.base_max_hp(s, p)) / 16;"
+ },
+ {
+  "name": "rain-dish-min-heal",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "self.heal(side, pokemon, (max_hp / 16).max(1));",
+  "new": "self.heal(side, pokemon, max_hp / 16);"
+ },
+ {
+  "name": "dry-skin-min-heal",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "self.heal(side, pokemon, (max_hp / 8).max(1));",
+  "new": "self.heal(side, pokemon, max_hp / 8);",
+  "note": "equivalent: every max HP is at least 11 (level 1) but Shedinja's 1, which never heals, so max HP / 8 is never 0"
+ },
+ {
+  "name": "hospitality-min-heal",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "let quarter = (u32::from(self.base_max_hp(ally.0, ally.1)) / 4).max(1);",
+  "new": "let quarter = u32::from(self.base_max_hp(ally.0, ally.1)) / 4;",
+  "note": "equivalent: every max HP is at least 11 (level 1) but Shedinja's 1, which never heals, so max HP / 4 is never 0"
+ },
+ {
+  "name": "absorb-min-heal",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "let quarter = || (u32::from(self.base_max_hp(s, p)) / 4).max(1);",
+  "new": "let quarter = || u32::from(self.base_max_hp(s, p)) / 4;",
+  "note": "equivalent: every max HP is at least 11 (level 1) but Shedinja's 1, which never heals, so max HP / 4 is never 0"
+ },
+ {
+  "name": "items-two-bytes",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "u16::try_from(i.index() + 1).expect(\"under 65535 items\")",
+  "new": "u16::from(u8::try_from(i.index() + 1).expect(\"under 255 items\"))"
+ }
+]

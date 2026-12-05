@@ -1,0 +1,340 @@
+[
+ {
+  "name": "pin-ee-sheer-force",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if !sheer_force || self.champions() {",
+  "new": "            if !sheer_force {"
+ },
+ {
+  "name": "pin-future-sight-endure",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if self.mon(target.0, target.1).fainted() || target == source {\n            return;\n        }\n        let dex = self.dex();",
+  "new": "        if self.mon(target.0, target.1).fainted() || target == source {\n            return;\n        }\n        let one_turn = &mut self.st_mut(target.0, target.1).volatiles.one_turn;\n        one_turn.remove(OneTurn::PROTECT);\n        one_turn.remove(OneTurn::ENDURE);\n        let dex = self.dex();"
+ },
+ {
+  "name": "pin-endure-future-gen4",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                        && !(effect == DamageEffect::FutureMove && self.rules.generation <= 4)\n",
+  "new": ""
+ },
+ {
+  "name": "pin-no-retreat-trapped",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            if !self.add_volatile(target, \"trapped\", target) && !self.champions() {",
+  "new": "            if false && !self.add_volatile(target, \"trapped\", target) && !self.champions() {"
+ },
+ {
+  "name": "pin-no-retreat-base-fails",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            if !self.add_volatile(target, \"trapped\", target) && !self.champions() {",
+  "new": "            if !self.add_volatile(target, \"trapped\", target) && false {"
+ },
+ {
+  "name": "pin-no-retreat-alone",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            let alone = id == \"trapped\" && source == target;",
+  "new": "            let alone = false;"
+ },
+ {
+  "name": "pin-no-retreat-traps-itself",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "        let trapping = volatiles.lingering.ingrain()",
+  "new": "        let trapping = volatiles.no_retreat\n            || volatiles.lingering.ingrain()"
+ },
+ {
+  "name": "pin-check-fainted-bench",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            if self.bench(side).is_empty() {\n                return slots;\n            }\n",
+  "new": ""
+ },
+ {
+  "name": "pin-check-fainted-gen4-one",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        let one_per_side = generation == 4 ||",
+  "new": "        let one_per_side = generation == 99 ||"
+ },
+ {
+  "name": "pin-check-fainted-gen3-queued",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                    && !(generation <= 3 && self.queued_switch_out(side, p))\n",
+  "new": ""
+ },
+ {
+  "name": "pin-check-fainted-gen3-one",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "generation <= 3 && sides_with == 1",
+  "new": "generation <= 0 && sides_with == 1",
+  "note": "not caught by the ported upstream case (g3 instant replacement requests): left open for a sharper scenario"
+ },
+ {
+  "name": "pin-self-switch-bench",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            && (!self.bench(side).is_empty() || data.script == Script::RevivalBlessing)\n",
+  "new": "",
+  "note": "a pivot flag with no one to switch in is cleared at the action's end; in between only gen 4's pending faints differ, and engine-all's targeting already passes over a Pokémon at 0 HP (the doubles case Thunderbolt-after-U-turn matches either way)"
+ },
+ {
+  "name": "pin-destiny-bond-source-hp",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                && (gen2 || self.mon(s, p).hp > 0)\n",
+  "new": "",
+  "note": "a source at 0 HP is already queued to faint: faint() on it does nothing, so only the message order shows it (upstream's tests read the log)"
+ },
+ {
+  "name": "pin-grudge-source-hp",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            grudge && !future && self.mon(s, p).hp > 0 && self.slot_of(s, p).is_some()",
+  "new": "            grudge && !future && !self.mon(s, p).fainted() && self.slot_of(s, p).is_some()"
+ },
+ {
+  "name": "pin-struggle-zero-recoil",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if total > 0 || struggle_zero {",
+  "new": "            if total > 0 {"
+ },
+ {
+  "name": "pin-check-win-no-faints",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            return check_win_if_no_faints && self.check_win(None);",
+  "new": "            return false;"
+ },
+ {
+  "name": "pin-pursuit-activation-update",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        if generation >= 5 {\n            self.update(); // eachEvent('Update')\n        }\n        if self.mon(side, pokemon).pursuit_activated() {",
+  "new": "        if self.mon(side, pokemon).pursuit_activated() {"
+ },
+ {
+  "name": "pin-pursuit-activation-skip",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        if self.mon(side, pokemon).skip_switch_out_event() {\n            return;\n        }\n        self.before_switch_out(side, pokemon);",
+  "new": "        self.before_switch_out(side, pokemon);"
+ },
+ {
+  "name": "pin-pursuit-activation-faints",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            self.resolve_faints(generation >= 5, false);\n",
+  "new": ""
+ },
+ {
+  "name": "pin-bench-queued-switch",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "                && !self.switch_queued(side, i)\n",
+  "new": ""
+ },
+ {
+  "name": "pin-drag-queued-switch",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": ".filter(|&p| !self.mon(side, p).fainted() && !self.switch_queued(side, p))",
+  "new": ".filter(|&p| !self.mon(side, p).fainted())",
+  "note": "no drag meets a queued switch: chosen switches run before every move, and replacements (instaswitch) come with no drag in between"
+ },
+ {
+  "name": "pin-pivot-pending",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        if self.is_ended() || self.faint_queue.len == 0 || self.pivot_pending() {",
+  "new": "        if self.is_ended() || self.faint_queue.len == 0 {"
+ },
+ {
+  "name": "pin-faint-events-early",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            self.faint_events_early();\n",
+  "new": ""
+ },
+ {
+  "name": "pin-gen4-use-move-inner-faints",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if self.rules.generation == 4 {\n                self.resolve_faints(false, false);\n            }\n",
+  "new": ""
+ },
+ {
+  "name": "pin-hit-loop-faints-gen4",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if self.rules.generation >= 5 {\n                self.faint_messages(user_down);",
+  "new": "            if self.rules.generation >= 4 {\n                self.faint_messages(user_down);"
+ },
+ {
+  "name": "pin-pursuit-destiny-bond-gen2",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                    if pursued && self.rules.generation <= 2 {",
+  "new": "                    if false {",
+  "note": "gen 2's 'only the Pursuit target' break changes only the faint messages' order (the attacker's faint follows at the action's end, before any win check); upstream's 1-HP case needs Shedinja, not in the gen 2 dex"
+ },
+ {
+  "name": "pin-entry-hazard-priority",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                Hazard::ToxicSpikes => 3,",
+  "new": "                Hazard::ToxicSpikes => 0,"
+ },
+ {
+  "name": "pin-entry-hazard-in-switch-in",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            self.entry_hazard(side, incoming);\n",
+  "new": ""
+ },
+ {
+  "name": "pin-hazard-faint-no-run-switch",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            if self.mon(side, incoming).hp == 0 {\n                return;\n            }\n",
+  "new": ""
+ },
+ {
+  "name": "pin-gen3-after-entry-hazard",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            if generation == 3\n                && self.turn > 0",
+  "new": "            if generation == 99\n                && self.turn > 0"
+ },
+ {
+  "name": "pin-gen3-weather-turn0",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                Ability::Drizzle | Ability::Drought | Ability::SandStream | Ability::Forecast\n                    if self.turn == 0 =>",
+  "new": "                Ability::Drizzle | Ability::Drought | Ability::SandStream | Ability::Forecast\n                    if true =>",
+  "note": "after turn 0 the weather ability has already started in switchIn's AfterEntryHazard: a second start of the same weather changes nothing"
+ },
+ {
+  "name": "pin-gen4-switch-in-priorities",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                Ability::Trace => Some(12),",
+  "new": "                Ability::Trace => Some(1),"
+ },
+ {
+  "name": "pin-gen4-substitute-broken",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        if generation == 4 {\n            for s in 0..2 {\n                for (s, p) in self.live_actives(s) {",
+  "new": "        if generation == 99 {\n            for s in 0..2 {\n                for (s, p) in self.live_actives(s) {"
+ },
+ {
+  "name": "pin-drag-run-switch-now",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        if drag {\n            self.run_switch((side, incoming));",
+  "new": "        if drag && self.rules.generation >= 5 {\n            self.run_switch((side, incoming));",
+  "note": "a queued runSwitch (priority) runs before any other action, with only the action's faint and Update steps in between, which a dragged-in Pokémon's own switch-in effects do not meet in our scenarios: left open"
+ },
+ {
+  "name": "pin-gen2-defer-faints",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        let defer_faints = generation == 2",
+  "new": "        let defer_faints = generation == 99",
+  "note": "between consecutive switches gen 2 resolves no faints, but the faint queue holds only the hazard faint and gen 2 singles cancels no switch for it: the order of messages alone differs"
+ },
+ {
+  "name": "pin-gen4-defer-win",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "            let check_win = !(defer_batch || defer_pivot);",
+  "new": "            let check_win = true || defer_batch || defer_pivot;"
+ },
+ {
+  "name": "pin-gen3-check-after-switch",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        let after_switch = generation == 3 && is_switch;",
+  "new": "        let after_switch = generation == 99 && is_switch;"
+ },
+ {
+  "name": "pin-gen4-batch-done",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        let batch_done = generation == 4",
+  "new": "        let batch_done = generation == 99"
+ },
+ {
+  "name": "pin-update-not-after-switch",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        if generation <= 4 && !is_switch {",
+  "new": "        if generation <= 4 {"
+ },
+ {
+  "name": "pin-start-no-update",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        // in gens 1-2's AfterSwitchInSelf.)\n        self.turn_loop();",
+  "new": "        // in gens 1-2's AfterSwitchInSelf.)\n        if self.rules.generation <= 4 {\n            self.update();\n        }\n        self.turn_loop();"
+ },
+ {
+  "name": "pin-toxic-switch-out-gen2",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        if generation <= 2 && mon.status == Status::Toxic {",
+  "new": "        if generation == 99 && mon.status == Status::Toxic {"
+ },
+ {
+  "name": "pin-sleep-switch-out-gen3",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        } else if generation == 3 && mon.status == Status::Sleep {",
+  "new": "        } else if generation == 99 && mon.status == Status::Sleep {"
+ },
+ {
+  "name": "pin-toxic-switch-in-gens-1-2",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            if self.mon(side, pokemon).status == Status::Toxic && generation >= 3 {",
+  "new": "            if self.mon(side, pokemon).status == Status::Toxic {",
+  "note": "equivalent: gens 1-2 turn tox into psn as the Pokémon switches out, so none switches in badly poisoned"
+ },
+ {
+  "name": "pin-knock-off-gen3-take",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        if self.rules.generation == 4\n            && !knock_off",
+  "new": "        if self.rules.generation <= 4\n            && !knock_off"
+ },
+ {
+  "name": "pin-knocked-off-item-lost",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                self.mon_mut(side, incoming).set_item(None);\n",
+  "new": ""
+ },
+ {
+  "name": "pin-gen1-transform-slot",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        if generation == 1 {\n            self.sides[side].gen1.slot = 0;\n        }\n        if self.rules.generation == 4 {",
+  "new": "        if self.rules.generation == 4 {",
+  "note": "the slot reset shows only through the Desync Clause with a frozen Fight (upstream's test edits a stat to order the turn); no scenario of ours reaches it"
+ },
+ {
+  "name": "pin-synchronoise-unknown",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": ".any(|&t| t != Type::Unknown && own.contains(&t))",
+  "new": ".any(|&t| own.contains(&t))",
+  "note": "equivalent here: engine-all gives a typeless Pokémon no types (Showdown's ['???']), so Synchronoise never matched on `???`; the filter states Showdown's rule"
+ },
+ {
+  "name": "pin-dynamax-turns",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "4 - i32::from(self.dynamax)",
+  "new": "i32::from(self.dynamax - 1)"
+ },
+ {
+  "name": "pin-ee-residual-raw-hp",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": ".map(|(s, p)| ((s, p), u32::from(self.mon(s, p).hp)))",
+  "new": ".map(|(s, p)| ((s, p), u32::from(self.undynamaxed_hp(s, p, self.mon(s, p).hp))))",
+  "note": "the undynamaxed and raw HP checks differ only for an odd base max HP whose half falls between them after residual damage; no scenario holds that boundary"
+ },
+ {
+  "name": "pin-cancel-keeps-run-switch",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "                && action.kind != ActionKind::RunSwitch\n",
+  "new": "",
+  "note": "no Pokémon is switched out again while its own runSwitch is still queued in the formats' paths we found (a switch-in's queued runSwitch runs first)"
+ },
+ {
+  "name": "pin-ee-before-insta",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        if generation >= 5 && !before_insta {",
+  "new": "        if generation >= 5 {"
+ },
+ {
+  "name": "pin-run-move-end-gen2",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if self.rules.generation == 2 {\n                return true;\n            }\n            self.faint_events_early();",
+  "new": "            self.faint_events_early();",
+  "note": "equivalent: gen 2's runAction resolves the same faints with a win check right after runMove"
+ },
+ {
+  "name": "pin-future-move-faints-wait",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                        if self.rules.generation <= 4 {\n                            continue;\n                        }",
+  "new": "                        if self.rules.generation <= 0 {\n                            continue;\n                        }"
+ },
+ {
+  "name": "pin-sticky-hold-gen3",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        let gen4 = self.rules.generation <= 4;\n        if self.rules.generation == 4\n            && !knock_off",
+  "new": "        let gen4 = self.rules.generation == 4;\n        if self.rules.generation == 4\n            && !knock_off"
+ }
+]

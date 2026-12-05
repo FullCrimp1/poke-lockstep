@@ -1,0 +1,60 @@
+Thievul (M) @ Black Glasses  
+Ability: Stakeout  
+Level: 50  
+EVs: 2 HP / 32 Def / 32 SpA  
+Bold Nature  
+- Dark Pulse  
+- Nasty Plot  
+- Taunt  
+- Trailblaze  
+
+Rampardos (F) @ Zoom Lens  
+Ability: Mold Breaker  
+Level: 50  
+EVs: 32 Atk / 2 SpD / 32 Spe  
+Hasty Nature  
+- Rock Slide  
+- Head Smash  
+- Avalanche  
+- Supercell Slam  
+
+Ceruledge (M) @ Choice Scarf  
+Ability: Weak Armor  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Naughty Nature  
+- Bitter Blade  
+- Night Slash  
+- Close Combat  
+- Phantom Force  
+
+Feraligatr (F) @ Feraligite  
+Ability: Torrent  
+Level: 50  
+EVs: 32 Atk / 32 SpD / 2 Spe  
+Gentle Nature  
+- Liquidation  
+- Psychic Fangs  
+- Rock Slide  
+- Rock Tomb  
+
+Squawkabilly (Squawkabilly-Yellow) (M) @ Life Orb  
+Ability: Hustle  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 SpD  
+Impish Nature  
+- Brave Bird  
+- Pounce  
+- Aerial Ace  
+- Quick Attack  
+
+Eelektross (M) @ Eelektrossite  
+Ability: Levitate  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Adamant Nature  
+- Supercell Slam  
+- Fire Punch  
+- Rock Tomb  
+- Close Combat  
+

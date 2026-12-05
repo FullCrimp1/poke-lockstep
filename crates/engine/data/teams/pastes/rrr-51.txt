@@ -1,0 +1,60 @@
+Meowstic (M) @ Meowsticite  
+Ability: Keen Eye  
+Level: 50  
+EVs: 2 HP / 32 SpA / 32 Spe  
+Hasty Nature  
+- Alluring Voice  
+- Dark Pulse  
+- Shadow Ball  
+- Fake Tears  
+
+Weavile (F) @ Sitrus Berry  
+Ability: Pickpocket  
+Level: 50  
+EVs: 32 Atk / 32 SpD / 2 Spe  
+Adamant Nature  
+- Triple Axel  
+- Low Sweep  
+- Focus Punch  
+- Aerial Ace  
+
+Umbreon (F) @ Leftovers  
+Ability: Synchronize  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Naughty Nature  
+- Foul Play  
+- Confuse Ray  
+- Mud-Slap  
+- Light Screen  
+
+Wigglytuff (M) @ Fairy Feather  
+Ability: Cute Charm  
+Level: 50  
+EVs: 2 HP / 32 Def / 32 SpA  
+Lax Nature  
+- Alluring Voice  
+- Misty Terrain  
+- Moonblast  
+- Baton Pass  
+
+Overqwil (F) @ Poison Barb  
+Ability: Swift Swim  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Spe  
+Lonely Nature  
+- Barb Barrage  
+- Facade  
+- Crunch  
+- Toxic  
+
+Indeedee (Indeedee-F) (F) @ Terrain Extender  
+Ability: Psychic Surge  
+Level: 50  
+EVs: 32 SpA / 2 SpD / 32 Spe  
+Modest Nature  
+- Psychic  
+- Light Screen  
+- Mystical Fire  
+- Healing Wish  
+

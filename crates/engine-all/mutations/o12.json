@@ -1,0 +1,44 @@
+[
+ {
+  "name": "o12-update-quiet-ties",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        (0..n).all(|i| (i + 1..n).all(|j| speeds[i] != speeds[j]))\n    }\n\n    /// Two of",
+  "new": "        true\n    }\n\n    /// Two of"
+ },
+ {
+  "name": "o12-update-quiet-berry",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "ItemEffect::Berry(berry) => !self.berry_condition(side, pokemon, berry),",
+  "new": "ItemEffect::Berry(berry) => self.berry_condition(side, pokemon, berry),"
+ },
+ {
+  "name": "o12-beforeturn-ties",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": " if self.active_speeds_tie() {\n                    self.each_event();",
+  "new": " if! self.active_speeds_tie() {\n                    self.each_event();"
+ },
+ {
+  "name": "o12-has-ability-raw",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                self.sides[side].slots[slot].ability == ability\n",
+  "new": "                self.sides[side].slots[slot].ability != ability\n"
+ },
+ {
+  "name": "o12-redirector-early",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "        if redirectors.is_empty() {\n            return (None, 0);\n        }",
+  "new": "        if redirectors.len() < 2 {\n            return (None, 0);\n        }"
+ },
+ {
+  "name": "o12-disable-move-count",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                if count >= 2 {\n                    let mut handlers: Handlers<()> = own",
+  "new": "                if count >= 3 {\n                    let mut handlers: Handlers<()> = own"
+ },
+ {
+  "name": "o12-shadow-tag-count",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                if trappers.len() >= 2 {",
+  "new": "                if trappers.len() >= 3 {"
+ }
+]

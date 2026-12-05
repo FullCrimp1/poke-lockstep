@@ -1,0 +1,168 @@
+[
+ {
+  "name": "burn-eighth",
+  "old": "                    let burn = if self.rules.generation <= 6 { 8 } else { 16 };",
+  "new": "                    let burn = 16;"
+ },
+ {
+  "name": "paralysis-quarter",
+  "old": "                let kept = if self.rules.generation <= 6 { 25 } else { 50 };",
+  "new": "                let kept = 50;"
+ },
+ {
+  "name": "confusion-half",
+  "old": "        let hits = if self.rules.generation <= 6 {\n            !self.rng.chance(1, 2)",
+  "new": "        let hits = if self.rules.generation <= 0 {\n            !self.rng.chance(1, 2)"
+ },
+ {
+  "name": "crit-table-g6",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                let crit_odds = match self.rules.generation {\n                    ..=5 => [0, 16, 8, 4, 3, 2][usize::from(ratio)],\n                    6 => [0, 16, 8, 2, 1][usize::from(ratio)],",
+  "new": "                let crit_odds = match self.rules.generation {\n                    ..=5 => [0, 16, 8, 4, 3, 2][usize::from(ratio)],\n                    0 => [0, 16, 8, 2, 1][usize::from(ratio)],"
+ },
+ {
+  "name": "parental-bond-half",
+  "old": "                if self.rules.generation <= 6 {\n                    calc::MOD_0_5\n                } else {\n                    1024\n                },",
+  "new": "                if self.rules.generation <= 0 {\n                    calc::MOD_0_5\n                } else {\n                    1024\n                },"
+ },
+ {
+  "name": "ate-1-3",
+  "old": "                    Some(if b.rules.generation <= 6 { 5325 } else { 4915 })",
+  "new": "                    Some(4915)"
+ },
+ {
+  "name": "normalize-g6-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if self.rules.generation <= 6\n            && self.ability(side, user) == Ability::Normalize\n            && (data.move_type != Type::Normal || self.rules.generation <= 4)",
+  "new": "        if self.rules.generation <= 0\n            && self.ability(side, user) == Ability::Normalize\n            && (data.move_type != Type::Normal || self.rules.generation <= 4)"
+ },
+ {
+  "name": "normalize-g6-no-boost",
+  "old": "            && !(self.rules.generation <= 6 && self.ability(side, user) == Ability::Normalize)\n",
+  "new": "            && !(self.rules.generation <= 0 && self.ability(side, user) == Ability::Normalize)\n"
+ },
+ {
+  "name": "immunity-before-tryhit",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            let gen2 = self.rules.generation == 2;\n            if (4..=6).contains(&self.rules.generation) || gen2 {\n                let before = targets.len();\n                targets.retain(|&t| self.run_immunity(side, user, data, move_type, t));",
+  "new": "            let gen2 = self.rules.generation == 2;\n            if (4..=0).contains(&self.rules.generation) || gen2 {\n                let before = targets.len();\n                targets.retain(|&t| self.run_immunity(side, user, data, move_type, t));"
+ },
+ {
+  "name": "choicelock-g6",
+  "old": "            volatiles.assorted.choice_lock().is_some() && self.rules.generation >= 7,",
+  "new": "            volatiles.assorted.choice_lock().is_some(),",
+  "note": "Only the BeforeMove handlers' ties (and a lock that outlives its Choice item until onDisableMove) differ; no scenario sets those up."
+ },
+ {
+  "name": "stance-change-beforemove",
+  "old": "            self.rules.generation <= 6 && state.ability == Ability::StanceChange,",
+  "new": "            false && state.ability == Ability::StanceChange,"
+ },
+ {
+  "name": "destiny-bond-again",
+  "old": "                    if !gen6 {\n                        break 'used true;\n                    }",
+  "new": "                    break 'used true;"
+ },
+ {
+  "name": "fell-stinger-2",
+  "old": "                boosts[0] = if self.rules.generation <= 6 { 2 } else { 3 };",
+  "new": "                boosts[0] = 3;"
+ },
+ {
+  "name": "powder-priority",
+  "old": "            let priority = if self.rules.generation <= 6 { 1 } else { -1 };",
+  "new": "            let priority = -1;",
+  "note": "Powder's TryMove handler only ties with the Metronome item's and Spiky-type others; no scenario uses Powder in gen 6."
+ },
+ {
+  "name": "misty-confusion",
+  "old": "                    && self.rules.generation >= 7\n                    && self.terrain_grounded(side, pokemon))",
+  "new": "                    && self.terrain_grounded(side, pokemon))"
+ },
+ {
+  "name": "parting-shot-always",
+  "old": "                    || self.has_ability(s, p, Ability::MirrorArmor)\n                    || self.rules.generation <= 6;",
+  "new": "                    || self.has_ability(s, p, Ability::MirrorArmor);"
+ },
+ {
+  "name": "stockpile-layers",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "        let (def, spd) = if self.rules.generation <= 3 {\n            (0, 0)\n        } else if self.rules.generation <= 6 {\n            (layers, layers)",
+  "new": "        let (def, spd) = if self.rules.generation <= 3 {\n            (0, 0)\n        } else if self.rules.generation <= 0 {\n            (layers, layers)",
+  "note": "The layers and the stages they raised differ only when a stage was already at +6; not set up."
+ },
+ {
+  "name": "dark-void-anyone",
+  "old": "                && !(data.id == \"darkvoid\" && self.rules.generation <= 6)",
+  "new": "                && !(data.id == \"darkvoid\" && self.rules.generation <= 0)"
+ },
+ {
+  "name": "wide-guard-damaging",
+  "old": "                    && !(self.rules.generation <= 6 && data.category == Category::Status);",
+  "new": "                    && !(self.rules.generation <= 0 && data.category == Category::Status);"
+ },
+ {
+  "name": "pinch-half",
+  "old": "            Berry::PinchHeal(_) if self.rules.generation <= 6 => {",
+  "new": "            Berry::PinchHeal(_) if self.rules.generation <= 0 => {"
+ },
+ {
+  "name": "pinch-eighth",
+  "old": "                    ..=6 => 8,",
+  "new": "                    ..=6 => 2,"
+ },
+ {
+  "name": "symbiosis-g6",
+  "old": "            || self.mon(receiver.0, receiver.1).switch_flag() && self.rules.generation >= 7",
+  "new": "            || self.mon(receiver.0, receiver.1).switch_flag()",
+  "note": "Needs an ally using its item as it is about to switch out (an Eject Button's own use); not set up."
+ },
+ {
+  "name": "life-orb-ohko",
+  "old": "                && if self.rules.generation <= 6 {\n                    data.effects.ohko.is_none()",
+  "new": "                && if self.rules.generation <= 0 {\n                    data.effects.ohko.is_none()",
+  "note": "A Life Orb one-hit KO move, or a dragged-out Life Orb user in gen 6; not set up."
+ },
+ {
+  "name": "soul-dew-stats",
+  "old": "        self.rules.generation <= 6\n            && self.held_item(side, pokemon) == ItemEffect::SpeciesBoost(SpeciesItem::Lati)",
+  "new": "        self.rules.generation <= 0\n            && self.held_item(side, pokemon) == ItemEffect::SpeciesBoost(SpeciesItem::Lati)"
+ },
+ {
+  "name": "gale-wings-any-hp",
+  "old": "                        && (mon.hp == mon.max_hp() || self.rules.generation <= 6) =>",
+  "new": "                        && mon.hp == mon.max_hp() =>"
+ },
+ {
+  "name": "weak-armor-1",
+  "old": "                boosts[4] = if self.rules.generation <= 6 { 1 } else { 2 };",
+  "new": "                boosts[4] = 2;"
+ },
+ {
+  "name": "prankster-dark-g7",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            && self.rules.generation >= 7\n            && self.has_ability(side, user, Ability::Prankster)",
+  "new": "            && self.has_ability(side, user, Ability::Prankster)",
+  "note": "Gen 6's type chart gives Dark no `prankster` immunity, so the data already lets the move through: the gate is unobservable there."
+ },
+ {
+  "name": "weather-update-g7",
+  "old": "        if self.rules.generation >= 7 {\n            self.update();\n        }\n        self.faint_messages(true)",
+  "new": "        self.update();\n        self.faint_messages(true)"
+ },
+ {
+  "name": "instafaint",
+  "old": "        if self.rules.generation <= 6\n            && self.mon(side, pokemon).hp == 0",
+  "new": "        if self.rules.generation <= 0\n            && self.mon(side, pokemon).hp == 0"
+ },
+ {
+  "name": "confusion-unaware",
+  "old": "        if self.rules.generation <= 6 && self.unaware_ignores((side, user), (side, user), true) {",
+  "new": "        if false && self.unaware_ignores((side, user), (side, user), true) {"
+ },
+ {
+  "name": "stockpile-dump",
+  "old": "                    if rules.generation <= 6\n                        && let Some(stockpile) = dump.volatiles.get_mut(\"stockpile\")",
+  "new": "                    if rules.generation <= 0\n                        && let Some(stockpile) = dump.volatiles.get_mut(\"stockpile\")"
+ }
+]

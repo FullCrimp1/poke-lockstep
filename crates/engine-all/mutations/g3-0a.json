@@ -1,0 +1,182 @@
+[
+ {
+  "name": "g3-quick-claw-roll",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "            3 => self.quick_claw_roll = self.rng.chance(1, 5),",
+  "new": "            3 => self.quick_claw_roll = self.rng.chance(1, 4),"
+ },
+ {
+  "name": "g3-quick-claw-speed",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "            if self.quick_claw_roll && self.item(side, pokemon) == ItemEffect::QuickClaw {",
+  "new": "            if false && self.quick_claw_roll && self.item(side, pokemon) == ItemEffect::QuickClaw {"
+ },
+ {
+  "name": "g3-spread-half",
+  "file": "crates/engine-all/src/calc.rs",
+  "old": "        d = modify(d, if stages.gen3 { MOD_0_5 } else { MOD_0_75 });",
+  "new": "        d = modify(d, MOD_0_75);"
+ },
+ {
+  "name": "g3-roll-last",
+  "file": "crates/engine-all/src/calc.rs",
+  "old": "    if !stages.gen3 {\n        d = roll(d);\n    }",
+  "new": "    d = roll(d);"
+ },
+ {
+  "name": "g3-category-by-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if (2..=3).contains(&self.rules.generation)\n            && matches!(data.script, Script::HiddenPower | Script::WeatherBall)",
+  "new": "        if (2..=2).contains(&self.rules.generation)\n            && matches!(data.script, Script::HiddenPower | Script::WeatherBall)"
+ },
+ {
+  "name": "g3-static-chance",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::Static | Ability::FlameBody | Ability::PoisonPoint\n                if contact\n                    && if self.rules.generation <= 3 {\n                        self.rng.chance(1, 3)",
+  "new": "            Ability::Static | Ability::FlameBody | Ability::PoisonPoint\n                if contact\n                    && if self.rules.generation <= 3 {\n                        self.rng.chance(3, 10)"
+ },
+ {
+  "name": "g3-effect-spore-chance",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    (1, 10)\n                } else {\n                    (3, 10)",
+  "new": "                    (3, 10)\n                } else {\n                    (3, 10)"
+ },
+ {
+  "name": "g3-cute-charm-chance",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::CuteCharm\n                if contact\n                    && if self.rules.generation <= 3 {\n                        self.rng.chance(1, 3)",
+  "new": "            Ability::CuteCharm\n                if contact\n                    && if self.rules.generation <= 3 {\n                        self.rng.chance(3, 10)"
+ },
+ {
+  "name": "g3-rough-skin-sixteenth",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    let part = if self.rules.generation <= 3 { 16 } else { 8 };",
+  "new": "                    let part = 8;"
+ },
+ {
+  "name": "g3-volt-absorb-thunder-wave",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    generation <= 3 && data.id == \"thunderwave\"",
+  "new": "                    false"
+ },
+ {
+  "name": "g3-flash-fire-will-o-wisp",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    generation <= 3\n                        && data.id == \"willowisp\"",
+  "new": "                    false\n                        && data.id == \"willowisp\""
+ },
+ {
+  "name": "g3-hustle-by-type",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        let hustled = if self.rules.generation <= 3 {",
+  "new": "        let hustled = if self.rules.generation <= 2 {"
+ },
+ {
+  "name": "g3-lax-incense",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            accuracy *= if lax { 0.95 } else { 0.9 };",
+  "new": "            accuracy *= 0.9;"
+ },
+ {
+  "name": "g3-lightning-rod-dex-type",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                        s != side && data.move_type == t",
+  "new": "                        s != side"
+ },
+ {
+  "name": "g3-lightning-rod-foes-only",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                        s != side && data.move_type == t",
+  "new": "                        data.move_type == t"
+ },
+ {
+  "name": "g3-shadow-tag-every-foe",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "                        gen3 || !self.has_ability(side, pokemon, Ability::ShadowTag)\n",
+  "new": "                        !self.has_ability(side, pokemon, Ability::ShadowTag)\n"
+ },
+ {
+  "name": "g3-magnet-pull-ally",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "            }) || gen3\n                && self.types(side, pokemon).contains(&Type::Steel)",
+  "new": "            }) || false\n                && self.types(side, pokemon).contains(&Type::Steel)"
+ },
+ {
+  "name": "g3-plus-minus-foes",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                .filter(|&s| gen3 || s == side)",
+  "new": "                .filter(|&s| s == side)"
+ },
+ {
+  "name": "g3-rain-dish-residual",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    Ability::RainDish if gen3 => Some((10, 3, ResidualEffect::RainDish)),",
+  "new": "                    Ability::RainDish if gen3 => None,"
+ },
+ {
+  "name": "g3-truant-switch-in",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                let truant_turn = self.turn != 0;\n",
+  "new": "                let truant_turn = false;\n"
+ },
+ {
+  "name": "g3-trace-no-start",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        self.renew_ability_state(side, pokemon);\n        if self.rules.generation > 3 {\n            self.ability_start(side, pokemon);",
+  "new": "        self.renew_ability_state(side, pokemon);\n        if self.rules.generation > 2 {\n            self.ability_start(side, pokemon);"
+ },
+ {
+  "name": "g3-skill-swap-no-start",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if self.rules.generation > 3 {\n            self.ability_start_any_hp(target.0, target.1);",
+  "new": "        if self.rules.generation > 2 {\n            self.ability_start_any_hp(target.0, target.1);"
+ },
+ {
+  "name": "g3-type-items-stat",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            let effect = StatModifier::chain_if(applies, if sea_incense { 4300 } else { 4505 });",
+  "new": "            let effect = StatModifier::chain_if(applies, if sea_incense { 4300 } else { 4915 });"
+ },
+ {
+  "name": "g3-sea-incense",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            let effect = StatModifier::chain_if(applies, if sea_incense { 4300 } else { 4505 });",
+  "new": "            let effect = StatModifier::chain_if(applies, 4505);"
+ },
+ {
+  "name": "g3-type-items-no-base-power",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            ItemEffect::TypeBoost(_) if self.rules.generation <= 3 => None,\n",
+  "new": ""
+ },
+ {
+  "name": "g3-light-ball-spa",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        if self.held_item(side, user) == ItemEffect::LightBall && gen3 && !physical {",
+  "new": "        if self.held_item(side, user) == ItemEffect::LightBall && gen3 {"
+ },
+ {
+  "name": "g3-residual-berries",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            _ if self.rules.generation == 3 && super::residual::gen3_residual_berry(berry) => false,\n",
+  "new": ""
+ },
+ {
+  "name": "g3-sitrus-30",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "                self.heal(side, pokemon, 30);",
+  "new": "                self.heal(side, pokemon, 31);"
+ },
+ {
+  "name": "g3-residual-berry-half",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                                4 * hp <= max_hp\n",
+  "new": "                                2 * hp <= max_hp\n"
+ },
+ {
+  "name": "g3-spread-target-by-target",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            let gen3_spread = self.rules.generation <= 3 && spread;",
+  "new": "            let gen3_spread = false && spread;"
+ }
+]

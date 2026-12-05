@@ -1,0 +1,60 @@
+Espeon (M) @ Life Orb  
+Ability: Synchronize  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Calm Nature  
+- Psychic  
+- Draining Kiss  
+- Expanding Force  
+- Stored Power  
+
+Scizor (F) @ Occa Berry  
+Ability: Technician  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Sassy Nature  
+- Bullet Punch  
+- Double-Edge  
+- Giga Impact  
+- Facade  
+
+Arcanine (Arcanine-Hisui) (F) @ Shuca Berry  
+Ability: Rock Head  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Spe  
+Naughty Nature  
+- Flare Blitz  
+- Morning Sun  
+- Double-Edge  
+- Wild Charge  
+
+Grimmsnarl (M) @ Fairy Feather  
+Ability: Prankster  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 Spe  
+Jolly Nature  
+- Spirit Break  
+- Superpower  
+- Drain Punch  
+- Reflect  
+
+Leafeon (M) @ Choice Scarf  
+Ability: Leaf Guard  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Lax Nature  
+- Leaf Blade  
+- Dig  
+- Knock Off  
+- Body Slam  
+
+Scovillain (F) @ Scovillainite  
+Ability: Chlorophyll  
+Level: 50  
+EVs: 2 Def / 32 SpA / 32 SpD  
+Calm Nature  
+- Flamethrower  
+- Energy Ball  
+- Substitute  
+- Giga Drain  
+

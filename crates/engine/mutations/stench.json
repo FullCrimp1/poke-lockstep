@@ -1,0 +1,8 @@
+[
+ {
+  "name": "stench-per-hit",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "        let kings_rock = self.move_stench_flinch\n",
+  "new": "        let kings_rock = (self.item(side, user) == ItemEffect::KingsRock\n            || self.ability(side, user) == Ability::Stench)\n"
+ }
+]

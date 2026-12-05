@@ -1,0 +1,57 @@
+Jolteon (M) @ Mental Herb  
+Ability: Volt Absorb  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 Spe  
+Modest Nature  
+- Thunderbolt  
+- Electric Terrain  
+- Substitute  
+- Light Screen  
+
+Glimmora (F) @ Glimmoranite  
+Ability: Corrosion  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Naughty Nature  
+- Mortal Spin  
+- Energy Ball  
+- Spiky Shield  
+- Rock Slide  
+
+Skeledirge (M) @ Leftovers  
+Ability: Unaware  
+Level: 50  
+EVs: 32 HP / 2 Def / 32 SpA  
+Rash Nature  
+- Torch Song  
+- Heat Wave  
+- Flamethrower  
+- Sunny Day  
+
+Pelipper (M) @ Damp Rock  
+Ability: Drizzle  
+Level: 50  
+EVs: 2 Def / 32 SpA / 32 SpD  
+Quiet Nature  
+- Hurricane  
+- Roost  
+- Surf  
+- Hydro Pump  
+
+Ditto @ Choice Scarf  
+Ability: Imposter  
+Level: 50  
+EVs: 2 HP / 32 SpD / 32 Spe  
+Hasty Nature  
+- Transform  
+
+Chimecho (M) @ Chimechite  
+Ability: Levitate  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Gentle Nature  
+- Psychic  
+- Wrap  
+- Reflect  
+- Icy Wind  
+

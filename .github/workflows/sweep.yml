@@ -1,0 +1,68 @@
+# A small differential sweep against the pinned Showdown, weekly and by hand: random battles at
+# seed offsets no earlier run used (the run number picks them), in both engines. Each offset plays
+# 150 battles per case; a failing offset's log names the battle (scripts/inspect-battle.sh).
+name: sweep
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      offsets:
+        description: "Offsets per sweep (150 battles a case each)"
+        default: "6"
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: sleek
+            run: scripts/sweep.sh $FROM $TO 150 2
+          - name: engine-all-champions
+            run: ENGINE=engine-all scripts/sweep.sh $FROM $TO 150 2
+          - name: engine-all-gen9randombattle
+            run: scripts/sweep-all.sh gen9randombattle $FROM $TO 150 2
+          - name: engine-all-gen4ou
+            run: scripts/sweep-all.sh gen4ou $FROM $TO 150 2
+          - name: engine-all-gen1ou
+            run: scripts/sweep-all.sh gen1ou $FROM $TO 150 2
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Rust toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Showdown builds, cached by pin
+        id: pins
+        run: echo "key=showdown-$(git rev-parse HEAD:vendor/pokemon-showdown)-$(git rev-parse HEAD:vendor/showdown-all)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: showdown
+        with:
+          path: |
+            vendor/pokemon-showdown
+            vendor/showdown-all
+          key: ${{ steps.pins.outputs.key }}
+      - name: Build the pinned Showdown
+        if: steps.showdown.outputs.cache-hit != 'true'
+        run: scripts/setup-showdown.sh
+      - name: Sweep
+        env:
+          OFFSETS: ${{ github.event.inputs.offsets || '6' }}
+          ORACLE_CACHE: "off"
+        run: |
+          FROM=$(( 1000000 + GITHUB_RUN_NUMBER * 150 * 100 ))
+          TO=$(( FROM + OFFSETS * 150 ))
+          echo "offsets $FROM to $TO"
+          ${{ matrix.run }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: sweep-logs-${{ matrix.name }}
+          path: out/

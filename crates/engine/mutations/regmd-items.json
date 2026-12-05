@@ -1,0 +1,202 @@
+[
+ {
+  "name": "items-choice-band-boost",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "ItemEffect::ChoiceBand => physical,",
+  "new": "ItemEffect::ChoiceBand => false,"
+ },
+ {
+  "name": "items-choice-specs-boost",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "ItemEffect::ChoiceSpecs => !physical,",
+  "new": "ItemEffect::ChoiceSpecs => false,"
+ },
+ {
+  "name": "items-choice-band-locks-choices",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "            .is_some_and(|lock| lock < STRUGGLE && lock != slot)\n            && self.item(side, pokemon).is_choice()",
+  "new": "            .is_some_and(|lock| lock < STRUGGLE && lock != slot)\n            && self.item(side, pokemon) == ItemEffect::ChoiceScarf"
+ },
+ {
+  "name": "items-choice-band-sets-lock",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            if self.item(side, user).is_choice()\n                && !action.has(Action::BOUNCED)",
+  "new": "            if self.item(side, user) == ItemEffect::ChoiceScarf\n                && !action.has(Action::BOUNCED)"
+ },
+ {
+  "name": "items-choice-band-keeps-lock",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "if !self.held_item(side, user).is_choice() {",
+  "new": "if self.held_item(side, user) != ItemEffect::ChoiceScarf {",
+  "note": "Equivalent in the pool: the mutant also clears the lock when the holder still has a Choice Band or Specs, but ModifyMove adds it again at once; the lock matters only past an item loss no pool move causes"
+ },
+ {
+  "name": "items-choice-band-keeps-lock-event",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "lock >= STRUGGLE || !self.held_item(side, pokemon).is_choice()",
+  "new": "lock >= STRUGGLE || self.held_item(side, pokemon) != ItemEffect::ChoiceScarf"
+ },
+ {
+  "name": "items-choice-band-lock-chosen-move",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    } else if self.item(side, user).is_choice() ",
+  "new": "                    } else if self.item(side, user)== ItemEffect::ChoiceScarf ",
+  "note": "Unobservable: it differs only for a move the Pokémon did not choose from its list while locked (a called move), and the lock then forbids the same moves for Band and Specs as for the Scarf in the pool"
+ },
+ {
+  "name": "items-give-choice-unlock",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "            ItemEffect::ChoiceScarf | ItemEffect::ChoiceBand | ItemEffect::ChoiceSpecs => {",
+  "new": "            ItemEffect::ChoiceScarf => {",
+  "note": "Unobservable in the M-D pool unless a Pokémon is given a Choice item mid-battle (Trick, Switcheroo, Bestow, Recycle are not in it)"
+ },
+ {
+  "name": "items-vest-spd",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "def == stat::SPD && self.item(target.0, target.1) == ItemEffect::AssaultVest;",
+  "new": "false;"
+ },
+ {
+  "name": "items-vest-disable",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "&& self.item(side, pokemon) == ItemEffect::AssaultVest\n                && data.id != \"mefirst\"",
+  "new": "&& false\n                && data.id != \"mefirst\""
+ },
+ {
+  "name": "items-vest-me-first",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "                && data.id != \"mefirst\"",
+  "new": "                && true",
+  "note": "Me First is not in the M-D pool"
+ },
+ {
+  "name": "items-wp-super-effective",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                && self.st(s, p).item_data & SUPER_EFFECTIVE != 0",
+  "new": "                && true"
+ },
+ {
+  "name": "items-wp-neutral",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "        if effectiveness > 0 {\n            self.st_mut(target.0, target.1).item_data |= SUPER_EFFECTIVE;",
+  "new": "        if effectiveness >= 0 {\n            self.st_mut(target.0, target.1).item_data |= SUPER_EFFECTIVE;"
+ },
+ {
+  "name": "items-wp-fixed-damage-clears",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "        self.st_mut(target.0, target.1).item_data &= !SUPER_EFFECTIVE;\n",
+  "new": "",
+  "note": "Unobservable: a super-effective hit uses the policy at once, so a stale mark needs the item given later, which give_item resets (item_data = 0)"
+ },
+ {
+  "name": "items-use-item-boosts",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "            self.boost(holder, &table, source);\n",
+  "new": ""
+ },
+ {
+  "name": "items-adrenaline-not-intimidate",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "                            && capped & 1 == 0\n                            && cause == BoostCause::Intimidate\n",
+  "new": "                            && capped & 1 == 0\n"
+ },
+ {
+  "name": "items-adrenaline-capped",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "                            && capped & 1 == 0\n",
+  "new": ""
+ },
+ {
+  "name": "items-adrenaline-speed-6",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "if self.st(side, pokemon).boosts[4] != 6\n                            && capped & 1 == 0",
+  "new": "if capped & 1 == 0"
+ },
+ {
+  "name": "items-mirror-herb-after-move",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                        self.mirror_herb((s, p), (side, user));\n",
+  "new": ""
+ },
+ {
+  "name": "items-mirror-herb-residual",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                    self.mirror_herb((s, p), (s, p));\n",
+  "new": ""
+ },
+ {
+  "name": "items-mirror-herb-switch-in",
+  "file": "crates/engine/src/turn/switching.rs",
+  "old": "                SwitchIn::MirrorHerb => self.mirror_herb((side, pokemon), (side, pokemon)),",
+  "new": "                SwitchIn::MirrorHerb => {}"
+ },
+ {
+  "name": "items-mirror-herb-after-mega",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                (t, Some(ItemEffect::MirrorHerb)) => self.mirror_herb(t, (side, pokemon)),",
+  "new": "                (_, Some(ItemEffect::MirrorHerb)) => {}",
+  "note": "Unobservable in the M-D pool: no Mega Evolution or Mega ability raises a stat while a foe's Mirror Herb waits (Mirror Herb is ready only between a foe's raise and the next AfterMove, switch-in or residual)"
+ },
+ {
+  "name": "items-mirror-herb-copied-by-opportunist",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "                Ability::Opportunist if holder != target && !copied => {",
+  "new": "                Ability::Opportunist if holder != target && cause != BoostCause::Opportunist => {"
+ },
+ {
+  "name": "items-mirror-herb-copies-opportunist",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "                        if holder != target && !copied && boosts.iter().any(|&b| b > 0) =>",
+  "new": "                        if holder != target\n                            && cause != BoostCause::MirrorHerb\n                            && boosts.iter().any(|&b| b > 0) =>"
+ },
+ {
+  "name": "items-mirror-herb-own-raises",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "                        if holder != target && !copied && boosts.iter().any(|&b| b > 0) =>",
+  "new": "                        if !copied && boosts.iter().any(|&b| b > 0) =>",
+  "note": "Equivalent: the handlers are gathered only from each foe of the target, so a holder is never the target"
+ },
+ {
+  "name": "items-mirror-herb-needs-raise",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "                        if holder != target && !copied && boosts.iter().any(|&b| b > 0) =>",
+  "new": "                        if holder != target && !copied =>"
+ },
+ {
+  "name": "items-flame-orb-status",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "ItemEffect::FlameOrb => Some((28, 3, ResidualEffect::StatusOrb(Status::Burn))),",
+  "new": "ItemEffect::FlameOrb => Some((28, 3, ResidualEffect::StatusOrb(Status::Toxic))),"
+ },
+ {
+  "name": "items-toxic-orb-status",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "ItemEffect::ToxicOrb => Some((28, 3, ResidualEffect::StatusOrb(Status::Toxic))),",
+  "new": "ItemEffect::ToxicOrb => Some((28, 3, ResidualEffect::StatusOrb(Status::Poison))),"
+ },
+ {
+  "name": "items-orb-needs-item",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "                    if self.item(s, p) == orb {\n                        self.try_set_status((s, p), status, (s, p));",
+  "new": "                    if true {\n                        self.try_set_status((s, p), status, (s, p));",
+  "note": "Unobservable in the M-D pool: only Magic Room or Embargo-like suppression of a held orb differs, and the pool has neither"
+ },
+ {
+  "name": "items-toxic-boost-physical",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                    if physical && matches!(user_mon.status, Status::Poison | Status::Toxic) =>",
+  "new": "                    if matches!(user_mon.status, Status::Poison | Status::Toxic) =>"
+ },
+ {
+  "name": "items-toxic-boost-badly-poisoned",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                    if physical && matches!(user_mon.status, Status::Poison | Status::Toxic) =>",
+  "new": "                    if physical && matches!(user_mon.status, Status::Poison) =>"
+ },
+ {
+  "name": "items-toxic-boost-factor",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                    Some(2 * calc::MOD_1)\n                }\n                _ => None,",
+  "new": "                    Some(calc::MOD_1_5)\n                }\n                _ => None,"
+ }
+]

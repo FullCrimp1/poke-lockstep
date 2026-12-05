@@ -1,0 +1,94 @@
+[
+ {
+  "name": "kd-max-moves-gen-9",
+  "file": "crates/engine-all/src/support.rs",
+  "old": "    if m.is_max && dex.meta.generation < 8 {\n",
+  "new": "    if m.is_max && dex.meta.generation != 8 {\n"
+ },
+ {
+  "name": "kd-power-shift-own-volatile",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            let shift = id == \"powershift\";\n",
+  "new": "            let shift = false;\n"
+ },
+ {
+  "name": "kd-power-shift-baton-pass",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    new.power_shift = old.power_shift;\n",
+  "new": ""
+ },
+ {
+  "name": "kd-power-shift-on-copy",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    if old.power_shift {\n        state.stats.swap(0, stat::DEF - stat::ATK);\n    }\n",
+  "new": ""
+ },
+ {
+  "name": "kd-zenmode-baton-pass",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    new.zen_mode = old.zen_mode;\n",
+  "new": ""
+ },
+ {
+  "name": "kd-side-condition-start-fainted",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "            if let Some(p) = self.sides[side].active[slot]\n                && matches!(\n                    self.st(side, p).ability,\n                    Ability::WindPower | Ability::WindRider\n",
+  "new": "            if let Some(p) = self.sides[side].active[slot]\n                && !self.mon(side, p).fainted()\n                && matches!(\n                    self.st(side, p).ability,\n                    Ability::WindPower | Ability::WindRider\n"
+ },
+ {
+  "name": "kd-drag-out-ingrain",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        if self.st(side, pokemon).volatiles.lingering.ingrain() {\n            handlers.push(self.handler((side, pokemon), 0, sub_order::CONDITION, ()));\n        }\n",
+  "new": ""
+ },
+ {
+  "name": "kd-drag-out-sky-drop-holders",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        for holder in holders {\n            handlers.push(self.handler(holder, 0, sub_order::CONDITION, ()));\n        }\n",
+  "new": ""
+ },
+ {
+  "name": "kd-all-unknown-type-maybe-trap",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                if trappers.len() >= 2 && (!ghost || self.st(side, pokemon).unknown_type()) {\n",
+  "new": "                if trappers.len() >= 2 && !ghost {\n"
+ },
+ {
+  "name": "kd-all-unknown-type-transform",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        if (s != side || them.unknown_type()) && !terastallized {\n",
+  "new": "        if false {\n"
+ },
+ {
+  "name": "kd-all-known-type-gen-7",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                    let mut kept = if self.rules.generation >= 7\n",
+  "new": "                    let mut kept = if self.rules.generation >= 6\n"
+ },
+ {
+  "name": "kd-all-known-type-after-an-attack",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                        && attacked & !ActiveState::TYPE_NOT_KNOWN != 0\n                    {\n                        0\n",
+  "new": "                        && attacked & !ActiveState::TYPE_NOT_KNOWN != 0\n                    {\n                        attacked & ActiveState::TYPE_NOT_KNOWN\n"
+ },
+ {
+  "name": "kd-all-got-attacked-hit-loop",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    self.sides[s].slots[slot].got_attacked(side, user);\n",
+  "new": ""
+ },
+ {
+  "name": "kd-all-attacked-by-prune",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                            kept |= attacked & ActiveState::attacker_bit(s, p);\n",
+  "new": "                            kept |= attacked & !ActiveState::TYPE_NOT_KNOWN;\n",
+  "note": "As sleek's kd-attacked-by-prune: only a Transform move user carrying an entry from an attacker that left could show it; not scripted."
+ },
+ {
+  "name": "kd-all-unknown-type-set-types",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        state.attacked_by &= !ActiveState::TYPE_NOT_KNOWN;\n        true\n",
+  "new": "        true\n",
+  "note": "setType ends the Ghost typing that makes MaybeTrapPokemon depend on knownType, unless the new types hold Ghost (Reflect Type from a Ghost); and from gen 7 the move is an attack too. Not scripted."
+ }
+]

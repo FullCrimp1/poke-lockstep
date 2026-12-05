@@ -1,0 +1,165 @@
+[
+ {
+  "name": "boots-off",
+  "old": "        let boots = self.item(side, pokemon) == ItemEffect::HeavyDutyBoots;",
+  "new": "        let boots = false;"
+ },
+ {
+  "name": "pads-off",
+  "old": "            && self.item(holder.0, holder.1) != ItemEffect::ProtectivePads\n",
+  "new": "\n"
+ },
+ {
+  "name": "glove-off",
+  "old": "            && !(data.flags.has(\"punch\") && self.item(side, user) == ItemEffect::PunchingGlove)\n",
+  "new": "\n"
+ },
+ {
+  "name": "cloak-off",
+  "old": "                    || self.item(s, p) == ItemEffect::CovertCloak);",
+  "new": "                    );"
+ },
+ {
+  "name": "goggles-powder-tryhit",
+  "old": "                    && self.item(s, p) == ItemEffect::SafetyGoggles\n",
+  "new": "                    && false\n"
+ },
+ {
+  "name": "goggles-sand",
+  "old": "                    || self.item(side, pokemon) == ItemEffect::SafetyGoggles\n",
+  "new": "\n"
+ },
+ {
+  "name": "goggles-rage-powder",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                        || self.item(side, user) == ItemEffect::SafetyGoggles\n                });",
+  "new": "                        \n                });"
+ },
+ {
+  "name": "dice-low-hits",
+  "old": "                    if hits < 4 && loaded_dice {",
+  "new": "                    if hits < 3 && loaded_dice {"
+ },
+ {
+  "name": "dice-ten",
+  "old": "            if target_hits == 10 && loaded_dice {",
+  "new": "            if target_hits == 10 && false {"
+ },
+ {
+  "name": "dice-accuracy",
+  "old": "                    && !loaded_dice\n",
+  "new": "\n"
+ },
+ {
+  "name": "amulet-off",
+  "old": "                if from_other && self.item(s, p) == ItemEffect::ClearAmulet {",
+  "new": "                if false {"
+ },
+ {
+  "name": "amulet-self",
+  "old": "                if from_other && self.item(s, p) == ItemEffect::ClearAmulet {",
+  "new": "                if self.item(s, p) == ItemEffect::ClearAmulet {"
+ },
+ {
+  "name": "ring-target-ground",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    self.grounded_negated(s, p, negate)",
+  "new": "                    self.grounded(s, p)"
+ },
+ {
+  "name": "ring-target-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    negate || !self.dex().type_chart.immune(t, &self.types(s, p))",
+  "new": "                     !self.dex().type_chart.immune(t, &self.types(s, p))"
+ },
+ {
+  "name": "grip-claw",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                    if gen4 { 6 } else { 8 }\n                } else if gen4 {\n                    self.rng.random_range(3, 7) as u8\n                } else {",
+  "new": "                    if gen4 { 6 } else { 7 }\n                } else if gen4 {\n                    self.rng.random_range(3, 7) as u8\n                } else {"
+ },
+ {
+  "name": "umbrella-off",
+  "old": "                if self.item(side, pokemon) == ItemEffect::UtilityUmbrella =>",
+  "new": "                if false =>"
+ },
+ {
+  "name": "umbrella-damage-attacker",
+  "old": "        let weather = match (self.weather_of(target, true), move_type) {",
+  "new": "        let weather = match (self.weather_of((side, user), true), move_type) {"
+ },
+ {
+  "name": "umbrella-accuracy-field",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            self.move_accuracy_weather.base()\n        } else {",
+  "new": "            self.move_weather().base()\n        } else {"
+ },
+ {
+  "name": "umbrella-swift-swim",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                Ability::SwiftSwim => self.weather_is_rain((side, pokemon)),",
+  "new": "                Ability::SwiftSwim => self.weather().base() == Weather::Rain,"
+ },
+ {
+  "name": "umbrella-weather-ball-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            Some(match self.weather_of((side, user), true).base() {",
+  "new": "            Some(match self.move_weather().base() {"
+ },
+ {
+  "name": "umbrella-solar-charge",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    let weather = self.weather_of((side, user), true).base();",
+  "new": "                    let weather = self.move_weather().base();"
+ },
+ {
+  "name": "umbrella-synthesis",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                let factor = match self.weather_of((s, p), true).base() {",
+  "new": "                let factor = match self.move_weather().base() {"
+ },
+ {
+  "name": "shield-mold-breaker",
+  "old": "            && self.item(side, pokemon) != ItemEffect::AbilityShield\n    }",
+  "new": "    }"
+ },
+ {
+  "name": "shield-set-ability",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        if self.item_blocks_set_ability(target) {\n            return false;\n        }\n        self.set_ability(target, ability);",
+  "new": "        self.set_ability(target, ability);"
+ },
+ {
+  "name": "shield-skill-swap",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if self.item_blocks_set_ability(target) || self.item_blocks_set_ability(source) {",
+  "new": "        if false {"
+ },
+ {
+  "name": "shield-gastro-acid",
+  "old": "                        || self.item(s, p) == ItemEffect::AbilityShield\n",
+  "new": "\n"
+ },
+ {
+  "name": "inert-fling-ate",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                if berry != Berry::Inert {\n                    self.eat_item_event(s, p, item, EatEffect::Own);\n                    // A Leppa Berry flung makes its target stale for good.\n                    if berry == Berry::Leppa {\n                        self.mon_mut(s, p).set_staleness(Pokemon::STALE_EXTERNAL);",
+  "new": "                if true {\n                    self.eat_item_event(s, p, item, EatEffect::Own);\n                    // A Leppa Berry flung makes its target stale for good.\n                    if berry == Berry::Leppa {\n                        self.mon_mut(s, p).set_staleness(Pokemon::STALE_EXTERNAL);"
+ },
+ {
+  "name": "inert-bug-bite-ate",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                if berry != Berry::Inert {\n                    self.eat_item_event(side, user, item, EatEffect::Stolen);\n                    // A Leppa Berry taken makes its holder stale for good.\n                    if berry == Berry::Leppa {\n                        self.mon_mut(s, p).set_staleness(Pokemon::STALE_EXTERNAL);",
+  "new": "                if true {\n                    self.eat_item_event(side, user, item, EatEffect::Stolen);\n                    // A Leppa Berry taken makes its holder stale for good.\n                    if berry == Berry::Leppa {\n                        self.mon_mut(s, p).set_staleness(Pokemon::STALE_EXTERNAL);"
+ },
+ {
+  "name": "glove-power",
+  "old": "ItemEffect::PunchingGlove if data.flags.has(\"punch\") => Some(4506)",
+  "new": "ItemEffect::PunchingGlove if data.flags.has(\"punch\") => Some(4096)"
+ },
+ {
+  "name": "umbrella-storm-target",
+  "old": "self.move_accuracy_weather = target.map_or(Weather::None, |t| self.weather_of(t, true));",
+  "new": "self.move_accuracy_weather = self.move_weather();"
+ }
+]

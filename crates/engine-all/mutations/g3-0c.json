@@ -1,0 +1,164 @@
+[
+ {
+  "name": "g3-choice-onstart",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "                if !matches!(self.rules.generation, 3 | 4) =>",
+  "new": "                if !matches!(self.rules.generation, 0 | 4) =>"
+ },
+ {
+  "name": "g3-sleep-talk-choicelock",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    if volatiles.assorted.choice_lock().is_some() || volatiles.locks.encore() > 0 {",
+  "new": "                    if volatiles.locks.encore() > 0 {"
+ },
+ {
+  "name": "g3-baton-pass-last-move",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        let gen4_last = if self.rules.generation == 4",
+  "new": "        let gen4_last = if self.rules.generation <= 4"
+ },
+ {
+  "name": "g3-bide-got-attacked",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    if dealt > 0 {\n                        state.damaged_by |= ActiveState::attacker_bit(side, user);\n                    }\n                    if s != side\n                        && let Some(user_slot) = user_slot\n                    {\n                        state.push_foe_hit(FoeHit::new(\n                            slot_code(side, user_slot),\n                            user,\n                            dealt.min(u32::from(u16::MAX)) as u16,\n                        ));\n                    }\n                }\n            }\n            self.update();",
+  "new": "                    if dealt > 0 && false {\n                        state.damaged_by |= ActiveState::attacker_bit(side, user);\n                    }\n                    if s != side\n                        && let Some(user_slot) = user_slot\n                    {\n                        state.push_foe_hit(FoeHit::new(\n                            slot_code(side, user_slot),\n                            user,\n                            dealt.min(u32::from(u16::MAX)) as u16,\n                        ));\n                    }\n                }\n            }\n            self.update();"
+ },
+ {
+  "name": "g3-disable-slotted-struggle",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    || slot < 4\n                        && struggle.is_some()",
+  "new": "                    || slot < 4\n                        && struggle.is_none()"
+ },
+ {
+  "name": "g3-hustle-future-hit",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            data.script != Script::FutureSight\n                && self",
+  "new": "            data.script != Script::None\n                && self"
+ },
+ {
+  "name": "g3-try-move-target",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            let try_move_target = if self.rules.generation <= 3 {",
+  "new": "            let try_move_target = if self.rules.generation <= 2 {"
+ },
+ {
+  "name": "g3-spread-magic-coat-late",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    if gen3_spread {\n                        gen3_coated.push((s, p));",
+  "new": "                    if gen3_spread && false {\n                        gen3_coated.push((s, p));"
+ },
+ {
+  "name": "g3-spread-magic-coat-removed",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        if gen3_coated.contains(&t) {\n                            self.st_mut(t.0, t.1)\n                                .volatiles\n                                .one_turn\n                                .remove(OneTurn::MAGIC_COAT);",
+  "new": "                        if gen3_coated.contains(&t) {"
+ },
+ {
+  "name": "g3-follow-me-slot",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                if s != side && self.sides[s].slot_conditions[slot].follow_me {",
+  "new": "                if s == side && self.sides[s].slot_conditions[slot].follow_me {"
+ },
+ {
+  "name": "g3-follow-me-ends",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    c.follow_me = false;\n                    c.follow_me_ran = false;",
+  "new": "                    c.follow_me = true;\n                    c.follow_me_ran = false;"
+ },
+ {
+  "name": "g3-beat-up-user-statused",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                !mon.fainted() && mon.status == Status::None\n            });\n            for (entry, p) in powers.iter_mut().zip(members) {",
+  "new": "                p == user || !mon.fainted() && mon.status == Status::None\n            });\n            for (entry, p) in powers.iter_mut().zip(members) {"
+ },
+ {
+  "name": "g3-beat-up-attack",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                u32::from(self.dex().species(species).base_stats[stat::ATK])\n            }\n            _ => attack,",
+  "new": "                u32::from(self.dex().species(species).base_stats[stat::SPA])\n            }\n            _ => attack,"
+ },
+ {
+  "name": "g3-beat-up-foe-defense",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        if self.rules.generation == 3 && def == stat::SPD {",
+  "new": "        if self.rules.generation == 3 && def == stat::SPD && data.script == Script::BeatUp {"
+ },
+ {
+  "name": "g3-beat-up-volatile",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                self.add_volatile((side, user), \"beatup\", (side, user));",
+  "new": "                {}"
+ },
+ {
+  "name": "g3-beat-up-typeless",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if struggle || data.script == Script::BeatUp && (2..=4).contains(&self.rules.generation) {",
+  "new": "        if struggle {"
+ },
+ {
+  "name": "g3-conversion2-unknown-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            let typeless = if struggle || data.id == \"struggle\" {\n                ActiveState::TYPELESS\n            } else {\n                ActiveState::UNKNOWN_TYPE\n            };",
+  "new": "            let typeless = ActiveState::TYPELESS;"
+ },
+ {
+  "name": "g3-follow-me-ran-sub-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                        sub_order: if c.follow_me_ran { 2 } else { 3 },",
+  "new": "                        sub_order: 3,"
+ },
+ {
+  "name": "g3-transform-max-pp",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "        if transform.species.is_some() && self.rules.generation <= 4 {\n            transform.max_pp[usize::from(slot)] & !crate::battle::Transformed::NO_TARGET",
+  "new": "        if transform.species.is_some() && (self.rules.generation <= 2 || self.rules.generation == 4) {\n            transform.max_pp[usize::from(slot)] & !crate::battle::Transformed::NO_TARGET"
+ },
+ {
+  "name": "g3-prepare-hit-before-try",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            let gen3_prepared = self.rules.generation == 3;",
+  "new": "            let gen3_prepared = false;"
+ },
+ {
+  "name": "g3-rs-attempt-statuses",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if self.gen3_rs_frlg()\n            && self.move_multihit",
+  "new": "        if false\n            && self.move_multihit"
+ },
+ {
+  "name": "g3-rs-last-hit",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                self.move_last_hit = hit_number == target_hits;",
+  "new": "                self.move_last_hit = hit_number == 1;"
+ },
+ {
+  "name": "g3-rs-effect-spore",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::EffectSpore if self.gen3_rs_frlg() => {",
+  "new": "            Ability::EffectSpore if self.gen3_rs_frlg() && false => {"
+ },
+ {
+  "name": "g3-rs-effect-spore-statused",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                if contact && self.mon(attacker.0, attacker.1).status == Status::None {",
+  "new": "                if contact {"
+ },
+ {
+  "name": "g3-dream-eater-substitute",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            let gen4 = self.rules.generation <= 4;\n            hit.retain(|&(s, p)| {",
+  "new": "            let gen4 = self.rules.generation == 4;\n            hit.retain(|&(s, p)| {"
+ },
+ {
+  "name": "g3-transform-no-target",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "            let copied = self.rules.generation <= 4\n                && transform.species.is_some()",
+  "new": "            let copied = (self.rules.generation <= 2 || self.rules.generation == 4)\n                && transform.species.is_some()"
+ },
+ {
+  "name": "g3-crash-redirected-target",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            fail_target = last_target.or(fail_target);",
+  "new": "            fail_target = fail_target.or(last_target);"
+ }
+]

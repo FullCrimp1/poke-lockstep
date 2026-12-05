@@ -1,0 +1,25 @@
+[
+ {
+  "name": "toxic-volatile",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if data.script == Script::Toxic\n                && (6..=7).contains(&self.rules.generation)",
+  "new": "            if data.script == Script::Toxic\n                && (6..=0).contains(&self.rules.generation)"
+ },
+ {
+  "name": "toxic-accuracy",
+  "old": "        let toxic = self.st(side, user).volatiles.one_turn.has(OneTurn::TOXIC);",
+  "new": "        let toxic = false;"
+ },
+ {
+  "name": "toxic-invulnerability",
+  "old": "            || self.st(side, user).volatiles.one_turn.has(OneTurn::TOXIC)\n            || self.locked_on(side, user, t)",
+  "new": "            || self.locked_on(side, user, t)"
+ },
+ {
+  "name": "toxic-accuracy-tie",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            (\n                user_state.volatiles.one_turn.has(OneTurn::TOXIC),\n                (side, user),\n            ),\n",
+  "new": "",
+  "note": "Only a Micle Berry or No Guard on the field ties with it; no scenario sets that up."
+ }
+]

@@ -1,0 +1,63 @@
+[
+ {
+  "name": "band-boost",
+  "old": "            ItemEffect::ChoiceBand if physical => Some(ItemEffect::ChoiceBand),",
+  "new": "            ItemEffect::ChoiceBand if !physical => Some(ItemEffect::ChoiceBand),"
+ },
+ {
+  "name": "specs-boost",
+  "old": "            ItemEffect::ChoiceSpecs if !physical => Some(ItemEffect::ChoiceSpecs),",
+  "new": "            ItemEffect::ChoiceSpecs if physical => Some(ItemEffect::ChoiceSpecs),"
+ },
+ {
+  "name": "vest-spd",
+  "old": "            ItemEffect::AssaultVest if def == stat::SPD => {",
+  "new": "            ItemEffect::AssaultVest if def == stat::DEF => {"
+ },
+ {
+  "name": "vest-disable",
+  "old": "            || data.category == Category::Status\n                && self.item(side, pokemon) == ItemEffect::AssaultVest",
+  "new": "            || data.category == Category::Status\n                && false"
+ },
+ {
+  "name": "eviolite-nfe",
+  "old": "                    self.item(target.0, target.1) == ItemEffect::Eviolite && dex.species(base).nfe;",
+  "new": "                    self.item(target.0, target.1) == ItemEffect::Eviolite;"
+ },
+ {
+  "name": "sludge-poison",
+  "old": "                        if self.types(s, p).contains(&Type::Poison) {\n                            self.heal(s, p, (max_hp / 16).max(1));",
+  "new": "                        if !self.types(s, p).contains(&Type::Poison) {\n                            self.heal(s, p, (max_hp / 16).max(1));"
+ },
+ {
+  "name": "orb-status",
+  "old": "                    if self.item(s, p) == orb {\n                        self.try_set_status((s, p), status, (s, p));",
+  "new": "                    if false {\n                        self.try_set_status((s, p), status, (s, p));"
+ },
+ {
+  "name": "razor-claw",
+  "old": "                ItemEffect::ScopeLens | ItemEffect::RazorClaw => 1,",
+  "new": "                ItemEffect::ScopeLens => 1,"
+ },
+ {
+  "name": "razor-fang",
+  "old": "                ItemEffect::KingsRock | ItemEffect::RazorFang",
+  "new": "                ItemEffect::KingsRock"
+ },
+ {
+  "name": "float-stone",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        if self.item(s, p) == ItemEffect::FloatStone {",
+  "new": "        if false {"
+ },
+ {
+  "name": "power-item-speed",
+  "old": "                (item == ItemEffect::PowerItem, calc::MOD_0_5),",
+  "new": "                (false, calc::MOD_0_5),"
+ },
+ {
+  "name": "power-item-klutz",
+  "old": "        let ignored = if matches!(held, ItemEffect::PowerItem | ItemEffect::AbilityShield) {",
+  "new": "        let ignored = if matches!(held, ItemEffect::AbilityShield) {"
+ }
+]

@@ -1,0 +1,230 @@
+[
+ {
+  "name": "ls-fraction",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "let dealt = self.deal_damage(side, pokemon, (max_hp / 8).max(1));",
+  "new": "let dealt = self.deal_damage(side, pokemon, (max_hp / 16).max(1));"
+ },
+ {
+  "name": "ls-left-position",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "let Some(seeder) = self.sides[s].active[position] else {",
+  "new": "let Some(seeder) = self.sides[s].active[0 * position] else {"
+ },
+ {
+  "name": "ls-grass",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "hit.retain(|&(s, p)| !self.types(s, p).contains(&Type::Grass));",
+  "new": "hit.retain(|&(s, p)| !self.types(s, p).contains(&Type::Fire));"
+ },
+ {
+  "name": "ls-restack",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"leechseed\" => state.volatiles.lingering.leech_seed() != 0,",
+  "new": "\"leechseed\" => false,"
+ },
+ {
+  "name": "ls-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    push(\n                        g.leech_seed() != 0 && self.rules.generation > 2,\n                        8,\n                        ResidualEffect::LeechSeed,\n                    );",
+  "new": "                    push(\n                        g.leech_seed() != 0 && self.rules.generation > 2,\n                        5,\n                        ResidualEffect::LeechSeed,\n                    );"
+ },
+ {
+  "name": "aqua-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "push(g.aqua_ring(), 6, ResidualEffect::AquaRing);",
+  "new": "push(g.aqua_ring(), 9, ResidualEffect::AquaRing);"
+ },
+ {
+  "name": "ingrain-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "push(g.ingrain(), 7, ResidualEffect::Ingrain);",
+  "new": "push(g.ingrain(), 6, ResidualEffect::Ingrain);"
+ },
+ {
+  "name": "curse-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    push(g.curse() && !gen2, 12, ResidualEffect::Curse);",
+  "new": "                    push(g.curse() && !gen2, 13, ResidualEffect::Curse);"
+ },
+ {
+  "name": "salt-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "push(g.salt_cure(), 13, ResidualEffect::SaltCure);",
+  "new": "push(g.salt_cure(), 14, ResidualEffect::SaltCure);"
+ },
+ {
+  "name": "syrup-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "push(g.syrup_bomb() > 0, 14, ResidualEffect::SyrupBomb);",
+  "new": "push(g.syrup_bomb() > 0, 13, ResidualEffect::SyrupBomb);"
+ },
+ {
+  "name": "aqua-restack",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"aquaring\" => state.volatiles.lingering.aqua_ring(),",
+  "new": "\"aquaring\" => false,"
+ },
+ {
+  "name": "ingrain-restack",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"ingrain\" => state.volatiles.lingering.ingrain(),",
+  "new": "\"ingrain\" => false,"
+ },
+ {
+  "name": "ingrain-dragout",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            || volatiles.lingering.ingrain()\n            || matches!(\n                self.breakable_ability(side, pokemon),\n                Ability::GuardDog",
+  "new": "            || false\n            || matches!(\n                self.breakable_ability(side, pokemon),\n                Ability::GuardDog"
+ },
+ {
+  "name": "salt-water-steel",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                let water_or_steel = types.contains(&Type::Water) || types.contains(&Type::Steel);",
+  "new": "                let water_or_steel = types.contains(&Type::Water) ;"
+ },
+ {
+  "name": "salt-fraction",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    (false, true) => 16,\n                    (true, false) => 4,\n                    (false, false) => 8,\n                };",
+  "new": "                    (false, true) => 8,\n                    (true, false) => 4,\n                    (false, false) => 8,\n                };"
+ },
+ {
+  "name": "salt-restack",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"saltcure\" => state.volatiles.lingering.salt_cure(),",
+  "new": "\"saltcure\" => false,"
+ },
+ {
+  "name": "curse-fraction",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "            ResidualEffect::Curse => {\n                self.deal_damage(side, pokemon, (max_hp / 4).max(1));\n            }",
+  "new": "            ResidualEffect::Curse => {\n                self.deal_damage(side, pokemon, (max_hp / 8).max(1));\n            }"
+ },
+ {
+  "name": "curse-boosts",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "let boosts = [1, 1, 0, 0, -1, 0, 0];",
+  "new": "let boosts = [1, 1, 0, 0, 0, 0, 0];"
+ },
+ {
+  "name": "curse-self",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "if data.script == Script::Curse && !self.types(side, pokemon).contains(&Type::Ghost) {",
+  "new": "if data.script == Script::Curse && false {"
+ },
+ {
+  "name": "syrup-duration",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"syrupbomb\" => lingering.set_syrup_bomb(4, source),",
+  "new": "\"syrupbomb\" => lingering.set_syrup_bomb(5, source),"
+ },
+ {
+  "name": "syrup-drop",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                drop[4] = -1;\n                let source",
+  "new": "                drop[4] = 0;\n                let source"
+ },
+ {
+  "name": "syrup-restack",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"syrupbomb\" => state.volatiles.lingering.syrup_bomb() > 0,",
+  "new": "\"syrupbomb\" => false,"
+ },
+ {
+  "name": "ls-order-tie",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    push(\n                        g.leech_seed() != 0 && self.rules.generation > 2,\n                        8,\n                        ResidualEffect::LeechSeed,\n                    );",
+  "new": "                    push(\n                        g.leech_seed() != 0 && self.rules.generation > 2,\n                        7,\n                        ResidualEffect::LeechSeed,\n                    );"
+ },
+ {
+  "name": "yawn-duration",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                \"yawn\" => {\n                    lingering.set_yawn(2);",
+  "new": "                \"yawn\" => {\n                    lingering.set_yawn(3);"
+ },
+ {
+  "name": "yawn-sleep-safeguard",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    self.try_set_status_by(target, Status::Sleep, source, StatusEffect::Yawn);",
+  "new": "                    self.try_set_status_by(target, Status::Sleep, source, StatusEffect::Other);"
+ },
+ {
+  "name": "yawn-no-sleep",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    self.try_set_status_by(target, Status::Sleep, source, StatusEffect::Yawn);",
+  "new": "                    let _ = (target, source);"
+ },
+ {
+  "name": "yawn-status",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if self.mon(s, p).status != Status::None\n                || self.dex().type_chart.immune_to_effect(\"slp\", &types)",
+  "new": "            if false\n                || self.dex().type_chart.immune_to_effect(\"slp\", &types)"
+ },
+ {
+  "name": "yawn-restack",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"yawn\" => state.volatiles.lingering.yawn() > 0,",
+  "new": "\"yawn\" => false,"
+ },
+ {
+  "name": "yawn-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "push(g.yawn() > 0, 23, ResidualEffect::Yawn);",
+  "new": "push(g.yawn() > 0, 24, ResidualEffect::Yawn);"
+ },
+ {
+  "name": "perish-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "push(g.perish_song() > 0, 24, ResidualEffect::PerishSong);",
+  "new": "push(g.perish_song() > 0, 23, ResidualEffect::PerishSong);"
+ },
+ {
+  "name": "perish-duration",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"perishsong\" => lingering.set_perish_song(4),",
+  "new": "\"perishsong\" => lingering.set_perish_song(5),"
+ },
+ {
+  "name": "perish-faint-now",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    self.faint(side, pokemon);\n                    return false;",
+  "new": "                    self.faint(side, pokemon);\n                    return true;"
+ },
+ {
+  "name": "perish-reset",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                                    && self.st(s, p).volatiles.lingering.perish_song() == 0\n",
+  "new": "                                    && true\n"
+ },
+ {
+  "name": "db-other-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "if !can_move || data.script != Script::DestinyBond {",
+  "new": "if !can_move {"
+ },
+ {
+  "name": "db-twice",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                if lingering.destiny_bond() {\n                    lingering.set_destiny_bond(false);\n                    if !gen6 {\n                        break 'used true;",
+  "new": "                if false {\n                    lingering.set_destiny_bond(false);\n                    if !gen6 {\n                        break 'used true;"
+ },
+ {
+  "name": "db-checkwin",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                    check_win |= !(pursued && gen4);",
+  "new": "                    check_win |= false && !(pursued && gen4);"
+ },
+ {
+  "name": "sleep-electric",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "(terrain == Terrain::Misty\n                        || terrain == Terrain::Electric && status == Status::Sleep)",
+  "new": "(terrain == Terrain::Misty\n                        || false && status == Status::Sleep)"
+ },
+ {
+  "name": "sleep-misty",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "(terrain == Terrain::Misty\n                        || terrain == Terrain::Electric && status == Status::Sleep)",
+  "new": "(false\n                        || terrain == Terrain::Electric && status == Status::Sleep)"
+ }
+]

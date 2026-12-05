@@ -1,0 +1,7 @@
+[
+ {
+  "name": "sparkling-aria-reached",
+  "old": "                        && (reached || several)\n",
+  "new": "\n"
+ }
+]

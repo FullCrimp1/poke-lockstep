@@ -1,0 +1,8 @@
+[
+ {
+  "name": "guard-try-before-prepare",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                if matches!(\n                    data.script,\n                    Script::WideGuard\n                        | Script::QuickGuard\n                        | Script::CraftyShield\n                        | Script::MatBlock\n                ) && !self.will_act()\n                {\n                    break 'used true;\n                }\n",
+  "new": ""
+ }
+]

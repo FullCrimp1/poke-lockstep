@@ -1,0 +1,8 @@
+[
+ {
+  "name": "sheer-force-lost-mid-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            let sheer_force = self.sheer_force(side, user, data)\n                && self.has_ability(side, user, Ability::SheerForce);\n",
+  "new": "            let sheer_force = self.sheer_force(side, user, data);\n"
+ }
+]

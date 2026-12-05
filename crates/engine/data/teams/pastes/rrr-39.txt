@@ -1,0 +1,60 @@
+Skarmory (M) @ Leftovers  
+Ability: Weak Armor  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Careful Nature  
+- Brave Bird  
+- Stealth Rock  
+- Dual Wingbeat  
+- Whirlwind  
+
+Arcanine (F) @ Life Orb  
+Ability: Flash Fire  
+Level: 50  
+EVs: 32 Atk / 2 SpA / 32 Spe  
+Naive Nature  
+- Flare Blitz  
+- Will-O-Wisp  
+- Flame Charge  
+- Dragon Pulse  
+
+Tyranitar (M) @ Tyranitarite  
+Ability: Unnerve  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Adamant Nature  
+- Rock Slide  
+- Double-Edge  
+- Thunder Wave  
+- Earthquake  
+
+Greninja (M) @ Greninjite  
+Ability: Torrent  
+Level: 50  
+EVs: 2 Atk / 32 Def / 32 SpA  
+Quiet Nature  
+- Water Shuriken  
+- Taunt  
+- Dive  
+- Counter  
+
+Toxtricity (Toxtricity-Low-Key) (F) @ Air Balloon  
+Ability: Minus  
+Level: 50  
+EVs: 2 Def / 32 SpA / 32 Spe  
+Naive Nature  
+- Overdrive  
+- Charge  
+- Noble Roar  
+- Venoshock  
+
+Mr. Rime (F) @ Never-Melt Ice  
+Ability: Ice Body  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Gentle Nature  
+- Freeze-Dry  
+- Calm Mind  
+- Baton Pass  
+- Sucker Punch  
+

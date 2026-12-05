@@ -1,0 +1,8 @@
+[
+ {
+  "name": "fling-fainted-user-keeps-item",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                if self.mon(side, pokemon).hp == 0 {\n                    let mon = self.mon_mut(side, pokemon);\n                    let item = mon.item();\n                    mon.set_last_item(item);",
+  "new": "                if false {\n                    let mon = self.mon_mut(side, pokemon);\n                    let item = mon.item();\n                    mon.set_last_item(item);"
+ }
+]

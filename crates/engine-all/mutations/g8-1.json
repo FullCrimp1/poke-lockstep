@@ -1,0 +1,534 @@
+[
+ {
+  "name": "dynamax-ratio",
+  "old": "                let ratio = 1.5 + f64::from(level) * 0.05;",
+  "new": "                let ratio = 2.0;"
+ },
+ {
+  "name": "dynamax-shedinja-start",
+  "old": "            if !self.shedinja(side, pokemon) {\n                // `1.5 + dynamaxLevel * 0.05`",
+  "new": "            if true {\n                // `1.5 + dynamaxLevel * 0.05`"
+ },
+ {
+  "name": "dynamax-shedinja-end",
+  "old": "        if !self.shedinja(side, pokemon) {\n            let hp = self.undynamaxed_hp_with",
+  "new": "        if true {\n            let hp = self.undynamaxed_hp_with",
+  "note": "Unobservable: Dynamax never changed a Shedinja's max HP (its start skips it too), so scaling its 1 HP back by 1/1 changes nothing."
+ },
+ {
+  "name": "dynamax-end-rounds-up",
+  "old": "        (u32::from(amount) * u32::from(base)).div_ceil(max_hp) as u16",
+  "new": "        (u32::from(amount) * u32::from(base) / max_hp) as u16"
+ },
+ {
+  "name": "dynamax-three-turns",
+  "old": "                    && self.sides[side].slots[slot].volatiles.dynamax == 4",
+  "new": "                    && self.sides[side].slots[slot].volatiles.dynamax == 5"
+ },
+ {
+  "name": "dynamax-residual-counts",
+  "old": "                            volatiles.dynamax += 1;",
+  "new": "                            volatiles.dynamax += 0;"
+ },
+ {
+  "name": "dynamax-ends-switching-out",
+  "old": "        // runEvent('BeforeSwitchOut'): Dynamax ends.\n        self.end_dynamax(side, pokemon);\n",
+  "new": ""
+ },
+ {
+  "name": "dynamax-once-a-side",
+  "old": "        self.reconcile_volatile_order();\n        self.sides[side].dynamax_used = true;",
+  "new": "        self.reconcile_volatile_order();"
+ },
+ {
+  "name": "dynamax-not-mega",
+  "old": "            && !self.can_mega_evo(side, pokemon)\n            && self.z_crystal(side, pokemon).is_none()\n",
+  "new": "            && self.z_crystal(side, pokemon).is_none()\n"
+ },
+ {
+  "name": "dynamax-cannot-dynamax",
+  "old": "            && !species.cannot_dynamax\n",
+  "new": "\n"
+ },
+ {
+  "name": "dynamax-illusion",
+  "old": "            && !disguise.is_some_and(|d| self.dex().species(d).cannot_dynamax)",
+  "new": "            && !disguise.is_some_and(|_| false)"
+ },
+ {
+  "name": "dynamax-clause",
+  "old": "        self.generation == 8 && !self.battle_rules.has(\"dynamaxclause\")",
+  "new": "        self.generation == 8"
+ },
+ {
+  "name": "max-guard-taunt",
+  "old": "                || self.st(side, pokemon).volatiles.locks.taunt() > 0)\n    }",
+  "new": "                || false)\n    }"
+ },
+ {
+  "name": "max-guard-assault-vest",
+  "old": "            && (self.item(side, pokemon) == ItemEffect::AssaultVest\n                || self.st(side, pokemon)",
+  "new": "            && (false\n                || self.st(side, pokemon)"
+ },
+ {
+  "name": "max-priority-own",
+  "old": "            let data = if action.max && action.move_slot < STRUGGLE {",
+  "new": "            let data = if false && action.max && action.move_slot < STRUGGLE {"
+ },
+ {
+  "name": "max-resort-before-dynamax",
+  "old": "            .is_some_and(|a| matches!(a.kind, ActionKind::Move | ActionKind::RunDynamax))",
+  "new": "            .is_some_and(|a| matches!(a.kind, ActionKind::Move))"
+ },
+ {
+  "name": "max-type-after-modify-type",
+  "old": "                self.max_base_type(side, user, base_data)\n            };\n            self.max_move_data(side, user, base_data, move_type)",
+  "new": "                base_data.move_type\n            };\n            self.max_move_data(side, user, base_data, move_type)"
+ },
+ {
+  "name": "max-normalize-any-move",
+  "old": "            Ability::Normalize => Type::Normal,\n            Ability::LiquidVoice => own,",
+  "new": "            Ability::LiquidVoice => own,"
+ },
+ {
+  "name": "max-ate-any-normal-move",
+  "old": "            ability if own == Type::Normal => type_changer(ability).unwrap_or(own),",
+  "new": "            ability if own == Type::Normal && false => type_changer(ability).unwrap_or(own),"
+ },
+ {
+  "name": "max-liquid-voice",
+  "old": "            Ability::LiquidVoice => own,\n",
+  "new": "            Ability::LiquidVoice if base.flags.has(\"sound\") => Type::Water,\n"
+ },
+ {
+  "name": "max-effect-weather",
+  "old": "            \"maxgeyser\" => Some(Weather::Rain),",
+  "new": "            \"maxgeyser\" => Some(Weather::Sun),"
+ },
+ {
+  "name": "max-effect-terrain",
+  "old": "            \"maxlightning\" => Some(Terrain::Electric),",
+  "new": "            \"maxlightning\" => Some(Terrain::Grassy),"
+ },
+ {
+  "name": "max-effect-allies",
+  "old": "            \"maxairstream\" => (true, stat::SPE, 1),",
+  "new": "            \"maxairstream\" => (false, stat::SPE, 1),"
+ },
+ {
+  "name": "max-effect-foes",
+  "old": "        let targets = self.live_actives(if own_side { side } else { 1 - side });",
+  "new": "        let targets = self.live_actives(if own_side { side } else { 1 - side })[..1].to_vec();"
+ },
+ {
+  "name": "max-effect-needs-dynamax",
+  "old": "        if !self.dynamaxed(side, user) {\n            return;\n        }\n        let weather = match data.id.as_str() {",
+  "new": "        let weather = match data.id.as_str() {"
+ },
+ {
+  "name": "max-effect-once-per-target",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if matches!(data.script, Script::MaxMove | Script::GMax) {\n            let infiltrator",
+  "new": "        if matches!(data.script, Script::MaxMove | Script::GMax) && false {\n            let infiltrator"
+ },
+ {
+  "name": "max-hacked-power",
+  "old": "        if data.is_max\n            && (!self.dynamaxed(side, user)",
+  "new": "        if data.is_max\n            && (false"
+ },
+ {
+  "name": "max-hacked-base-max",
+  "old": "                || data\n                    .base_move\n                    .is_some_and(|b| self.dex().move_data(b).is_max))",
+  "new": "                || false)"
+ },
+ {
+  "name": "max-guard-blocks",
+  "old": "                    let blocked =\n                        !passes && self.st(s, p).volatiles.one_turn.has(OneTurn::MAX_GUARD);",
+  "new": "                    let blocked = false;"
+ },
+ {
+  "name": "max-guard-bypass-feint",
+  "old": "    \"doomdesire\",\n    \"feint\",",
+  "new": "    \"doomdesire\","
+ },
+ {
+  "name": "max-guard-field-moves",
+  "old": "                                self.types(s, p).contains(&Type::Grass)\n                                    && !self.st(s, p).volatiles.one_turn.has(OneTurn::MAX_GUARD)",
+  "new": "                                self.types(s, p).contains(&Type::Grass)"
+ },
+ {
+  "name": "max-guard-gear-up",
+  "old": "                                    || self.has_ability(s, p, Ability::Minus))\n                                    && !self.st(s, p).volatiles.one_turn.has(OneTurn::MAX_GUARD)",
+  "new": "                                    || self.has_ability(s, p, Ability::Minus))"
+ },
+ {
+  "name": "max-guard-teatime",
+  "old": "        if self.st(s, p).volatiles.one_turn.has(OneTurn::MAX_GUARD)\n            && !MAX_GUARD_BYPASS.contains(&data.id.as_str())\n        {\n            return true;\n        }",
+  "new": ""
+ },
+ {
+  "name": "max-through-protect-quarter",
+  "old": "                    if shielded {\n                        self.protect_pierced |= 1 << (pokemon_code(s, p) - 1);",
+  "new": "                    if shielded && false {\n                        self.protect_pierced |= 1 << (pokemon_code(s, p) - 1);"
+ },
+ {
+  "name": "dynamax-no-flinch",
+  "old": "                .has(OneTurn::FOCUS_PUNCH)\n                || self.dynamaxed(side, pokemon))",
+  "new": "                .has(OneTurn::FOCUS_PUNCH))"
+ },
+ {
+  "name": "dynamax-no-encore",
+  "old": "                if self.dynamaxed(side, pokemon) || self.last_move_is_z(side, pokemon) {\n                    return false;\n                }\n                let known",
+  "new": "                if self.last_move_is_z(side, pokemon) {\n                    return false;\n                }\n                let known"
+ },
+ {
+  "name": "dynamax-no-torment",
+  "old": "            \"torment\" if self.dynamaxed(side, pokemon) => return false,\n",
+  "new": ""
+ },
+ {
+  "name": "disable-after-max",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if locks.last_move().is_none_or(|slot| {\n                slot == STRUGGLE\n                    || slot < 4\n                        && struggle.is_some()\n                        && self.moves_of(s, p)[usize::from(slot)] == struggle\n            }) || locks.last_move_max()\n                || locks.last_move_z()",
+  "new": "            if locks.last_move().is_none_or(|slot| {\n                slot == STRUGGLE\n                    || slot < 4\n                        && struggle.is_some()\n                        && self.moves_of(s, p)[usize::from(slot)] == struggle\n            }) || locks.last_move_z()"
+ },
+ {
+  "name": "instruct-dynamax",
+  "old": "                if self.dynamaxed(s, p) || locks.last_move_max() || self.last_move_is_z(s, p) {\n                    continue;\n                }",
+  "new": "                if self.last_move_is_z(s, p) {\n                    continue;\n                }"
+ },
+ {
+  "name": "dynamax-no-drag",
+  "old": "            || volatiles.commanded != 0\n            || volatiles.dynamax > 0",
+  "new": "            || volatiles.commanded != 0"
+ },
+ {
+  "name": "dynamax-weight-moves",
+  "old": "        if matches!(data.script, Script::LowKick | Script::HeavySlam)\n            && self.dynamaxed(targets[0].0, targets[0].1)",
+  "new": "        if matches!(data.script, Script::LowKick | Script::HeavySlam)\n            && false"
+ },
+ {
+  "name": "dynamax-ohko",
+  "old": "                && (attacker.level < defender.level || immune || self.dynamaxed(target.0, target.1))",
+  "new": "                && (attacker.level < defender.level || immune)"
+ },
+ {
+  "name": "dynamax-destiny-bond",
+  "old": "                && !self.dynamaxed(s, p)\n",
+  "new": ""
+ },
+ {
+  "name": "dynamax-skill-swap",
+  "old": "            || self.dynamaxed(source.0, source.1)\n            || self.dynamaxed(target.0, target.1)",
+  "new": ""
+ },
+ {
+  "name": "dynamax-entrainment",
+  "old": "                    (s, p) == (side, user)\n                        || self.dynamaxed(s, p)",
+  "new": "                    (s, p) == (side, user)"
+ },
+ {
+  "name": "dynamax-behemoth",
+  "old": "                \"behemothbash\" | \"behemothblade\" | \"dynamaxcannon\"",
+  "new": "                \"behemothbash\""
+ },
+ {
+  "name": "dynamax-choice-lock-suspended",
+  "old": "                        && data.id != \"struggle\"\n                        && !self.dynamaxed(side, user)",
+  "new": "                        && data.id != \"struggle\""
+ },
+ {
+  "name": "dynamax-choice-band",
+  "old": "            let applies = self.item(side, user) == choice && !self.dynamaxed(side, user);",
+  "new": "            let applies = self.item(side, user) == choice;"
+ },
+ {
+  "name": "dynamax-choice-scarf",
+  "old": "                    item == ItemEffect::ChoiceScarf && state.volatiles.dynamax == 0,",
+  "new": "                    item == ItemEffect::ChoiceScarf,"
+ },
+ {
+  "name": "dynamax-gorilla-tactics",
+  "old": "                Ability::GorillaTactics if physical && !self.dynamaxed(side, user) => {",
+  "new": "                Ability::GorillaTactics if physical => {"
+ },
+ {
+  "name": "max-gorilla-no-lock",
+  "old": "            && !struggle\n            && !data.z_or_max_powered()\n            && self.ability(side, user) == Ability::GorillaTactics\n",
+  "new": "            && !struggle\n            && !data.is_z\n            && self.ability(side, user) == Ability::GorillaTactics\n"
+ },
+ {
+  "name": "max-choice-lock-own-id",
+  "old": "                let slot = if data.base_move.is_some() {",
+  "new": "                let slot = if false {"
+ },
+ {
+  "name": "max-parental-bond",
+  "old": "                && !data.is_max\n                && !data.is_z\n                && effects.multihit.is_none()\n",
+  "new": "                && !data.is_z\n                && effects.multihit.is_none()\n"
+ },
+ {
+  "name": "max-cursed-body",
+  "old": "                    && !futuremove\n                    && !is_max",
+  "new": "                    && !futuremove"
+ },
+ {
+  "name": "max-last-move-copycat",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            last.base_move\n                .or(last.move_id)",
+  "new": "            last.move_id\n                .or(last.base_move)"
+ },
+ {
+  "name": "max-last-move-mimic",
+  "old": "        if state.volatiles.locks.last_move_max() {\n            return false;\n        }",
+  "new": "",
+  "note": "Not caught yet: the mutant's Mimic still fails in the scenario for a reason not traced."
+ },
+ {
+  "name": "max-self-target",
+  "old": "        if matches!(data.target, MoveTarget::SelfTarget | MoveTarget::Allies) {\n            target = Some((side, user));\n        }",
+  "new": ""
+ },
+ {
+  "name": "base-max-hp",
+  "old": "        if self.dynamaxed(side, pokemon) {\n            self.st(side, pokemon).volatiles.dynamax_base_hp\n        } else {",
+  "new": "        if false {\n            self.st(side, pokemon).volatiles.dynamax_base_hp\n        } else {"
+ },
+ {
+  "name": "struggle-recoil-base",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            let base = u32::from(self.base_max_hp(side, user));\n            self.direct_damage(side, user, share(base, 1, 4).max(1));",
+  "new": "            let base = u32::from(self.mon(side, user).max_hp());\n            self.direct_damage(side, user, share(base, 1, 4).max(1));"
+ },
+ {
+  "name": "super-fang-undynamaxed",
+  "old": "        let target_hp = self.undynamaxed_hp(target.0, target.1, target_hp);",
+  "new": ""
+ },
+ {
+  "name": "pain-split-undynamaxed",
+  "old": "                let target_hp = u32::from(self.undynamaxed_hp(s, p, hp));",
+  "new": "                let target_hp = u32::from(hp);"
+ },
+ {
+  "name": "update-max-hp-dynamaxed",
+  "old": "        if new_base == self.base_max_hp(side, pokemon) {",
+  "new": "        if new_base == self.mon(side, pokemon).max_hp() {"
+ },
+ {
+  "name": "gmax-type-match",
+  "old": "        if base.category != Category::Status\n            && let Some(gmax) = gigantamax.filter(|&g| self.move_data(g).move_type == move_type)",
+  "new": "        if base.category != Category::Status\n            && let Some(gmax) = gigantamax.filter(|_| true)"
+ },
+ {
+  "name": "gmax-fixed-power",
+  "old": "                if ![\"gmaxdrumsolo\", \"gmaxfireball\", \"gmaxhydrosnipe\"].contains(&data.id.as_str()) {",
+  "new": "                if true {"
+ },
+ {
+  "name": "gmax-befuddle-statuses",
+  "file": "crates/engine-all/src/turn/dynamax.rs",
+  "old": "                    let status =\n                        [Status::Sleep, Status::Paralysis, Status::Poison][self.rng.sample(3)];\n                    self.try_set_status(t, status, source);",
+  "new": "                    let status =\n                        [Status::Paralysis, Status::Sleep, Status::Poison][self.rng.sample(3)];\n                    self.try_set_status(t, status, source);"
+ },
+ {
+  "name": "gmax-binding-outlasts",
+  "old": "                    traps.set_bind_gmax(matches!(effect, \"gmaxcentiferno\" | \"gmaxsandblast\"));",
+  "new": "                    traps.set_bind_gmax(false);"
+ },
+ {
+  "name": "gmax-cuddle",
+  "old": "                    self.add_volatile(t, \"attract\", source);",
+  "new": "                    self.add_volatile(t, \"confusion\", source);"
+ },
+ {
+  "name": "gmax-depletion",
+  "old": "                    self.deduct_last_move_pp(s, p, 2);",
+  "new": "                    self.deduct_last_move_pp(s, p, 3);"
+ },
+ {
+  "name": "gmax-finale",
+  "old": "                    let sixth = (u32::from(self.mon(s, p).max_hp()) / 6).max(1);",
+  "new": "                    let sixth = (u32::from(self.base_max_hp(s, p)) / 6).max(1);"
+ },
+ {
+  "name": "gmax-foam-burst",
+  "old": "                    self.boost(t, &drop(stat::SPE, -2), source);",
+  "new": "                    self.boost(t, &drop(stat::SPE, -1), source);"
+ },
+ {
+  "name": "gmax-gold-rush-smite",
+  "old": "                    self.add_volatile(t, \"confusion\", source);\n                }\n            }\n            // `self.pseudoWeather`",
+  "new": "                }\n            }\n            // `self.pseudoWeather`"
+ },
+ {
+  "name": "gmax-gravitas",
+  "old": "            \"gmaxgravitas\" => {\n                self.start_gravity();\n            }",
+  "new": "            \"gmaxgravitas\" => {}"
+ },
+ {
+  "name": "gmax-malodor",
+  "old": "                    self.try_set_status(t, Status::Poison, source);\n                }\n            }\n            // `self.sideCondition`",
+  "new": "                    self.try_set_status(t, Status::Toxic, source);\n                }\n            }\n            // `self.sideCondition`"
+ },
+ {
+  "name": "gmax-resonance",
+  "old": "                if self.sides[side].aurora_veil == 0 {",
+  "new": "                if self.sides[side].aurora_veil == 0 && self.weather().icy() {"
+ },
+ {
+  "name": "gmax-replenish-chance",
+  "old": "                if self.rng.chance(1, 2) {\n                    return;\n                }\n                for (s, p) in self.live_actives(side) {",
+  "new": "                if !self.rng.chance(1, 2) {\n                    return;\n                }\n                for (s, p) in self.live_actives(side) {"
+ },
+ {
+  "name": "gmax-stonesurge",
+  "old": "                self.add_hazard(1 - side, Hazard::StealthRock);",
+  "new": "                self.add_hazard(1 - side, Hazard::Spikes);"
+ },
+ {
+  "name": "gmax-stun-shock",
+  "old": "                    let status = if self.rng.random(2) == 0 {",
+  "new": "                    let status = if self.rng.random(2) == 1 {"
+ },
+ {
+  "name": "gmax-sweetness-bench",
+  "old": "                let team: Vec<u8> = self.sides[side].in_battle().collect();\n                for p in team {\n                    self.clear_status(side, p);",
+  "new": "                let team: Vec<u8> = self.live_actives(side).iter().map(|t| t.1).collect();\n                for p in team {\n                    self.clear_status(side, p);"
+ },
+ {
+  "name": "gmax-tartness",
+  "old": "                    self.boost(t, &drop(7, -1), source);",
+  "new": "                    self.boost(t, &drop(6, -1), source);"
+ },
+ {
+  "name": "gmax-terror",
+  "old": "                    self.add_volatile(t, \"trapped\", source);",
+  "new": ""
+ },
+ {
+  "name": "gmax-volt-crash",
+  "old": "                    self.try_set_status(t, Status::Paralysis, source);\n                }\n            }\n            // The foes' side",
+  "new": "                }\n            }\n            // The foes' side"
+ },
+ {
+  "name": "gmax-wind-rage-own-side",
+  "old": "                self.sides[side].hazards.clear();\n                self.clear_terrain();\n            }\n            // G-Max",
+  "new": "                self.clear_terrain();\n            }\n            // G-Max"
+ },
+ {
+  "name": "gmax-snooze-chance",
+  "old": "        self.immunity_event((s, p));\n        if self.rng.chance(1, 2) {\n            return;\n        }",
+  "new": "        self.immunity_event((s, p));\n        if !self.rng.chance(1, 2) {\n            return;\n        }"
+ },
+ {
+  "name": "gmax-without-dynamax",
+  "old": "        if data.script == Script::GMax {\n            self.gmax_effect(side, user, data);\n            return;\n        }",
+  "new": "        if data.script == Script::GMax {\n            if self.dynamaxed(side, user) {\n                self.gmax_effect(side, user, data);\n            }\n            return;\n        }"
+ },
+ {
+  "name": "gmax-one-blow-full-damage",
+  "old": "                && ![\"gmaxoneblow\", \"gmaxrapidflow\"].contains(&data.id.as_str())\n",
+  "new": ""
+ },
+ {
+  "name": "max-struggle-ate",
+  "old": "            self.move_struggle_ate = matches!(",
+  "new": "            self.move_struggle_ate = false && matches!("
+ },
+ {
+  "name": "gmax-binding-baton-pass",
+  "old": "    new.traps.set_bind_gmax(old.traps.bind_gmax());",
+  "new": ""
+ },
+ {
+  "name": "gmax-steelsurge-sets",
+  "old": "                self.add_hazard(1 - side, Hazard::GmaxSteelsurge);",
+  "new": "                self.add_hazard(1 - side, Hazard::StealthRock);"
+ },
+ {
+  "name": "gmax-steelsurge-steel",
+  "old": "                    Type::Steel\n                };",
+  "new": "                    Type::Rock\n                };"
+ },
+ {
+  "name": "gmax-steelsurge-boots",
+  "old": "            Hazard::StealthRock | Hazard::GmaxSteelsurge if !boots => {",
+  "new": "            Hazard::StealthRock | Hazard::GmaxSteelsurge => {"
+ },
+ {
+  "name": "gmax-side-four-turns",
+  "old": "                    self.sides[1 - side].gmax_side[kind] = 4;",
+  "new": "                    self.sides[1 - side].gmax_side[kind] = 5;"
+ },
+ {
+  "name": "gmax-side-fails-while-up",
+  "old": "                if self.sides[1 - side].gmax_side[kind] == 0 {",
+  "new": "                if true {"
+ },
+ {
+  "name": "gmax-side-counts-down",
+  "old": "                    let turns = &mut self.sides[h.side].gmax_side[usize::from(kind)];\n                    *turns = turns.saturating_sub(1);\n                    *turns > 0",
+  "new": "                    let turns = &mut self.sides[h.side].gmax_side[usize::from(kind)];\n                    *turns = turns.saturating_sub(2);\n                    *turns > 0"
+ },
+ {
+  "name": "gmax-side-spares-its-type",
+  "old": "                    if !self.types(s, p).contains(&spared) {",
+  "new": "                    if true {"
+ },
+ {
+  "name": "gmax-side-base-max-hp",
+  "old": "                        let max_hp = u32::from(self.base_max_hp(s, p));\n                        self.deal_damage(s, p, (max_hp / 6).max(1));",
+  "new": "                        let max_hp = u32::from(self.mon(s, p).max_hp());\n                        self.deal_damage(s, p, (max_hp / 6).max(1));"
+ },
+ {
+  "name": "gmax-side-sixth",
+  "old": "                        self.deal_damage(s, p, (max_hp / 6).max(1));",
+  "new": "                        self.deal_damage(s, p, (max_hp / 8).max(1));"
+ },
+ {
+  "name": "gmax-side-court-change",
+  "old": "                        std::mem::swap(&mut a.gmax_side, &mut b.gmax_side);",
+  "new": ""
+ },
+ {
+  "name": "gmax-chistrike-allies",
+  "old": "            \"gmaxchistrike\" => {\n                for t in self.live_actives(side) {",
+  "new": "            \"gmaxchistrike\" => {\n                for t in [source] {"
+ },
+ {
+  "name": "gmax-chistrike-three-layers",
+  "old": "                    } else if layers < 3 {",
+  "new": "                    } else if layers < 4 {"
+ },
+ {
+  "name": "gmax-chistrike-crit",
+  "old": "                + self.st(side, user).volatiles.chi_strike",
+  "new": ""
+ },
+ {
+  "name": "gmax-chistrike-crit-ties",
+  "old": "                + usize::from(volatiles.chi_strike > 0)\n",
+  "new": ""
+ },
+ {
+  "name": "gmax-chistrike-psych-up",
+  "old": "        self.st_mut(to.0, to.1).volatiles.chi_strike = theirs.volatiles.chi_strike;",
+  "new": ""
+ },
+ {
+  "name": "gmax-chistrike-transform",
+  "old": "        state.volatiles.chi_strike = them.volatiles.chi_strike;",
+  "new": ""
+ },
+ {
+  "name": "gmax-meltdown-torments",
+  "old": "                        self.st_mut(t.0, t.1).volatiles.torment_turns = 3;",
+  "new": "                        self.st_mut(t.0, t.1).volatiles.torment_turns = 4;"
+ },
+ {
+  "name": "gmax-meltdown-torment-ends",
+  "old": "                    if volatiles.torment_turns == 0 {\n                        volatiles.locks.set_torment(false);",
+  "new": "                    if false {\n                        volatiles.locks.set_torment(false);"
+ }
+]

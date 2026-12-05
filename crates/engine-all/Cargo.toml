@@ -1,0 +1,20 @@
+[package]
+name = "poke-lockstep"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "A Pokémon battle engine exact against Pokémon Showdown: every normal format, gens 1 to 9."
+
+[dependencies]
+poke-lockstep-api = { path = "../battle-api", version = "0.1.0" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[features]
+# Print the source location of every random draw, to line a battle up with Showdown's draws.
+trace-rng = []
+
+[dev-dependencies]
+poke-lockstep-oracle = { path = "../oracle" }

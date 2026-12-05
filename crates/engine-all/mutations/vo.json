@@ -1,0 +1,63 @@
+[
+ {
+  "name": "vo-psychup-remove",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        mine.volatiles.assorted.set_focus_energy(false);\n",
+  "new": ""
+ },
+ {
+  "name": "vo-choicelock",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    .set_choice_lock(Some(slot));\n                self.reconcile_volatile_order();\n",
+  "new": "                    .set_choice_lock(Some(slot));\n"
+ },
+ {
+  "name": "vo-residual-rank",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                sort_by_key_once(&mut handlers[first_volatile..], |h| {\n                    order.rank(residual_volatile_code(h.effect.effect))\n                });\n",
+  "new": "                let _ = (first_volatile, order);\n"
+ },
+ {
+  "name": "vo-add-before",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "        self.reconcile_volatile_order();\n        let added = self.add_volatile_now(target, id, source, effect);\n",
+  "new": "        let added = self.add_volatile_now(target, id, source, effect);\n"
+ },
+ {
+  "name": "vo-add-after",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "        let added = self.add_volatile_now(target, id, source, effect);\n        self.reconcile_volatile_order();\n",
+  "new": "        let added = self.add_volatile_now(target, id, source, effect);\n",
+  "note": "not reached yet: no action adds a volatile through addVolatile and then sets one with a lower code directly on the same Pokémon; kept so that new effects need not be checked against the code order"
+ },
+ {
+  "name": "vo-action-before",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "            self.reconcile_volatile_order();\n            if self.run_action(action) {\n",
+  "new": "            if self.run_action(action) {\n"
+ },
+ {
+  "name": "vo-batonpass",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    new.order = old.order;\n",
+  "new": ""
+ },
+ {
+  "name": "vo-trapper",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            mask |= 1u128 << TRAPPER;\n",
+  "new": ""
+ },
+ {
+  "name": "vo-new-order",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "            out[n] = new.trailing_zeros() as u8 + 1;\n            n += 1;\n            new &= new - 1;\n",
+  "new": "            let code = 63 - new.leading_zeros();\n            out[n] = code as u8 + 1;\n            n += 1;\n            new &= !(1 << code);\n"
+ },
+ {
+  "name": "vo-keep-order",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "        for code in self.codes().filter(|&c| present >> c & 1 != 0) {",
+  "new": "        for code in (0..64).filter(|&c| present >> c & 1 != 0 && self.codes().any(|l| l == c)) {"
+ }
+]

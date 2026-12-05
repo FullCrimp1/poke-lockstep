@@ -1,0 +1,60 @@
+Diggersby (M) @ Sitrus Berry  
+Ability: Cheek Pouch  
+Level: 50  
+EVs: 32 Atk / 32 SpD / 2 Spe  
+Careful Nature  
+- Earthquake  
+- Payback  
+- Stone Edge  
+- Thunder Punch  
+
+Alakazam (F) @ Life Orb  
+Ability: Magic Guard  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 SpD  
+Bold Nature  
+- Psychic  
+- Recover  
+- Calm Mind  
+- Thunder Wave  
+
+Whimsicott (M) @ Fairy Feather  
+Ability: Infiltrator  
+Level: 50  
+EVs: 2 HP / 32 Def / 32 SpA  
+Lax Nature  
+- Moonblast  
+- Worry Seed  
+- Giga Drain  
+- Sunny Day  
+
+Incineroar (M) @ Choice Scarf  
+Ability: Intimidate  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Relaxed Nature  
+- Darkest Lariat  
+- Overheat  
+- Leech Life  
+- Fire Punch  
+
+Scrafty (F) @ Roseli Berry  
+Ability: Moxie  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 Spe  
+Adamant Nature  
+- Knock Off  
+- Poison Jab  
+- Head Smash  
+- Torment  
+
+Palafin (F) @ Mystic Water  
+Ability: Zero to Hero  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Lax Nature  
+- Jet Punch  
+- Bounce  
+- Ice Punch  
+- Taunt  
+

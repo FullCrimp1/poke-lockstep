@@ -1,0 +1,148 @@
+[
+ {
+  "name": "terrain-1-5",
+  "old": "            let boost = if self.rules.generation <= 7 {\n                calc::MOD_1_5\n            } else {\n                5325\n            };",
+  "new": "            let boost = 5325;"
+ },
+ {
+  "name": "no-resort-gen7",
+  "old": "        if self.rules.generation >= 8\n            && self\n",
+  "new": "        if self\n"
+ },
+ {
+  "name": "mega-deferred",
+  "old": "            let deferred = with_mega && self.rules.generation == 7;",
+  "new": "            let deferred = false;"
+ },
+ {
+  "name": "mega-requeue",
+  "old": "        } else if action.kind == ActionKind::MegaEvo && generation == 7 {",
+  "new": "        } else if action.kind == ActionKind::MegaEvo && generation == 99 {"
+ },
+ {
+  "name": "moody-acc-eva",
+  "old": "        let stats = if self.rules.generation <= 7 { 7 } else { 5 };",
+  "new": "        let stats = 5;"
+ },
+ {
+  "name": "hw-any-switch",
+  "old": "        if mon.fainted()\n            || !gen7 && mon.hp >= mon.max_hp()",
+  "new": "        if mon.fainted()\n            || mon.hp >= mon.max_hp()"
+ },
+ {
+  "name": "hw-duration",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    ..=4 => 1,\n                    5..=7 => 2,\n                    _ => 0,",
+  "new": "                    ..=4 => 1,\n                    5..=7 => 0,\n                    _ => 0,"
+ },
+ {
+  "name": "kings-shield-2",
+  "old": "            drop[0] = if self.rules.generation <= 7 { -2 } else { -1 };",
+  "new": "            drop[0] = -1;"
+ },
+ {
+  "name": "defog-terrain",
+  "old": "                if self.rules.generation >= 8 {\n                    self.clear_terrain();\n                }",
+  "new": "                self.clear_terrain();"
+ },
+ {
+  "name": "disguise-no-damage",
+  "old": "        if self.rules.generation >= 8 {\n            let damage = (u32::from(self.base_max_hp(side, pokemon)) / 8).max(1);",
+  "new": "        if self.rules.generation >= 1 {\n            let damage = (u32::from(self.base_max_hp(side, pokemon)) / 8).max(1);"
+ },
+ {
+  "name": "intimidate-immunity",
+  "old": "            Ability::InnerFocus | Ability::Oblivious | Ability::OwnTempo | Ability::Scrappy\n                if self.rules.generation <= 7 => {}",
+  "new": "            Ability::InnerFocus | Ability::Oblivious | Ability::OwnTempo | Ability::Scrappy\n                if self.rules.generation <= 1 => {}"
+ },
+ {
+  "name": "rattled-gen7",
+  "old": "        if self.st(side, pokemon).ability == Ability::Rattled && self.rules.generation >= 8 {",
+  "new": "        if self.st(side, pokemon).ability == Ability::Rattled {"
+ },
+ {
+  "name": "figy-half",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "                    ..=6 => 8,\n                    7 => 2,\n                    _ => 3,",
+  "new": "                    ..=6 => 8,\n                    7 => 3,\n                    _ => 3,"
+ },
+ {
+  "name": "purify-fail",
+  "old": "                } else if self.rules.generation <= 7 {\n                    failed = true;\n                } else {\n                    not_fail = true;",
+  "new": "                } else {\n                    not_fail = true;"
+ },
+ {
+  "name": "quash-gen7",
+  "old": "                } else if self.rules.generation <= 7 {\n                    // Gen 7's (data/mods/gen7/moves.ts): moved just before the residual, as",
+  "new": "                } else if self.rules.generation <= 1 {\n                    // Gen 7's (data/mods/gen7/moves.ts): moved just before the residual, as"
+ },
+ {
+  "name": "suppress-own",
+  "old": "            && (breaker != pokemon_code(side, pokemon) || self.rules.generation <= 7)",
+  "new": "            && breaker != pokemon_code(side, pokemon)"
+ },
+ {
+  "name": "teleport-fails",
+  "old": "                        || self.rules.generation <= 7)",
+  "new": "                        || false)",
+  "note": "Gen 7's data already has no selfSwitch (and priority 0), so whether onTry fails or the move does nothing changes no state: only the -fail message."
+ },
+ {
+  "name": "curse-gen7",
+  "old": "                self.rules.generation >= 9\n                    && t.0 == side",
+  "new": "                t.0 == side"
+ },
+ {
+  "name": "heal-null",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                not_fail = !self.heal_by_move(s, p, amount, data) && !gen4;\n                did = Some(true);\n                // Gen 7's return null, not NOT_FAIL (data/mods/gen7/moves.ts): the hit fails.\n                if not_fail && self.rules.generation <= 7 {",
+  "new": "                not_fail = !self.heal_by_move(s, p, amount, data) && !gen4;\n                did = Some(true);\n                // Gen 7's return null, not NOT_FAIL (data/mods/gen7/moves.ts): the hit fails.\n                if not_fail && self.rules.generation <= 1 {"
+ },
+ {
+  "name": "rollout-contact-power",
+  "old": "            power <<= repeats.rollout_contact_hits();",
+  "new": "            power <<= repeats.rollout_hits();"
+ },
+ {
+  "name": "disguise-contact",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                        if self.rules.generation <= 7 || self.gen8_dlc1() {\n                            self.miss_rollout_contact();",
+  "new": "                        if false {\n                            self.miss_rollout_contact();"
+ },
+ {
+  "name": "no-rollout-storage",
+  "old": "            && repeats.rollout_contact_hits() < 5\n",
+  "new": "            && repeats.rollout_contact_hits() < 0\n"
+ },
+ {
+  "name": "storage-power-replaced",
+  "old": "                    base_power = u32::from(data.base_power).max(1) << contact_hits;",
+  "new": "                    base_power <<= contact_hits;"
+ },
+ {
+  "name": "own-soundproof",
+  "old": "        self.rules.generation <= 7\n            && self.breakable_ability(side, user) == Ability::Soundproof\n",
+  "new": "        self.rules.generation <= 0\n            && self.breakable_ability(side, user) == Ability::Soundproof\n"
+ },
+ {
+  "name": "heal-bell-own-soundproof",
+  "old": "                            let gen7_user = self.rules.generation <= 7 && !aromatherapy;",
+  "new": "                            let gen7_user = false;"
+ },
+ {
+  "name": "aura-not-breakable",
+  "old": "            let holds = if self.rules.generation <= 7 {\n",
+  "new": "            let holds = if self.rules.generation <= 0 {\n"
+ },
+ {
+  "name": "slow-start-used-category",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                        && if self.rules.generation <= 7 {\n                            data.move_id",
+  "new": "                        && if self.rules.generation <= 0 {\n                            data.move_id"
+ },
+ {
+  "name": "failed-heal-skips-hit-event",
+  "old": "                // Gen 7's (data/mods/gen7/moves.ts) return null, not NOT_FAIL: the hit fails.\n                if not_fail && self.rules.generation <= 7 {\n                    failed = true;\n",
+  "new": "                // Gen 7's (data/mods/gen7/moves.ts) return null, not NOT_FAIL: the hit fails.\n                if not_fail && self.rules.generation <= 7 {\n                    continue;\n"
+ }
+]

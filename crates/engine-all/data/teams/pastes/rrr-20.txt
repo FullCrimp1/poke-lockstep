@@ -1,0 +1,60 @@
+Milotic (F) @ Leftovers  
+Ability: Competitive  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Gentle Nature  
+- Scald  
+- Wrap  
+- Coil  
+- Dragon Pulse  
+
+Golurk @ Golurkite  
+Ability: Klutz  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Adamant Nature  
+- Earthquake  
+- Dynamic Punch  
+- Poltergeist  
+- Self-Destruct  
+
+Emboar (M) @ Emboarite  
+Ability: Blaze  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Spe  
+Lonely Nature  
+- Flare Blitz  
+- Rock Tomb  
+- Thrash  
+- Solar Blade  
+
+Goodra (M) @ Choice Scarf  
+Ability: Hydration  
+Level: 50  
+EVs: 2 HP / 32 SpA / 32 Spe  
+Rash Nature  
+- Acid Spray  
+- Water Pulse  
+- Muddy Water  
+- Thunder  
+
+Feraligatr (F) @ Feraligite  
+Ability: Torrent  
+Level: 50  
+EVs: 32 Atk / 2 SpD / 32 Spe  
+Hasty Nature  
+- Liquidation  
+- Breaking Swipe  
+- Body Slam  
+- Aqua Tail  
+
+Azumarill (M) @ Mystic Water  
+Ability: Huge Power  
+Level: 50  
+EVs: 32 Atk / 2 SpD / 32 Spe  
+Lonely Nature  
+- Liquidation  
+- Aqua Tail  
+- Alluring Voice  
+- Aqua Ring  
+

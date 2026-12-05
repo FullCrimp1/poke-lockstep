@@ -1,0 +1,297 @@
+[
+ {
+  "name": "g2-par-chance",
+  "old": "B::Paralysis if self.rules.generation == 2 => self.rng.chance(63, 256),",
+  "new": "B::Paralysis if self.rules.generation == 2 => self.rng.chance(64, 256),"
+ },
+ {
+  "name": "g2-sleep-length",
+  "old": "Status::Sleep if self.rules.generation == 2 => (self.rng.random_range(2, 8) as u8, 0),",
+  "new": "Status::Sleep if self.rules.generation == 2 => (self.rng.random_range(2, 7) as u8, 0),"
+ },
+ {
+  "name": "g2-stall-counter",
+  "old": "let counter = 127u32 >> (power - 1).min(31);",
+  "new": "let counter = 128u32 >> (power - 1).min(31);"
+ },
+ {
+  "name": "g2-stall-floor-zero",
+  "old": ".chance(if counter == 0 { 127 } else { counter }, 255);",
+  "new": ".chance(counter.max(1), 255);",
+  "note": "seven Protects in a row (the counter's floor at 0) are not in the scenarios"
+ },
+ {
+  "name": "g2-residualdmg-counter",
+  "old": "        if poisoned && self.st(side, user).volatiles.gen1_residual > 0 {\n            let v = &mut self.st_mut(side, user).volatiles;\n            v.gen1_residual = v.gen1_residual.saturating_add(1);\n        }\n        match status {",
+  "new": "        match status {"
+ },
+ {
+  "name": "g2-residual-damage-share",
+  "old": "(max_hp / 16 * u32::from(residual - 1)).max(1)",
+  "new": "(max_hp / 8 * u32::from(residual - 1)).max(1)"
+ },
+ {
+  "name": "g2-after-move-self-aborted",
+  "old": "            if self.rules.generation == 2 {\n                self.gen2_after_move_self(side, user);\n            }\n            return false;",
+  "new": "            return false;"
+ },
+ {
+  "name": "g2-after-move-self-foe-down",
+  "old": "&& self.sides[1 - side].active[0].is_some_and(|p| self.mon(1 - side, p).hp > 0)",
+  "new": ""
+ },
+ {
+  "name": "g2-after-switch-in-self",
+  "old": "                    self.gen2_after_switch_in_self(side, incoming);\n",
+  "new": ""
+ },
+ {
+  "name": "g2-no-residual-status",
+  "old": "_ if self.rules.generation <= 2 => None,",
+  "new": "_ if self.rules.generation <= 1 => None,"
+ },
+ {
+  "name": "g2-freeze-thaw-chance",
+  "old": "if self.rng.chance(25, 256) {",
+  "new": "if self.rng.chance(26, 256) {",
+  "note": "25 against 26 out of 256 differs on one roll in 256: too rare for the scenarios' runs"
+ },
+ {
+  "name": "g2-freeze-no-roll-before-move",
+  "old": "B::Freeze if self.rules.generation == 2 => !data.flags.has(\"defrost\"),",
+  "new": ""
+ },
+ {
+  "name": "g2-defrost-after-move",
+  "old": "            if self.rules.generation == 2\n                && data.flags.has(\"defrost\")\n                && self.mon(side, user).status == Status::Freeze\n            {\n                self.clear_status(side, user);\n            }",
+  "new": ""
+ },
+ {
+  "name": "g2-burn-secondary-thaws",
+  "old": "                    if self.rules.generation == 2\n                        && matches!(&data.effects.secondaries[..], [one]\n                            if one.status.as_deref() == Some(\"brn\")) =>",
+  "new": "                    if self.rules.generation == 2 && false =>"
+ },
+ {
+  "name": "g2-confusion-self-hit-plus-two",
+  "old": "let damage = ((level * 2 / 5 + 2) * 40 * attack / defense / 50).clamp(1, 997) + 2;",
+  "new": "let damage = ((level * 2 / 5 + 2) * 40 * attack / defense / 50).clamp(1, 997);"
+ },
+ {
+  "name": "g2-berserk-gene-256",
+  "old": "            let time = if self.rules.generation == 2 && effect == \"berserkgene\" {\n                256",
+  "new": "            let time = if self.rules.generation == 2 && effect == \"berserkgene\" {\n                5"
+ },
+ {
+  "name": "g2-kings-rock-chance",
+  "old": "        chance: Some(12),\n",
+  "new": "        chance: Some(10),\n"
+ },
+ {
+  "name": "g2-tri-attack-roll",
+  "old": "[Status::Paralysis, Status::Freeze, Status::Burn][self.rng.sample(3)]",
+  "new": "[Status::Burn, Status::Freeze, Status::Paralysis][self.rng.sample(3)]"
+ },
+ {
+  "name": "g2-hidden-power-power",
+  "old": "return ((5 * high + spc % 4) / 2 + 31) as u8;",
+  "new": "return ((5 * high + spc % 4) / 2 + 30) as u8;"
+ },
+ {
+  "name": "g2-stick-sets-three",
+  "old": "ItemEffect::Stick if species == \"Farfetch\\u{2019}d\" => 3,",
+  "new": "ItemEffect::Stick if species == \"Farfetch\\u{2019}d\" => data.crit_ratio + focus + 2,"
+ },
+ {
+  "name": "g2-dragon-fang-nothing",
+  "old": "            ItemEffect::TypeBoost(Type::Dragon)\n                if self\n                    .mon(side, user)\n                    .item()\n                    .is_some_and(|id| self.dex().item(id).id == \"dragonfang\") =>\n            {\n                None\n            }\n",
+  "new": ""
+ },
+ {
+  "name": "g2-beat-up-base-defense",
+  "old": "            defense =\n                u32::from(dex.species(self.species_of(target.0, target.1)).base_stats[stat::DEF]);",
+  "new": ""
+ },
+ {
+  "name": "g2-weather-restart",
+  "old": "&& !(self.rules.generation == 2 && weather != Weather::Sand)",
+  "new": ""
+ },
+ {
+  "name": "g2-counter-double",
+  "old": "        2 * u32::from(damage)\n    }",
+  "new": "        u32::from(damage)\n    }"
+ },
+ {
+  "name": "g2-calling-moves-no-last-move",
+  "old": "            if gen2_no_last {\n                locks.clear_last_move();\n            }",
+  "new": ""
+ },
+ {
+  "name": "g2-mist-volatile",
+  "old": "            handlers.push(self.handler(target, 0, sub_order::CONDITION, TryBoost::Mist));",
+  "new": ""
+ },
+ {
+  "name": "g2-spikes-one-layer",
+  "old": "        if !new && self.rules.generation == 2 {\n            return false;\n        }",
+  "new": ""
+ },
+ {
+  "name": "g2-boost-999",
+  "old": "            if self.rules.generation == 2\n                && delta > 0\n                && i < 5\n                && self.gen2_get_stat(target, i + 1, false, true) == 999\n            {\n                continue;\n            }",
+  "new": ""
+ },
+ {
+  "name": "g2-belly-drum-low-hp",
+  "old": "            raise[0] = 2;\n            self.boost_by((s, p), &raise, None, BoostCause::Other);\n            return;",
+  "new": "            return;"
+ },
+ {
+  "name": "g2-rest-asleep",
+  "old": "&& (mon.status == Status::Sleep && self.rules.generation != 2",
+  "new": "&& (mon.status == Status::Sleep"
+ },
+ {
+  "name": "g2-accuracy-after-tryhit",
+  "old": "            if self.rules.generation <= 4 && !gen3_spread && !gen2 {",
+  "new": "            if self.rules.generation <= 4 && !gen3_spread {"
+ },
+ {
+  "name": "g2-sub-status-pass",
+  "old": "                sub_blocked[i] = effects.status.is_some()\n                    || effects.boosts.is_some() && data.id != \"swagger\"\n                    || effects.volatile_status.as_deref() == Some(\"confusion\")\n                        && data.id != \"swagger\"\n                    || SUB_BLOCKED.contains(&data.id.as_str());",
+  "new": "                sub_blocked[i] = true;"
+ },
+ {
+  "name": "g2-sub-drain-miss",
+  "old": "            if gen2 && effects.drain.is_some() {\n                sub_blocked[i] = true;\n                continue;\n            }",
+  "new": ""
+ },
+ {
+  "name": "g2-sub-recoil-one",
+  "old": "self.deal_recoil(side, user, 1);",
+  "new": "self.deal_recoil(side, user, 2);"
+ },
+ {
+  "name": "g2-sub-stalling",
+  "old": "if gen2 && sub > 0 && t == (side, user) && data.script == Script::Protect {",
+  "new": "if false {"
+ },
+ {
+  "name": "g2-no-update-after-hit",
+  "old": "if !gen3_no_damage && gen3_last_update && self.rules.generation != 2 {",
+  "new": "if !gen3_no_damage && gen3_last_update {"
+ },
+ {
+  "name": "g2-heal-rounded",
+  "old": "let amount = if (3..=4).contains(&self.rules.generation) {",
+  "new": "let amount = if self.rules.generation <= 4 {"
+ },
+ {
+  "name": "g2-sandstorm-eighth",
+  "old": "let share = if self.rules.generation == 2 { 8 } else { 16 };",
+  "new": "let share = 16;"
+ },
+ {
+  "name": "g2-future-sight-no-crit",
+  "old": "|| !no_variance && !self.move_no_crit && {",
+  "new": "|| !no_variance && {"
+ },
+ {
+  "name": "g2-bright-powder-future",
+  "old": "                accuracy -= 20.0;\n",
+  "new": "                accuracy *= 0.9;\n"
+ },
+ {
+  "name": "g2-sun-heal-all",
+  "old": "2732 if self.rules.generation == 2 => max_hp,",
+  "new": "2732 if self.rules.generation == 2 => max_hp * 2 / 3,"
+ },
+ {
+  "name": "g2-encore-last-move-encore",
+  "old": "                let last = if self.rules.generation == 2 {\n                    locks.last_move_encore()",
+  "new": "                let last = if false {\n                    locks.last_move_encore()"
+ },
+ {
+  "name": "g2-lock-on-fails",
+  "old": "Script::LockOn => v.foresight || v.assorted.lock_on().0 > 0,",
+  "new": "Script::LockOn => false,"
+ },
+ {
+  "name": "g2-lock-on-no-restart",
+  "old": "if !(gen2 && assorted.lock_on().0 > 0) {",
+  "new": "if true {"
+ },
+ {
+  "name": "g2-conversion-2-last-move",
+  "old": "let attack = if let Some(last) = gen2_last {",
+  "new": "let attack = if let Some(last) = None::<Option<Type>> {"
+ },
+ {
+  "name": "g2-mirror-move-foe-last",
+  "old": "                let (code, called) = match gen2_mirror {\n                    Some(id) => (1, Some(id)),\n                    None => (code, called),\n                };",
+  "new": ""
+ },
+ {
+  "name": "g2-focus-band-chance",
+  "old": "                    let (n, d) = if self.rules.generation == 2 {\n                        (30, 256)",
+  "new": "                    let (n, d) = if self.rules.generation == 2 {\n                        (1, 10)"
+ },
+ {
+  "name": "g2-berry-juice-residual",
+  "old": "|| self.rules.generation == 2 && held == ItemEffect::BerryJuice)",
+  "new": ")"
+ },
+ {
+  "name": "g2-speed-get-stat",
+  "old": "            if self.slot_of(side, pokemon).is_some() {\n                return self.gen2_get_stat((side, pokemon), stat::SPE, false, false);\n            }",
+  "new": "",
+  "note": "the later formula differs only in rounding at some stages (66/100 against 2/3): a speed tie it makes or breaks is too rare for the scenarios (the sweeps met one)"
+ },
+ {
+  "name": "g2-pursuit-run-move",
+  "old": "let gen4 = (3..=4).contains(&self.rules.generation);",
+  "new": "let gen4 = self.rules.generation <= 4;"
+ },
+ {
+  "name": "g2-faint-cancels-moves",
+  "old": "                    if gen2 {\n                        self.queue.cancel_move(s as u8, p);\n                    } else {",
+  "new": "                    if false {\n                        self.queue.cancel_move(s as u8, p);\n                    } else {",
+  "note": "in singles only a Spikes faint during the switches with the foe switching after it tells moves-only from all actions; not in the scenarios"
+ },
+ {
+  "name": "g2-bide-duration",
+  "old": "let duration = (self.rules.generation == 2).then(|| self.rng.random_range(3, 5));",
+  "new": "let duration = None::<u32>;"
+ },
+ {
+  "name": "g2-psywave",
+  "old": "return 100 * self.rng.random_range(1, level + level / 2);",
+  "new": "return 100 * self.rng.random_range(1, level + level / 2 + 1);"
+ },
+ {
+  "name": "g2-baton-pass-foresight",
+  "old": "        new.foresight = old.foresight;\n",
+  "new": ""
+ },
+ {
+  "name": "g2-dragged-in-no-switch-in-self",
+  "old": "            if generation <= 2 && !self.sides[side].fainted_this_turn && !drag {",
+  "new": "            if generation <= 2 && !self.sides[side].fainted_this_turn {",
+  "note": "Roar and Whirlwind came later: no dragging in the scenarios yet"
+ },
+ {
+  "name": "g2-dragon-scale",
+  "old": "                                && i.handlers.iter().any(|h| h == \"onModifyDamage\") =>",
+  "new": "                                && false =>"
+ },
+ {
+  "name": "g2-gotattacked",
+  "old": "                        self.sides[t.0].slots[slot].gen2_attacked = (\n                            pokemon_code(side, user),\n                            id,\n                            damage.min(u32::from(u16::MAX)) as u16,\n                        );",
+  "new": ""
+ },
+ {
+  "name": "g2-crash-eighth",
+  "old": "let crash = (damage / 8).max(1);",
+  "new": "let crash = (damage / 2).max(1);"
+ }
+]

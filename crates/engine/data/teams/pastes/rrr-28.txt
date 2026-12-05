@@ -1,0 +1,60 @@
+Qwilfish (F) @ Poison Barb  
+Ability: Intimidate  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Adamant Nature  
+- Barb Barrage  
+- Poison Jab  
+- Thunder Wave  
+- Self-Destruct  
+
+Watchog (F) @ Leftovers  
+Ability: Keen Eye  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Lonely Nature  
+- Super Fang  
+- Giga Impact  
+- Baton Pass  
+- Thunder Punch  
+
+Metagross @ Metagrossite  
+Ability: Clear Body  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Relaxed Nature  
+- Meteor Mash  
+- Sandstorm  
+- Ice Punch  
+- Bullet Punch  
+
+Meganium (F) @ Meganiumite  
+Ability: Overgrow  
+Level: 50  
+EVs: 2 Atk / 32 SpA / 32 SpD  
+Sassy Nature  
+- Leaf Storm  
+- Ingrain  
+- Counter  
+- Dragon Tail  
+
+Delphox (M) @ Air Balloon  
+Ability: Magician  
+Level: 50  
+EVs: 2 HP / 32 Def / 32 SpA  
+Lax Nature  
+- Mystical Fire  
+- Burning Jealousy  
+- Shadow Ball  
+- Scorching Sands  
+
+Rampardos (F) @ Lum Berry  
+Ability: Sheer Force  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Lonely Nature  
+- Rock Slide  
+- Head Smash  
+- Outrage  
+- Stone Edge  
+

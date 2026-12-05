@@ -1,0 +1,7 @@
+[
+ {
+  "name": "mega-by-required-move",
+  "old": "        let mega = move_mega\n            .as_ref()\n",
+  "new": "        let mega = None::<&String>\n"
+ }
+]

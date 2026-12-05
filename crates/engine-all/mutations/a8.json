@@ -1,0 +1,320 @@
+[
+ {
+  "name": "regenerator",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                mon.hp = (mon.hp + max_hp / 3).min(max_hp);",
+  "new": "                let _ = max_hp;"
+ },
+ {
+  "name": "regenerator-past-heal-block",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            Ability::Regenerator if self.mon(side, pokemon).hp > 0 => {\n                let mon = self.mon_mut(side, pokemon);\n                let max_hp = mon.max_hp();\n                mon.hp = (mon.hp + max_hp / 3).min(max_hp);\n            }",
+  "new": "            Ability::Regenerator if self.mon(side, pokemon).hp > 0 => {\n                let third = u32::from(self.mon(side, pokemon).max_hp()) / 3;\n                self.heal(side, pokemon, third);\n            }"
+ },
+ {
+  "name": "natural-cure",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            Ability::NaturalCure if self.mon(side, pokemon).hp > 0 => {\n                self.clear_status(side, pokemon);\n            }",
+  "new": "            Ability::NaturalCure if self.mon(side, pokemon).hp > 0 => {}"
+ },
+ {
+  "name": "switch-out-suppressed",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        match self.ability(side, pokemon) {\n            // (Not at 0 HP",
+  "new": "        match self.st(side, pokemon).ability {\n            // (Not at 0 HP"
+ },
+ {
+  "name": "early-bird",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "let ticks = 1 + u8::from(self.has_ability(side, user, Ability::EarlyBird));",
+  "new": "let ticks = 1;"
+ },
+ {
+  "name": "shed-skin",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                        && self.rng.chance(33, 100)\n",
+  "new": "                        && self.rng.chance(0, 100)\n"
+ },
+ {
+  "name": "shed-skin-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "Ability::ShedSkin => Some((5, 3, ResidualEffect::ShedSkin)),",
+  "new": "Ability::ShedSkin => Some((11, 3, ResidualEffect::ShedSkin)),"
+ },
+ {
+  "name": "hydration",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                        && self.weather() == Weather::Rain\n",
+  "new": "                        && self.weather() == Weather::Sun\n"
+ },
+ {
+  "name": "healer-chance",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                                && if self.champions() {\n                                    self.rng.chance(1, 2)",
+  "new": "                                && if self.champions() {\n                                    self.rng.chance(3, 10)"
+ },
+ {
+  "name": "healer-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "Ability::Healer => Some((5, 3, ResidualEffect::Healer)),",
+  "new": "Ability::Healer => Some((11, 3, ResidualEffect::Healer)),"
+ },
+ {
+  "name": "rain-dish",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                (Weather::Rain, Ability::RainDish)\n                | (Weather::Snow | Weather::Hail, Ability::IceBody) => {",
+  "new": "                (Weather::Sun, Ability::RainDish)\n                | (Weather::Snow | Weather::Hail, Ability::IceBody) => {"
+ },
+ {
+  "name": "ice-body",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                (Weather::Rain, Ability::RainDish)\n                | (Weather::Snow | Weather::Hail, Ability::IceBody) => {",
+  "new": "                (Weather::Rain, Ability::RainDish)\n                | (Weather::Sand | Weather::Hail, Ability::IceBody) => {"
+ },
+ {
+  "name": "poison-heal",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                        self.heal(side, pokemon, (max_hp / 8).max(1));\n                        return None;",
+  "new": "                        self.heal(side, pokemon, (max_hp / 8).max(1));\n                        return Some(damage);"
+ },
+ {
+  "name": "poison-heal-heal-block",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                        self.heal(side, pokemon, (max_hp / 8).max(1));\n                        return None;",
+  "new": "                        if !self.heal(side, pokemon, (max_hp / 8).max(1)) {\n                            return Some(damage);\n                        }\n                        return None;"
+ },
+ {
+  "name": "poison-heal-suppressed",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                    if effect == DamageEffect::Poison\n                        && self.ability(side, pokemon) == Ability::PoisonHeal",
+  "new": "                    if effect == DamageEffect::Poison"
+ },
+ {
+  "name": "liquid-ooze",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                if self.deal_damage(side, pokemon, amount) > 0 {\n                    self.instafaint(side, pokemon);\n                }\n                return false;",
+  "new": "                return false;"
+ },
+ {
+  "name": "liquid-ooze-before-big-root",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                if self.deal_damage(side, pokemon, amount) > 0 {",
+  "new": "                if self.deal_damage(side, pokemon, self.big_root(side, pokemon, amount)) > 0 {"
+ },
+ {
+  "name": "liquid-ooze-heal-block-order",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "            handlers.push(self.handler(source, 0, sub_order::ABILITY, true));\n        }\n        self.sort_handlers(&mut handlers);",
+  "new": "            handlers.push(self.handler(source, 0, sub_order::ABILITY, true));\n        }\n        handlers.reverse();"
+ },
+ {
+  "name": "liquid-ooze-suppressed",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "            if self.ability(source.0, source.1) == Ability::LiquidOoze && !dream_eater {\n                // Gens 4-6 (data/mods/gen4 and gen6/abilities.ts) with `instafaint`.\n                if self.deal_damage(side, pokemon, amount) > 0 {",
+  "new": "            if true && !dream_eater {\n                // Gens 4-6 (data/mods/gen4 and gen6/abilities.ts) with `instafaint`.\n                if self.deal_damage(side, pokemon, amount) > 0 {"
+ },
+ {
+  "name": "liquid-ooze-leech-seed",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "self.heal_from((s, seeder), dealt, (side, pokemon));",
+  "new": "self.heal(s, seeder, self.big_root(s, seeder, dealt));"
+ },
+ {
+  "name": "liquid-ooze-drain",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                self.heal_from((side, user), amount, (s, p));",
+  "new": "                self.heal(side, user, self.big_root(side, user, amount));"
+ },
+ {
+  "name": "liquid-ooze-substitute",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "self.heal_from((side, user), (hundredths * n).div_ceil(100 * d), t);",
+  "new": "self.heal(side, user, self.big_root(side, user, (hundredths * n).div_ceil(100 * d)));"
+ },
+ {
+  "name": "liquid-ooze-strength-sap",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                let healed = self.heal_from_by(\n                    (side, user),\n                    attack,\n                    (s, p),\n                    data.is_z || self.move_z_status,\n                );",
+  "new": "                let healed = self.heal(side, user, self.big_root(side, user, attack));"
+ },
+ {
+  "name": "klutz",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "                state.ability == Ability::Klutz\n                    && self.ability_in(side, slot, pokemon) == Ability::Klutz\n",
+  "new": "                false\n"
+ },
+ {
+  "name": "klutz-fling",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                let ignored = if self.rules.generation <= 4 {\n                    self.field.magic_room > 0 || self.st(side, user).volatiles.embargo > 0\n                } else {\n                    self.ignoring_item(side, user) || self.has_ability(side, user, Ability::Klutz)",
+  "new": "                let ignored = if self.rules.generation <= 4 {\n                    self.field.magic_room > 0 || self.st(side, user).volatiles.embargo > 0\n                } else {\n                    self.field.magic_room > 0"
+ },
+ {
+  "name": "klutz-eat",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "    pub(super) fn berry_eaten(&mut self, side: usize, pokemon: u8, berry: Berry) {\n        if self.ignoring_item(side, pokemon) {",
+  "new": "    pub(super) fn berry_eaten(&mut self, side: usize, pokemon: u8, berry: Berry) {\n        if self.field.magic_room > 0 {"
+ },
+ {
+  "name": "curious-medicine",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                        self.st_mut(ally.0, ally.1).boosts = [0; 7];\n",
+  "new": ""
+ },
+ {
+  "name": "curious-medicine-foes",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            Ability::CuriousMedicine => {\n                for ally in self.live_actives(side) {",
+  "new": "            Ability::CuriousMedicine => {\n                for ally in self.live_actives(1 - side) {"
+ },
+ {
+  "name": "harvest",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                            self.give_item(s, p, berry);\n                            self.mon_mut(s, p).set_last_item(None);\n",
+  "new": "                            let _ = berry;\n"
+ },
+ {
+  "name": "harvest-sun",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                        && (self.weather().base() == Weather::Sun || self.rng.chance(1, 2))",
+  "new": "                        && self.rng.chance(1, 2)"
+ },
+ {
+  "name": "harvest-forgets-berry",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                            self.give_item(s, p, berry);\n                            self.mon_mut(s, p).set_last_item(None);\n",
+  "new": "                            self.give_item(s, p, berry);\n"
+ },
+ {
+  "name": "cheek-pouch",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "                self.heal(side, pokemon, third.max(1));",
+  "new": "                let _ = third;"
+ },
+ {
+  "name": "cud-chew",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            Ability::CudChew if effect != EatEffect::Stolen => {",
+  "new": "            Ability::CudChew if false => {"
+ },
+ {
+  "name": "cud-chew-stolen",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            Ability::CudChew if effect != EatEffect::Stolen => {",
+  "new": "            Ability::CudChew => {"
+ },
+ {
+  "name": "cud-chew-residual-counter",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        let counter = if self.queue.peek().is_none() { 1 } else { 2 };",
+  "new": "        let counter = 2;"
+ },
+ {
+  "name": "cud-chew-fling",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    && self.has_ability(side, user, Ability::CudChew)\n",
+  "new": "                    && false\n"
+ },
+ {
+  "name": "ripen-heal",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        let ripen = if self.has_ability(side, pokemon, Ability::Ripen) {\n            2\n        } else {\n            1\n        };",
+  "new": "        let ripen = 1;"
+ },
+ {
+  "name": "ripen-weaken",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                        self.st_mut(target.0, target.1).ability_state = 0;\n                        calc::MOD_0_5",
+  "new": "                        self.st_mut(target.0, target.1).ability_state = 0;\n                        calc::MOD_1"
+ },
+ {
+  "name": "ripen-eat",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "                self.st_mut(side, pokemon).ability_state = u8::from(weaken);",
+  "new": "                self.st_mut(side, pokemon).ability_state = 0 * u8::from(weaken);"
+ },
+ {
+  "name": "pickup",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                            self.mon_mut(ts, tp).set_last_item(None);\n                            self.give_item(s, p, item);",
+  "new": "                            self.mon_mut(ts, tp).set_last_item(None);\n                            let _ = item;"
+ },
+ {
+  "name": "pickup-this-turn",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                                    && self.sides[side].slots[slot].used_item)",
+  "new": "                                    )"
+ },
+ {
+  "name": "used-item-reset",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                    state.used_item = false;\n",
+  "new": ""
+ },
+ {
+  "name": "symbiosis",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        for holder in symbiosis {\n            self.symbiosis(holder, (side, pokemon));\n        }",
+  "new": "        let _ = symbiosis;"
+ },
+ {
+  "name": "symbiosis-switch-flag",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        if self.ability(holder.0, holder.1) != Ability::Symbiosis\n            || self.mon(receiver.0, receiver.1).switch_flag() ",
+  "new": "        if self.ability(holder.0, holder.1) != Ability::Symbiosis\n             "
+ },
+ {
+  "name": "symbiosis-air-balloon",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            self.mon_mut(side, pokemon).set_item(None);\n            self.after_use_item(side, pokemon);",
+  "new": "            self.mon_mut(side, pokemon).set_item(None);\n            self.unburden_on_item_gone(side, pokemon);"
+ },
+ {
+  "name": "receiver",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                self.set_ability_event(ally, ability);",
+  "new": "                let _ = ally;"
+ },
+ {
+  "name": "receiver-start",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                self.set_ability_event(ally, ability);",
+  "new": "                self.st_mut(ally.0, ally.1).ability = ability;"
+ },
+ {
+  "name": "uproar-hp",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                    && self.mon(s, p).hp > 0\n                    && self.sides[s].slots[slot].volatiles.rampage.uproar() > 0",
+  "new": "                    && !self.mon(s, p).fainted()\n                    && self.sides[s].slots[slot].volatiles.rampage.uproar() > 0"
+ },
+ {
+  "name": "disable-try-hit",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if locks.last_move().is_none_or(|slot| {\n                slot == STRUGGLE",
+  "new": "            if false && locks.last_move().is_none_or(|slot| {\n                slot == STRUGGLE"
+ },
+ {
+  "name": "emergency-exit-smart-target",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    if smart && i + 1 < kept.len() {\n                        continue;\n                    }\n",
+  "new": ""
+ },
+ {
+  "name": "terrain-replaced",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                ResidualEffect::Terrain(terrain, turns) if terrain != self.field.terrain => {",
+  "new": "                ResidualEffect::Terrain(terrain, turns) if terrain != self.field.terrain && false => {"
+ },
+ {
+  "name": "protect-onhit-success",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                self.add_volatile((s, p), \"stall\", (side, user));\n                did = Some(true);\n",
+  "new": "                self.add_volatile((s, p), \"stall\", (side, user));\n"
+ },
+ {
+  "name": "unaware-stale-active-target",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            && (offensive || active == target)\n",
+  "new": "            && active == target\n"
+ }
+]

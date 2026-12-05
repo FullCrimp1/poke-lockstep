@@ -1,0 +1,60 @@
+Salamence (M) @ Salamencite  
+Ability: Intimidate  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Naughty Nature  
+- Double-Edge  
+- Earthquake  
+- Roost  
+- Draco Meteor  
+
+Cinderace (F) @ Charcoal  
+Ability: Blaze  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Naughty Nature  
+- Pyro Ball  
+- Fire Fang  
+- Will-O-Wisp  
+- Fire Punch  
+
+Conkeldurr (F) @ Life Orb  
+Ability: Iron Fist  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Adamant Nature  
+- Drain Punch  
+- Low Kick  
+- Rock Tomb  
+- Thunder Punch  
+
+Dedenne (M) @ Misty Seed  
+Ability: Pickup  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 Spe  
+Bold Nature  
+- Thunderbolt  
+- Parabolic Charge  
+- Misty Terrain  
+- Discharge  
+
+Squawkabilly (Squawkabilly-White) (F)  
+Ability: Sheer Force  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 Spe  
+Adamant Nature  
+- Brave Bird  
+- Endure  
+- Thief  
+- Double-Edge  
+
+Tsareena (F) @ Miracle Seed  
+Ability: Sweet Veil  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 SpD  
+Relaxed Nature  
+- Power Whip  
+- Mega Kick  
+- Taunt  
+- Trop Kick  
+

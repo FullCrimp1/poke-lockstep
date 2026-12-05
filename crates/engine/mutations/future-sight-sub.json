@@ -1,0 +1,7 @@
+[
+ {
+  "name": "future-sight-sub-after-secondary",
+  "old": "                kept.iter().copied().zip(shielded.iter().copied()).collect();",
+  "new": "                kept.iter().map(|&t| (t, false)).collect();"
+ }
+]

@@ -1,0 +1,8 @@
+[
+ {
+  "name": "switch-already-in",
+  "old": "                if self.slot_of(side, action.switch_to).is_none()\n                    || self.mon(side, action.switch_to).revived_in_place()\n                {\n                    self.switch_in(side, slot, action.switch_to, false, copy);\n                }",
+  "new": "                {\n                    self.switch_in(side, slot, action.switch_to, false, copy);\n                }",
+  "note": "not reached since Showdown 437926906 (the pin's update to it): possibleSwitches leaves out the targets of queued switches, so no replacement can bring in a Pokémon a queued switch names; switchIn's check stays, as in Showdown"
+ }
+]

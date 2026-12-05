@@ -1,0 +1,151 @@
+[
+ {
+  "name": "mega-two-per-side",
+  "file": "crates/battle-api/src/lib.rs",
+  "old": "!same_switch && !(mega_evolves(a) && mega_evolves(b))",
+  "new": "!same_switch",
+  "note": "Scenarios script legal choices only: caught by the engine unit test battle::tests::a_side_offers_one_mega_evolution_at_a_time and by --battles (Showdown rejects a second Mega Evolution).",
+  "spec": "i6.json",
+  "retired": "battle-api's one-Mega-a-side check (combine_slots, gimmick_of) is shared by both engines and guarded by sleek's copy, crates/engine/mutations/i6.json (re-anchored there); this copy was made when engine-all was copied from sleek and never placed in engine-all"
+ },
+ {
+  "name": "choices-fastpath-switch",
+  "file": "crates/battle-api/src/lib.rs",
+  "old": "if !matches!(a, SlotAction::Switch { .. }) && !mega_evolves(a) {",
+  "new": "if !mega_evolves(a) {",
+  "note": "caught only by the random battles (--battles)",
+  "spec": "o8.json",
+  "retired": "battle-api's choice fast path is shared by both engines and guarded by sleek's copy, crates/engine/mutations/o8.json (re-anchored there, gimmick_of); this copy never placed in engine-all"
+ },
+ {
+  "name": "choices-fastpath-mega",
+  "file": "crates/battle-api/src/lib.rs",
+  "old": "if !matches!(a, SlotAction::Switch { .. }) && !mega_evolves(a) {",
+  "new": "if !matches!(a, SlotAction::Switch { .. }) {",
+  "note": "caught only by the random battles (--battles)",
+  "spec": "o8.json",
+  "retired": "battle-api's choice fast path is shared by both engines and guarded by sleek's copy, crates/engine/mutations/o8.json (re-anchored there, gimmick_of); this copy never placed in engine-all"
+ },
+ {
+  "name": "ohko-hidden-immune",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "if !hiding && (attacker.level < defender.level || immune) {",
+  "new": "if attacker.level < defender.level || immune {",
+  "spec": "ohko-hidden.json",
+  "retired": "copied from sleek, never placed in engine-all: the same mutation is ohko-future-sight.json's ohko-hidden-checks, added with the engine-all port"
+ },
+ {
+  "name": "g3-run-switch-deferred-faints",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        let deferred = (2..=4).contains(&self.rules.generation);",
+  "new": "        let deferred = false;",
+  "note": "seen in the random battles (a tox Pokémon Spikes knocks out as the battle ends: gen3randombattle 300 battle 17), not in a scenario: a scenario's dumps after the battle's end are not compared",
+  "spec": "g3-0b.json",
+  "retired": "run_switch_gen4 is gone: since Showdown 437926906 gens 1-4 run hazards in switchIn's EntryHazard (no faints processed) and the base runSwitch (engine-all's pin move)"
+ },
+ {
+  "name": "g3-white-herb-speed-order",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        herbs.sort_unstable();",
+  "new": "        herbs.sort_unstable();\n        if herbs.len() > 1 && herbs[0].0 == herbs[1].0 {\n            self.tie_draw(2);\n        }",
+  "spec": "g3-0c.json",
+  "retired": "run_switch_gen4's White Herb order is gone: gens 1-4 use the base runSwitch's speedOrder since Showdown 437926906; i4's whiteherb-switch-in and g4-white-herb-switch-in cover the handler"
+ },
+ {
+  "name": "g4-suppressed-white-herb-switch-in",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                if self.held_item(s, p) == ItemEffect::WhiteHerb {\n                    self.white_herb_start(s, p);",
+  "new": "                if self.item(s, p) == ItemEffect::WhiteHerb {\n                    self.white_herb_start(s, p);",
+  "spec": "g4-0a-b.json",
+  "retired": "gen 4's White Herb no longer runs while suppressed: its onAnySwitchIn goes through fieldEvent's singleEvent since Showdown 437926906; the WhiteHerbOf path is gone"
+ },
+ {
+  "name": "dynamax-ends-at-switch-request",
+  "old": "                        self.end_dynamax(s, p);\n                        self.mon_mut(s, p).set_skip_switch_out_event(true);",
+  "new": "                        self.mon_mut(s, p).set_skip_switch_out_event(true);",
+  "file": null,
+  "spec": "g8-1.json",
+  "retired": "the switch request's BeforeSwitchOut and the switch's are one function since Showdown 437926906 (runPursuitActivation): dynamax-ends-switching-out covers both"
+ },
+ {
+  "name": "wimp-out-at-zero",
+  "old": "if with_hp && hp == 0 ||",
+  "new": "if hp == 0 ||",
+  "file": null,
+  "spec": "g9-14.json",
+  "retired": "the rule it tested is gone: since Showdown a7ce30c06 the EmergencyExit handler returns at 0 HP whoever calls it; a7's emergency-exit-crossing and pin-035c1a1's ee-needs-hp cover the new one"
+ },
+ {
+  "name": "noretreat-trapped",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                && self.st(side, user).volatiles.traps.trapped_by() != 0;",
+  "new": "                && false;",
+  "spec": "m15.json",
+  "retired": "No Retreat's onTry for a trapped user is gone since Showdown d12b9c1e9; pin-035c1a1.json's noretreat specs test the new trapped"
+ },
+ {
+  "name": "fs-protect-stays",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        one_turn.remove(OneTurn::PROTECT);\n",
+  "new": "\n",
+  "note": "equivalent: Future Sight has no protect flag, so Protect never blocks it, and the volatile ends with the turn",
+  "spec": "m17.json",
+  "retired": "Future Sight no longer ends Protect since Showdown 0ac140354; the line is gone"
+ },
+ {
+  "name": "fs-endure-stays",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        one_turn.remove(OneTurn::ENDURE);\n",
+  "new": "\n",
+  "spec": "m17.json",
+  "retired": "Future Sight no longer ends Endure since Showdown 0ac140354; pin-035c1a1.json's endure specs test the new rule"
+ },
+ {
+  "name": "resist-infiltrator",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    || data.flags.has(\"bypasssub\")\n                    || self.infiltrator == pokemon_code(side, user));",
+  "new": "                    || data.flags.has(\"bypasssub\"));",
+  "spec": "i3.json",
+  "retired": "the condition moved into Battle::bypasses_sub, shared by the three Substitute checks: pin-7aa073f.json's pin2-bypasses-sub-infiltrator"
+ },
+ {
+  "name": "resist-bypasssub",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    || data.flags.has(\"bypasssub\")\n                    || self.infiltrator",
+  "new": "                    || self.infiltrator",
+  "spec": "i3.json",
+  "retired": "the condition moved into Battle::bypasses_sub: pin-7aa073f.json's pin2-bypasses-sub-flag"
+ },
+ {
+  "name": "try-trap-immunity",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                if !ghost {\n                    for _ in 0..fired + ability_traps {",
+  "new": "                if false {\n                    for _ in 0..fired + ability_traps {",
+  "spec": "try-trap-immunity.json",
+  "retired": "the rule is gone: since Showdown fa76963dc tryTrap's runTrappingImmunity runs no Immunity event"
+ },
+ {
+  "name": "trap-ghost",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": ".immune_to_effect(\"trapped\", &self.types(side, pokemon))",
+  "new": ".immune_to_effect(\"trapped\", &[])",
+  "spec": "m15.json",
+  "retired": "the rule moved: Ghost's trapping immunity left the type chart at fa76963dc; pin2-trap-immune-ghost and pin2-trap-choice test Battle::trapping_immune"
+ },
+ {
+  "name": "trap-ghost2",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "            && !self\n                .dex()\n                .type_chart\n                .immune_to_effect(\"trapped\", &self.types(side, pokemon))\n",
+  "new": "",
+  "spec": "m15.json",
+  "retired": "the rule moved: Ghost's trapping immunity left the type chart at fa76963dc; pin2-trap-choice"
+ },
+ {
+  "name": "ability-traps-run-immunity",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                    for _ in 0..fired + ability_traps {",
+  "new": "                    for _ in 0..fired + 0 * ability_traps {",
+  "spec": "deep-fixes.json",
+  "retired": "the rule is gone: since Showdown fa76963dc tryTrap's runTrappingImmunity runs no Immunity event"
+ }
+]

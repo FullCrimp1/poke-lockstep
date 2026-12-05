@@ -1,0 +1,60 @@
+Hawlucha (M) @ Sitrus Berry  
+Ability: Mold Breaker  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Naughty Nature  
+- Flying Press  
+- Acrobatics  
+- Brave Bird  
+- Low Kick  
+
+Typhlosion (Typhlosion-Hisui) (F) @ Choice Scarf  
+Ability: Frisk  
+Level: 50  
+EVs: 2 HP / 32 SpA / 32 Spe  
+Rash Nature  
+- Infernal Parade  
+- Fire Spin  
+- Inferno  
+- Flamethrower  
+
+Grimmsnarl (M) @ Life Orb  
+Ability: Prankster  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Adamant Nature  
+- Spirit Break  
+- Superpower  
+- Fake Out  
+- Fire Punch  
+
+Lycanroc (Lycanroc-Midnight) (F) @ Hard Stone  
+Ability: Keen Eye  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Lonely Nature  
+- Rock Slide  
+- Stealth Rock  
+- Upper Hand  
+- Focus Punch  
+
+Rampardos (M) @ Zoom Lens  
+Ability: Mold Breaker  
+Level: 50  
+EVs: 32 Atk / 32 SpD / 2 Spe  
+Lonely Nature  
+- Rock Slide  
+- Head Smash  
+- Superpower  
+- Iron Tail  
+
+Greninja (F) @ Greninjite  
+Ability: Torrent  
+Level: 50  
+EVs: 32 HP / 2 Def / 32 SpA  
+Rash Nature  
+- Water Shuriken  
+- Sludge Wave  
+- Rain Dance  
+- Weather Ball  
+

@@ -1,0 +1,515 @@
+[
+ {
+  "name": "download-spa-wins-ties",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "if def > 0 && def >= spd {",
+  "new": "if def > 0 && def > spd {"
+ },
+ {
+  "name": "download-unmodified-stat",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "def += self.unmodified_stat(s, p, stat::DEF);\n                    spd += self.unmodified_stat(s, p, stat::SPD);",
+  "new": "def += self.stored_stat(s, p, stat::DEF);\n                    spd += self.stored_stat(s, p, stat::SPD);"
+ },
+ {
+  "name": "download-atk-without-spd",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "} else if spd > 0 {\n                    raise[0] = 1;",
+  "new": "} else if spd >= 0 {\n                    raise[0] = 1;"
+ },
+ {
+  "name": "download-no-switch-in",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "        | Ability::Download\n",
+  "new": ""
+ },
+ {
+  "name": "water-veil-set-status",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                        Ability::WaterBubble | Ability::ThermalExchange | Ability::WaterVeil,\n                    ) => true,",
+  "new": "                        Ability::WaterBubble | Ability::ThermalExchange,\n                    ) => true,"
+ },
+ {
+  "name": "water-veil-update",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                    Ability::WaterBubble | Ability::ThermalExchange | Ability::WaterVeil,\n                    Status::Burn,",
+  "new": "                    Ability::WaterBubble | Ability::ThermalExchange,\n                    Status::Burn,"
+ },
+ {
+  "name": "pastel-veil-own",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                    | (Status::Poison | Status::Toxic, Ability::PastelVeil)\n",
+  "new": "",
+  "note": "equivalent: the holder's own onAllySetStatus (alliesAndSelf) stops the same statuses"
+ },
+ {
+  "name": "pastel-veil-ally",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                    Ability::PastelVeil => matches!(status, Status::Poison | Status::Toxic),",
+  "new": "                    Ability::PastelVeil => false,"
+ },
+ {
+  "name": "pastel-veil-no-tie",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                Ability::SweetVeil | Ability::FlowerVeil | Ability::PastelVeil\n            ) {",
+  "new": "                Ability::SweetVeil | Ability::FlowerVeil\n            ) {"
+ },
+ {
+  "name": "pastel-veil-update",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                | (Ability::Immunity | Ability::PastelVeil, Status::Poison | Status::Toxic)",
+  "new": "                | (Ability::Immunity, Status::Poison | Status::Toxic)"
+ },
+ {
+  "name": "pastel-veil-start-self-only",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "    pub(super) fn pastel_veil_start(&mut self, side: usize) {\n        for (s, p) in self.live_actives(side) {",
+  "new": "    pub(super) fn pastel_veil_start(&mut self, side: usize) {\n        for (s, p) in self.live_actives(side).into_iter().take(0) {"
+ },
+ {
+  "name": "pastel-veil-any-switch-in",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                    Ability::PastelVeil => {\n                        handlers.push((0, rank, 7, (side, pokemon), SwitchIn::PastelVeil));",
+  "new": "                    Ability::PastelVeil if false => {\n                        handlers.push((0, rank, 7, (side, pokemon), SwitchIn::PastelVeil));"
+ },
+ {
+  "name": "comatose-no-status-block",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                SetStatus::Ability if self.ability(side, pokemon) == Ability::Comatose => true,",
+  "new": "                SetStatus::Ability if self.ability(side, pokemon) == Ability::Comatose => false,"
+ },
+ {
+  "name": "comatose-hex",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    || self.has_ability(target.0, target.1, Ability::Comatose) =>",
+  "new": "                    && self.has_ability(target.0, target.1, Ability::Comatose) =>"
+ },
+ {
+  "name": "comatose-sleep-talk",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                && !self.has_ability(side, user, Ability::Comatose)\n            {",
+  "new": "            {"
+ },
+ {
+  "name": "comatose-rest",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        || self.has_ability(side, user, Ability::Comatose)\n                        || mon.hp == mon.max_hp()",
+  "new": "                        || mon.hp == mon.max_hp()",
+  "note": "equivalent: Rest's sleep then meets Comatose's onSetStatus and fails before its heal, as Rest's onTry fails"
+ },
+ {
+  "name": "comatose-dream-eater",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "self.mon(s, p).status == Status::Sleep\n                    || self.has_ability(s, p, Ability::Comatose)",
+  "new": "self.mon(s, p).status == Status::Sleep\n                    "
+ },
+ {
+  "name": "comatose-bad-dreams",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                            if self.mon(fs, fp).status == Status::Sleep\n                                || self.has_ability(fs, fp, Ability::Comatose)",
+  "new": "                            if self.mon(fs, fp).status == Status::Sleep"
+ },
+ {
+  "name": "bad-dreams-fraction",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                                let damage = (u32::from(self.base_max_hp(fs, fp)) / 8).max(1);",
+  "new": "                                let damage = (u32::from(self.base_max_hp(fs, fp)) / 6).max(1);"
+ },
+ {
+  "name": "bad-dreams-order",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "Ability::BadDreams => Some((28, 2, ResidualEffect::BadDreams)),",
+  "new": "Ability::BadDreams => Some((5, 2, ResidualEffect::BadDreams)),"
+ },
+ {
+  "name": "bad-dreams-allies",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "for (fs, fp) in self.live_actives(1 - s) {",
+  "new": "for (fs, fp) in self.live_actives(s) {"
+ },
+ {
+  "name": "truant-no-loaf",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    } else if self.st(side, user).volatiles.truant {\n                        self.st_mut(side, user).volatiles.truant = false;\n                        true",
+  "new": "                    } else if self.st(side, user).volatiles.truant {\n                        self.st_mut(side, user).volatiles.truant = false;\n                        false"
+ },
+ {
+  "name": "truant-start-keeps",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            Ability::Truant => {\n                self.st_mut(side, pokemon).volatiles.truant = false;",
+  "new": "            Ability::Truant => {"
+ },
+ {
+  "name": "truant-start-moved",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                    && (self.st(side, pokemon).move_result != MoveResult::None\n                        || !self.will_move(side, pokemon))",
+  "new": "                    && !self.will_move(side, pokemon)"
+ },
+ {
+  "name": "truant-start-will-move",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                    && (self.st(side, pokemon).move_result != MoveResult::None\n                        || !self.will_move(side, pokemon))",
+  "new": "                    && self.st(side, pokemon).move_result != MoveResult::None"
+ },
+ {
+  "name": "truant-start-active-turns",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                if !self.newly_switched(side, pokemon)\n                    && (self.st(side, pokemon).move_result",
+  "new": "                if (self.st(side, pokemon).move_result"
+ },
+ {
+  "name": "truant-null-result",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            let result = if recharging || held_aloft {\n                MoveResult::Null",
+  "new": "            let result = if recharging || held_aloft {\n                MoveResult::None",
+  "note": "equivalent but for a Pokémon whose move came out null and that still has a move queued (a Dancer copying before its own move) being given Truant then: only Truant's onStart tells null from undefined, and a Pokémon that has moved has no move left"
+ },
+ {
+  "name": "truant-baton-pass",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    new.truant = old.truant;\n",
+  "new": ""
+ },
+ {
+  "name": "truant-entrainment",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                        || theirs == Ability::Truant",
+  "new": ""
+ },
+ {
+  "name": "truant-simple-beam",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    matches!(theirs, Ability::Simple | Ability::Truant)",
+  "new": "                    matches!(theirs, Ability::Simple)"
+ },
+ {
+  "name": "truant-worry-seed",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                !matches!(self.st(s, p).ability, Ability::Insomnia | Ability::Truant)",
+  "new": "                !matches!(self.st(s, p).ability, Ability::Insomnia )"
+ },
+ {
+  "name": "slow-start-counter",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            Ability::SlowStart => self.st_mut(side, pokemon).ability_state = 5,",
+  "new": "            Ability::SlowStart => self.st_mut(side, pokemon).ability_state = 4,"
+ },
+ {
+  "name": "slow-start-atk",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                        } =>\n                {\n                    StatModifier::Chain(calc::MOD_0_5)\n                }\n                Ability::OrichalcumPulse",
+  "new": "                        } =>\n                {\n                    StatModifier::Chain(calc::MOD_1)\n                }\n                Ability::OrichalcumPulse"
+ },
+ {
+  "name": "slow-start-spe",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                    ability == Ability::SlowStart && state.ability_state > 0,\n                    calc::MOD_0_5,",
+  "new": "                    ability == Ability::SlowStart && state.ability_state > 0,\n                    calc::MOD_1,"
+ },
+ {
+  "name": "slow-start-count-new",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "if self.ability(s, p) == Ability::SlowStart && !self.newly_switched(s, p) {",
+  "new": "if self.ability(s, p) == Ability::SlowStart {"
+ },
+ {
+  "name": "arena-trap-grounded",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "                Ability::ArenaTrap => self.grounded(side, pokemon),",
+  "new": "                Ability::ArenaTrap => true,"
+ },
+ {
+  "name": "magnet-pull-steel",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "                Ability::MagnetPull => self.types(side, pokemon).contains(&Type::Steel),",
+  "new": "                Ability::MagnetPull => true,"
+ },
+ {
+  "name": "trappers-tie",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                        Ability::ShadowTag | Ability::ArenaTrap => s != side,\n                        Ability::MagnetPull => s != side || gen3,",
+  "new": "                        Ability::ShadowTag => s != side,"
+ },
+ {
+  "name": "costar-no-copy",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                    self.copy_boosts_and_crit_volatiles((side, pokemon), ally);\n                }\n            }",
+  "new": "                }\n            }"
+ },
+ {
+  "name": "costar-priority",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "        | Ability::FlowerGift\n        | Ability::IceFace\n        | Ability::Costar => Some(-2),",
+  "new": "        | Ability::FlowerGift\n        | Ability::IceFace\n        => Some(-2),\n        Ability::Costar => Some(0),"
+ },
+ {
+  "name": "power-of-alchemy",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                        Ability::Receiver | Ability::PowerOfAlchemy\n                    )\n            })",
+  "new": "                        Ability::Receiver\n                    )\n            })"
+ },
+ {
+  "name": "ng-off",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            || self.sheet.neutralizing_gas && self.neutralized(side, pokemon, slot)",
+  "new": "            || false && self.neutralized(side, pokemon, slot)"
+ },
+ {
+  "name": "ng-ability-shield",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            && !self.ability_shielded(side, pokemon)\n            && !ability_flag(self.dex(), state.ability, \"cantsuppress\")",
+  "new": "            && !ability_flag(self.dex(), state.ability, \"cantsuppress\")"
+ },
+ {
+  "name": "ng-cantsuppress",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            && !self.ability_shielded(side, pokemon)\n            && !ability_flag(self.dex(), state.ability, \"cantsuppress\")",
+  "new": "            && !self.ability_shielded(side, pokemon)"
+ },
+ {
+  "name": "ng-ending",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                    && (state.transform.species.is_none() || state.transform.flag_cleared)\n                    && state.ability_state == 0",
+  "new": "                    && (state.transform.species.is_none() || state.transform.flag_cleared)\n                    "
+ },
+ {
+  "name": "ng-no-restart",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            self.ability_start_any_hp(s, p);\n            if self.st(s, p).ability == Ability::Gluttony {",
+  "new": "            if self.st(s, p).ability == Ability::Gluttony {"
+ },
+ {
+  "name": "ng-restart-twice",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            || self.st(side, pokemon).ability_state != 0\n        {\n            return;\n        }\n        self.st_mut(side, pokemon).ability_state = 1;",
+  "new": "        {\n            return;\n        }\n        self.st_mut(side, pokemon).ability_state = 1;"
+ },
+ {
+  "name": "ng-gastro-keeps-ending",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            if ability == Ability::NeutralizingGas {\n                state.ability_state = 1;\n            }",
+  "new": ""
+ },
+ {
+  "name": "ng-weather-end",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                if strong_weather_of(ability).is_some() {\n                    self.strong_weather_end(s, p, ability);\n                }",
+  "new": ""
+ },
+ {
+  "name": "ng-switch-in-priority",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "        Ability::NeutralizingGas => Some(2),",
+  "new": "        Ability::NeutralizingGas => Some(-3),",
+  "note": "equivalent: Neutralizing Gas suppresses from the moment its holder is active (`ending` starts unset), so its handler's place only moves its Illusion and strong-weather Ends among the other SwitchIn handlers, whose suppressed abilities do not act either way"
+ },
+ {
+  "name": "ng-unburden",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                        && mon.item().is_none()\n                        && self.ability(side, pokemon) != Ability::NoAbility,",
+  "new": "                        && mon.item().is_none()\n                        && !state.volatiles.gastro_acid,"
+ },
+ {
+  "name": "ng-illusion-switch-in",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        if self.ability(side, pokemon) != Ability::Illusion {\n            return;\n        }",
+  "new": "        if self.st(side, pokemon).ability != Ability::Illusion {\n            return;\n        }"
+ },
+ {
+  "name": "ng-start-suppressed",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        let state = *self.st(side, pokemon);\n        if self.ability(side, pokemon) == Ability::NoAbility {\n            return;\n        }",
+  "new": "        let state = *self.st(side, pokemon);\n        if state.volatiles.gastro_acid {\n            return;\n        }"
+ },
+ {
+  "name": "dancer-off",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if !external && did_something && data.flags.has(\"dance\") {",
+  "new": "        if false && !external && did_something && data.flags.has(\"dance\") {"
+ },
+ {
+  "name": "dancer-chain",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if !external && did_something && data.flags.has(\"dance\") {",
+  "new": "        if  did_something && data.flags.has(\"dance\") {"
+ },
+ {
+  "name": "dancer-speed-order",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        dancers.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)));",
+  "new": "        dancers.sort_by(|a, b| b.0.cmp(&a.0).then(b.1.cmp(&a.1)));"
+ },
+ {
+  "name": "dancer-target",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                Some(t) if t.0 != s && user.0 == s => t,",
+  "new": "                Some(t) if t.0 != s => t,"
+ },
+ {
+  "name": "dancer-pp",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        let locked =\n            external || volatiles.charging.two_turn() > 0",
+  "new": "        let locked =\n            volatiles.charging.two_turn() > 0",
+  "note": "equivalent: a copy runs in the CALLED move slot, which has no PP to spend whether or not it counts as locked"
+ },
+ {
+  "name": "dancer-last-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if !external {\n            let locks = &mut self.st_mut(side, user).volatiles.locks;",
+  "new": "        if true {\n            let locks = &mut self.st_mut(side, user).volatiles.locks;"
+ },
+ {
+  "name": "dancer-no-lock",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if no_lock && self.slot_of(side, user).is_some() {",
+  "new": "        if false && self.slot_of(side, user).is_some() {"
+ },
+ {
+  "name": "dancer-battle-last-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if !self.run_move_as(action, true) {\n                self.last_move = last_move_before;\n            }",
+  "new": "            self.run_move_as(action, true);"
+ },
+ {
+  "name": "dancer-choice-lock",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                } else if action.move_slot == CALLED {\n                    let called = self.st(side, user).called_move;",
+  "new": "                } else if action.move_slot == CALLED && false {\n                    let called = self.st(side, user).called_move;"
+ },
+ {
+  "name": "commander-pass",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "        if mon.fainted() || state.volatiles.commanding {",
+  "new": "        if mon.fainted() {"
+ },
+ {
+  "name": "commander-trapped",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "        if volatiles.commanding\n            || volatiles.commanded != 0\n            || self",
+  "new": "        if self"
+ },
+ {
+  "name": "commander-drag",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        volatiles.commanding\n            || volatiles.commanded != 0\n            || volatiles.dynamax > 0\n            || self\n                .sky_drops()",
+  "new": "        volatiles.dynamax > 0\n            || self\n                .sky_drops()"
+ },
+ {
+  "name": "commander-invulnerable",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if self.st(t.0, t.1).volatiles.commanding {\n            return data.id != \"helpinghand\";",
+  "new": "        if self.st(t.0, t.1).volatiles.commanding {\n            return false;"
+ },
+ {
+  "name": "commander-boosts",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                &[2, 2, 2, 2, 2, 0, 0],",
+  "new": "                &[2, 2, 2, 2, 0, 0, 0],"
+ },
+ {
+  "name": "commander-cancel",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            self.queue.cancel(side as u8, pokemon);\n            self.add_volatile((side, pokemon), \"commanding\", (side, pokemon));",
+  "new": "            self.add_volatile((side, pokemon), \"commanding\", (side, pokemon));"
+ },
+ {
+  "name": "commander-release",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            if self.st(side, pokemon).volatiles.commanding {\n                self.st_mut(side, pokemon).volatiles.commanding = false;",
+  "new": "            if self.st(side, pokemon).volatiles.commanding {\n                self.st_mut(side, pokemon).volatiles.commanding = true;"
+ },
+ {
+  "name": "commander-switch-in",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                    Ability::Commander => {\n                        handlers.push((-2, rank, 7, (side, pokemon), SwitchIn::Commander));",
+  "new": "                    Ability::Commander if false => {\n                        handlers.push((-2, rank, 7, (side, pokemon), SwitchIn::Commander));"
+ },
+ {
+  "name": "commander-update",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "            if self.ability(side, pokemon) == Ability::Commander {\n                self.commander_update(side, pokemon);\n            }",
+  "new": ""
+ },
+ {
+  "name": "order-up-forme",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        \"tatsugiridroopy\" => 1,",
+  "new": "                        \"tatsugiridroopy\" => 0,"
+ },
+ {
+  "name": "order-up-off",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            if data.script == Script::OrderUp\n                && !sheer_force",
+  "new": "            if data.script == Script::OrderUp\n                && false"
+ },
+ {
+  "name": "commander-u-turn",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            && self.mon(side, user).hp > 0\n            && self.st(side, user).volatiles.commanded == 0",
+  "new": "            && self.mon(side, user).hp > 0"
+ },
+ {
+  "name": "commander-eject-pack",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            && !volatiles.commanding\n            && volatiles.commanded == 0",
+  "new": ""
+ },
+ {
+  "name": "commander-eject-button",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            || volatiles.commanding\n            || volatiles.commanded != 0",
+  "new": ""
+ },
+ {
+  "name": "commander-baton-pass",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    !self.bench(side).is_empty() && self.st(side, user).volatiles.commanded == 0;",
+  "new": "                    !self.bench(side).is_empty();"
+ },
+ {
+  "name": "truant-recharge",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    volatiles.must_recharge = 0;\n                    volatiles.truant &= gen4;",
+  "new": "                    volatiles.must_recharge = 0;"
+ },
+ {
+  "name": "future-sight-ring-target",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        self.item(s, p) != ItemEffect::RingTarget\n            && !self.identified(move_type, (s, p))",
+  "new": "        !self.identified(move_type, (s, p))"
+ },
+ {
+  "name": "ebc-off",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        if self.turn > 100\n            && self.rules.battle_rules.has(\"endlessbattleclause\")",
+  "new": "        if self.turn > 1000\n            && self.rules.battle_rules.has(\"endlessbattleclause\")"
+ },
+ {
+  "name": "ebc-heal-pulse",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    if !not_fail && s != side {\n                        self.mon_mut(s, p).set_staleness(Pokemon::STALE_EXTERNAL);\n                    }\n                    did = Some(true);\n                } else if s == side {",
+  "new": "                    did = Some(true);\n                } else if s == side {"
+ },
+ {
+  "name": "ebc-can-switch",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "            can_switch[side] = self.sides[side]",
+  "new": "            can_switch[side] = true || self.sides[side]"
+ },
+ {
+  "name": "ebc-losers",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        Some(if losers.len() == 1 {",
+  "new": "        Some(if losers.len() == 2 {"
+ },
+ {
+  "name": "baton-pass-micle",
+  "old": "    n.set_micle(o.micle());\n",
+  "new": ""
+ },
+ {
+  "name": "zero-base-power",
+  "old": "        if base_power == 0 {\n            return 0;\n        }",
+  "new": "        if false {\n            return 0;\n        }"
+ }
+]

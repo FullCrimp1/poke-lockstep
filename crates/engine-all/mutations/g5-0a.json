@@ -1,0 +1,304 @@
+[
+ {
+  "name": "g5-battle-1",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "            hp_power: if rules.generation <= 5 {",
+  "new": "            hp_power: if rules.generation <= 4 {"
+ },
+ {
+  "name": "g5-battle-2",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "                    if rules.generation <= 5\n                        && let Some(bind) = dump.volatiles.get_mut(\"partiallytrapped\")",
+  "new": "                    if rules.generation <= 4\n                        && let Some(bind) = dump.volatiles.get_mut(\"partiallytrapped\")"
+ },
+ {
+  "name": "g5-battle-3",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "                        } else if rules.generation <= 5 {\n                            stall.insert(\"counter\".into(), 2i32.pow(u32::from(power)));",
+  "new": "                        } else if rules.generation <= 4 {\n                            stall.insert(\"counter\".into(), 2i32.pow(u32::from(power)));"
+ },
+ {
+  "name": "g5-abilities-1",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            Ability::Frisk if self.rules.generation <= 5 => {",
+  "new": "            Ability::Frisk if self.rules.generation <= 4 => {"
+ },
+ {
+  "name": "g5-damage-1",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            if self.rules.generation <= 5 {",
+  "new": "            if self.rules.generation <= 4 {"
+ },
+ {
+  "name": "g5-damage-2",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                if self.rules.generation >= 6",
+  "new": "                if self.rules.generation >= 5"
+ },
+ {
+  "name": "g5-damage-3",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            let top = if self.rules.generation <= 5 { 5 } else { 4 };",
+  "new": "            let top = if self.rules.generation <= 4 { 5 } else { 4 };"
+ },
+ {
+  "name": "g5-damage-4",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            Script::HiddenPower if self.rules.generation <= 5 => {",
+  "new": "            Script::HiddenPower if self.rules.generation <= 4 => {"
+ },
+ {
+  "name": "g5-damage-5",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            let gem = if self.rules.generation <= 5 {",
+  "new": "            let gem = if self.rules.generation <= 4 {"
+ },
+ {
+  "name": "g5-damage-6",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            crit_double: self.rules.generation <= 5,",
+  "new": "            crit_double: self.rules.generation <= 4,"
+ },
+ {
+  "name": "g5-damage-7",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                && (data.script != Script::Facade || self.rules.generation <= 5)",
+  "new": "                && (data.script != Script::Facade || self.rules.generation <= 4)"
+ },
+ {
+  "name": "g5-damage-8",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            min_one: self.rules.generation == 5,",
+  "new": "            min_one: self.rules.generation == 4,"
+ },
+ {
+  "name": "g5-field-1",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "            && !(by_ability && self.rules.generation <= 5 && self.field.weather_turns != 0)",
+  "new": "            && !(by_ability && self.rules.generation <= 4 && self.field.weather_turns != 0)"
+ },
+ {
+  "name": "g5-field-2",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        self.field.weather_turns = if weather.strong() || by_ability && self.rules.generation <= 5 {",
+  "new": "        self.field.weather_turns = if weather.strong() || by_ability && self.rules.generation <= 4 {"
+ },
+ {
+  "name": "g5-flow-1",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                    let gen5 = self.rules.generation <= 5;",
+  "new": "                    let gen5 = self.rules.generation <= 4;"
+ },
+ {
+  "name": "g5-hit-1",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            || self.rules.generation <= 5 && own == theirs",
+  "new": "            || self.rules.generation <= 4 && own == theirs"
+ },
+ {
+  "name": "g5-hit-2",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            && (self.infiltrator != pokemon_code(side, user) || self.rules.generation <= 5);",
+  "new": "            && (self.infiltrator != pokemon_code(side, user) || self.rules.generation <= 4);"
+ },
+ {
+  "name": "g5-hit-3",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                if self.rules.generation <= 5 {",
+  "new": "                if self.rules.generation <= 4 {"
+ },
+ {
+  "name": "g5-hit-4",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                let already = *self.types(s, p) == [new] && self.rules.generation >= 6;",
+  "new": "                let already = *self.types(s, p) == [new] && self.rules.generation >= 5;",
+  "note": "Only the message differs: a type change to the type the Pokémon already has succeeds in gen 5 and fails in gen 6, and nothing in gen 5 reads that result."
+ },
+ {
+  "name": "g5-hit-5",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                let gen5 = self.rules.generation <= 5;\n                let new = match self.field.terrain {",
+  "new": "                let gen5 = self.rules.generation <= 4;\n                let new = match self.field.terrain {"
+ },
+ {
+  "name": "g5-hit-6",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                let gen5 = self.rules.generation <= 5;\n                if self.st(s, p).volatiles.substitute == 0",
+  "new": "                let gen5 = self.rules.generation <= 4;\n                if self.st(s, p).volatiles.substitute == 0"
+ },
+ {
+  "name": "g5-hit-7",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                && [\"isBerry\", \"isGem\"][..if self.rules.generation <= 5 { 1 } else { 2 }]",
+  "new": "                && [\"isBerry\", \"isGem\"][..if self.rules.generation <= 4 { 1 } else { 2 }]"
+ },
+ {
+  "name": "g5-hit-8",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if data.script == Script::Conversion && self.rules.generation <= 5 {",
+  "new": "            if data.script == Script::Conversion && self.rules.generation <= 4 {"
+ },
+ {
+  "name": "g5-hit-9",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    Ability::KeenEye => self.rules.generation >= 6,",
+  "new": "                    Ability::KeenEye => self.rules.generation >= 5,"
+ },
+ {
+  "name": "g5-hit-10",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                holder.volatiles.assorted.minimize() && self.rules.generation >= 6,",
+  "new": "                holder.volatiles.assorted.minimize() && self.rules.generation >= 5,",
+  "note": "Only the Accuracy event's tie shuffle: needs a speed tie between a Minimized target and another Accuracy handler (Micle Berry, Lock-On) on the same move; not set up."
+ },
+ {
+  "name": "g5-hit-11",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        self.rules.generation >= 6",
+  "new": "        self.rules.generation >= 5"
+ },
+ {
+  "name": "g5-moves-1",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if self.rules.generation <= 5 {\n            return if power >= 8 {",
+  "new": "        if self.rules.generation <= 4 {\n            return if power >= 8 {"
+ },
+ {
+  "name": "g5-moves-2",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            5 => \"secretpower\",\n",
+  "new": "            5 => \"\",\n"
+ },
+ {
+  "name": "g5-moves-3",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                            || matches!(state.ability, Ability::SapSipper | Ability::Soundproof)\n                                && self.rules.generation >= 6",
+  "new": "                            || matches!(state.ability, Ability::SapSipper | Ability::Soundproof)\n                                && self.rules.generation >= 5"
+ },
+ {
+  "name": "g5-moves-4",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    Script::HealBell if self.rules.generation <= 5 => {",
+  "new": "                    Script::HealBell if self.rules.generation <= 4 => {"
+ },
+ {
+  "name": "g5-moves-5",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                c.future_duration =\n                    if generation <= 4 || generation == 5 && data.id == \"futuresight\" {",
+  "new": "                c.future_duration =\n                    if generation <= 4 || generation == 4 && data.id == \"futuresight\" {"
+ },
+ {
+  "name": "g5-moves-6",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    if self.rules.generation >= 6 || s != side {",
+  "new": "                    if self.rules.generation >= 5 || s != side {"
+ },
+ {
+  "name": "g5-moves-7",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    if broke && self.rules.generation >= 6 {",
+  "new": "                    if broke && self.rules.generation >= 5 {"
+ },
+ {
+  "name": "g5-moves-8",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                let gen5 = self.rules.generation <= 5;",
+  "new": "                let gen5 = self.rules.generation <= 4;"
+ },
+ {
+  "name": "g5-moves-9",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                self.rules.generation >= 6",
+  "new": "                self.rules.generation >= 5"
+ },
+ {
+  "name": "g5-residual-1",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                let divisor = match (self.rules.generation <= 5, banded) {",
+  "new": "                let divisor = match (self.rules.generation <= 4, banded) {"
+ },
+ {
+  "name": "g5-status-1",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "        (self.breakable_ability(side, pokemon) != Ability::Overcoat || self.rules.generation <= 5)",
+  "new": "        (self.breakable_ability(side, pokemon) != Ability::Overcoat || self.rules.generation <= 4)"
+ },
+ {
+  "name": "g5-switching-1",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            if self.rules.generation == 5 && self.mon(side, pokemon).status == Status::Sleep {",
+  "new": "            if self.rules.generation == 4 && self.mon(side, pokemon).status == Status::Sleep {"
+ },
+ {
+  "name": "g5-switching-2",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        let gen6 = self.rules.generation >= 6;",
+  "new": "        let gen6 = self.rules.generation >= 5;"
+ },
+ {
+  "name": "g5-targets-1",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                && self.rules.generation >= 6",
+  "new": "                && self.rules.generation >= 5"
+ },
+ {
+  "name": "g5-volatiles-1",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            let cap = match self.rules.generation {\n                ..=4 => 16,\n                5 => 8,\n                _ => 4,\n            };",
+  "new": "            let cap = match self.rules.generation {\n                ..=4 => 16,\n                4 => 8,\n                _ => 4,\n            };"
+ },
+ {
+  "name": "g5-volatiles-2",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            let max = match self.rules.generation {\n                2 => 8,\n                ..=4 => 3,\n                5 => 8,\n                _ => 6,\n            };",
+  "new": "            let max = match self.rules.generation {\n                2 => 8,\n                ..=4 => 3,\n                4 => 8,\n                _ => 6,\n            };"
+ },
+ {
+  "name": "g5-volatiles-3",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            || self.rules.generation >= 6 && self.pokemon_left(1 - side) == 0",
+  "new": "            || self.rules.generation >= 5 && self.pokemon_left(1 - side) == 0"
+ },
+ {
+  "name": "g5-autotomize-volatile",
+  "old": "if data.script == Script::Autotomize && self.rules.generation <= 5 {",
+  "new": "if data.script == Script::Autotomize && self.rules.generation <= 4 {"
+ },
+ {
+  "name": "g5-autotomize-restart",
+  "old": "} else if *v > 1 && weight > 1000 * u32::from(*v - 1) + 1 {",
+  "new": "} else if false {"
+ },
+ {
+  "name": "g5-autotomize-weight",
+  "old": "            return weight.saturating_sub(1000 * u32::from(multiplier)).max(1);",
+  "new": "            return weight;"
+ },
+ {
+  "name": "g5-chatter-off",
+  "old": "            let chatter_off = data.script == Script::Chatter\n                && self.rules.generation <= 5",
+  "new": "            let chatter_off = data.script == Script::Chatter\n                && self.rules.generation <= 4"
+ },
+ {
+  "name": "g5-guard-stall",
+  "old": "                if matches!(data.script, Script::WideGuard | Script::QuickGuard)\n                    && self.rules.generation <= 5\n                    && !self.stall_move(side, user)",
+  "new": "                if matches!(data.script, Script::WideGuard | Script::QuickGuard)\n                    && self.rules.generation <= 4\n                    && !self.stall_move(side, user)"
+ },
+ {
+  "name": "g5-quick-guard-own-priority",
+  "old": "                let quick = if self.rules.generation <= 5 {",
+  "new": "                let quick = if self.rules.generation <= 4 {"
+ },
+ {
+  "name": "g5-nature-power-updates",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    self.update(); // eachEvent('Update')\n                    let user_down = self.mon(side, user).hp == 0;\n                    self.faint_messages(user_down);\n                    self.update(); // eachEvent('Update')\n                }",
+  "new": "                    self.update(); // eachEvent('Update')\n                    let user_down = self.mon(side, user).hp == 0;\n                    self.faint_messages(user_down);\n                    \n                }"
+ },
+ {
+  "name": "g5-future-sight-null",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                break 'used generation <= 4 || generation == 5 && data.id == \"futuresight\";",
+  "new": "                break 'used generation <= 4;"
+ }
+]

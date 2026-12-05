@@ -1,0 +1,68 @@
+[
+ {
+  "name": "ohko-hidden-immune",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "if !hiding && (attacker.level < defender.level || immune) {",
+  "new": "if attacker.level < defender.level || immune {",
+  "spec": "ohko-hidden.json",
+  "retired": "the same mutation as ohko-future-sight.json's ohko-hidden-checks (the fix's own spec, where the binding is `hidden`); this copy named it `hiding` and never placed"
+ },
+ {
+  "name": "try-trap-immunity",
+  "old": "                if !ghost {\n                    for _ in 0..fired {",
+  "new": "                if false {\n                    for _ in 0..fired {",
+  "spec": "try-trap-immunity.json",
+  "retired": "the rule is gone: Showdown fa76963dc's tryTrap uses runTrappingImmunity, which runs no Immunity event, so the engine no longer ties/draws per trapping handler"
+ },
+ {
+  "name": "flashfire-ability",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "            let boosted = move_type == Some(Type::Fire)\n                && (user_ability == Ability::FlashFire\n                    || dex.species(self.species_of(side, user)).is_mega);",
+  "new": "            let boosted = move_type == Some(Type::Fire)\n                && (true || dex.species(self.species_of(side, user)).is_mega);",
+  "note": "equivalent: Flash Fire's End (Skill Swap, Gastro Acid, switching out) removes the volatile whenever the ability goes, so a holder of the volatile always has the ability",
+  "spec": "a5.json",
+  "retired": "the rule is gone: since Showdown 7aa073fb2 the champions Flash Fire boosts whatever the holder's ability (pin-7aa073f.json's pin7a-flash-fire-ability-check tests the new rule)"
+ },
+ {
+  "name": "flashfire-end",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "            Ability::FlashFire if !Dex::get().species(self.species_of(side, pokemon)).is_mega => {\n                self.st_mut(side, pokemon).volatiles.set_flash_fire(false)\n            }\n",
+  "new": "",
+  "spec": "a5.json",
+  "retired": "the rule is gone: since Showdown 7aa073fb2 the champions Flash Fire has no onEnd (pin7a-flash-fire-on-end)"
+ },
+ {
+  "name": "regmd-flash-fire-mega-end",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "            Ability::FlashFire if !Dex::get().species(self.species_of(side, pokemon)).is_mega => ",
+  "new": "            Ability::FlashFire  => ",
+  "spec": "regmd-base.json",
+  "retired": "the rule is gone: since Showdown 7aa073fb2 the champions Flash Fire has no onEnd (pin7a-flash-fire-on-end)"
+ },
+ {
+  "name": "regmd-flash-fire-mega-boost",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                && (user_ability == Ability::FlashFire\n                    || dex.species(self.species_of(side, user)).is_mega);",
+  "new": "                && user_ability == Ability::FlashFire;",
+  "spec": "regmd-base.json",
+  "retired": "the rule is gone: since Showdown 7aa073fb2 no ability or Mega forme check (pin7a-flash-fire-ability-check)"
+ },
+ {
+  "name": "regmd-flash-fire-priority",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "            handlers.push(self.handler((side, user), 0, sub_order::CONDITION, effect));\n        }\n        if self.held_item(side, user) == ItemEffect::LightBall {",
+  "new": "            handlers.push(self.handler((side, user), 5, sub_order::CONDITION, effect));\n        }\n        if self.held_item(side, user) == ItemEffect::LightBall {",
+  "note": "Order only matters beside another Attack or Special Attack modifier on a Flash Fire holder or Mega forme; none in the M-D pool takes one with Flash Fire yet (Choice Band/Specs come with the items port: recheck then).",
+  "spec": "regmd-base.json",
+  "retired": "the rule is gone: since Showdown 7aa073fb2 the priority is 5 again (pin7a-flash-fire-priority)"
+ },
+ {
+  "name": "regmd-flash-fire-baton-pass",
+  "file": "crates/engine/src/turn/mod.rs",
+  "old": "    new.set_flash_fire(old.flash_fire());\n",
+  "new": "",
+  "note": "Flash Fire's End removes `flashfire` as a non-Mega leaves, before copyVolatileFrom; only a Mega forme passes it, and no Mega in the M-D pool both has Flash Fire and learns Baton Pass (scenario 'flash fire baton pass' shows the non-Mega case).",
+  "spec": "regmd-base.json",
+  "retired": "the rule is gone: since Showdown 7aa073fb2 `flashfire` is noCopy again (pin7a-flash-fire-baton-pass)"
+ }
+]

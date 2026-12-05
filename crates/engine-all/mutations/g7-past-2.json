@@ -1,0 +1,146 @@
+[
+ {
+  "name": "foresight-immunity",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            || move_type.is_some_and(|t| self.identified(t, (s, p)))\n",
+  "new": ""
+ },
+ {
+  "name": "foresight-evasion",
+  "old": "        if state.volatiles.foresight || state.volatiles.miracle_eye {\n            evasion.min(0)",
+  "new": "        if false {\n            evasion.min(0)"
+ },
+ {
+  "name": "foresight-try-hit",
+  "old": "                    !if miracle_eye {\n                        volatiles.foresight\n                    } else {\n                        volatiles.miracle_eye\n                    }",
+  "new": "                    !if miracle_eye {\n                        volatiles.foresight && false\n                    } else {\n                        volatiles.miracle_eye && false\n                    }"
+ },
+ {
+  "name": "foresight-baton-pass",
+  "old": "    new.rage = old.rage;",
+  "new": "    new.rage = old.rage;\n    new.foresight = old.foresight;\n    new.miracle_eye = old.miracle_eye;"
+ },
+ {
+  "name": "embargo-ignoring",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        let mon = self.mon(side, pokemon);\n            self.field.magic_room > 0\n                || self.st(side, pokemon).volatiles.embargo > 0\n                || mon.fainted()\n                || mon.revived_in_place()",
+  "new": "        let mon = self.mon(side, pokemon);\n            self.field.magic_room > 0\n                ||  mon.fainted()\n                || mon.revived_in_place()"
+ },
+ {
+  "name": "embargo-duration",
+  "old": "            state.volatiles.embargo = 5;",
+  "new": "            state.volatiles.embargo = 4;"
+ },
+ {
+  "name": "embargo-baton-pass",
+  "old": "    new.embargo = old.embargo;\n",
+  "new": ""
+ },
+ {
+  "name": "heal-block-duration",
+  "old": "            \"healblock\" => locks.set_heal_block(if effect == \"psychicnoise\" { 2 } else { 5 }),",
+  "new": "            \"healblock\" => locks.set_heal_block(2),"
+ },
+ {
+  "name": "heal-block-restart-counts",
+  "old": "                self.move_result_set = MoveResult::Failure;\n            }\n            return true;",
+  "new": "                self.move_result_set = MoveResult::Failure;\n            }\n            return false;"
+ },
+ {
+  "name": "heal-block-restart-result",
+  "old": "            if effect != \"psychicnoise\" && self.move_result_set != MoveResult::Success {",
+  "new": "            if false {"
+ },
+ {
+  "name": "nightmare-damage",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "            ResidualEffect::Nightmare => {\n                if self.st(side, pokemon).volatiles.nightmare {\n                    self.deal_damage(side, pokemon, (max_hp / 4).max(1));",
+  "new": "            ResidualEffect::Nightmare => {\n                if self.st(side, pokemon).volatiles.nightmare {\n                    self.deal_damage(side, pokemon, (max_hp / 8).max(1));"
+ },
+ {
+  "name": "nightmare-awake",
+  "old": "        if id == \"nightmare\"\n            && self.mon(side, pokemon).status != Status::Sleep",
+  "new": "        if id == \"nightmare\"\n            && false\n            && self.mon(side, pokemon).status != Status::Sleep"
+ },
+ {
+  "name": "nightmare-wake",
+  "old": "        if asleep && self.slot_of(side, pokemon).is_some() {",
+  "new": "        if false && asleep && self.slot_of(side, pokemon).is_some() {"
+ },
+ {
+  "name": "telekinesis-grounded",
+  "old": "                && volatiles.telekinesis == 0\n",
+  "new": ""
+ },
+ {
+  "name": "telekinesis-accuracy",
+  "old": "            || self.no_guard(side, user, target)\n            || self.st(target.0, target.1).volatiles.telekinesis > 0\n        {\n            return true;\n        }\n        let Some(accuracy) = move_accuracy else {",
+  "new": "            || self.no_guard(side, user, target)\n        {\n            return true;\n        }\n        let Some(accuracy) = move_accuracy else {"
+ },
+ {
+  "name": "telekinesis-species",
+  "old": "            if [\"Diglett\", \"Dugtrio\", \"Palossand\", \"Sandygast\"]\n                .contains(&base.base_species.as_str())\n                || base.name == \"Gengar-Mega\"\n                ||",
+  "new": "            if"
+ },
+ {
+  "name": "telekinesis-duration",
+  "old": "            self.st_mut(side, pokemon).volatiles.telekinesis = 3;",
+  "new": "            self.st_mut(side, pokemon).volatiles.telekinesis = 2;"
+ },
+ {
+  "name": "telekinesis-smack-down",
+  "old": "            if self.st(side, pokemon).volatiles.telekinesis > 0 {\n                applies = true;\n                self.st_mut(side, pokemon).volatiles.telekinesis = 0;\n            }",
+  "new": ""
+ },
+ {
+  "name": "telekinesis-gravity",
+  "old": "                volatiles.assorted.set_magnet_rise(0);\n                volatiles.telekinesis = 0;",
+  "new": "                volatiles.assorted.set_magnet_rise(0);"
+ },
+ {
+  "name": "powder-fire",
+  "old": "                    if self.move_type(side, user, data, struggle) == Some(Type::Fire) {\n                        let max_hp",
+  "new": "                    if self.move_type(side, user, data, struggle) != Some(Type::Water) {\n                        let max_hp"
+ },
+ {
+  "name": "powder-damage",
+  "old": "                        self.deal_damage(side, user, ((max_hp + 2) / 4).max(1));",
+  "new": "                        self.deal_damage(side, user, (max_hp / 8).max(1));"
+ },
+ {
+  "name": "rage-boost",
+  "old": "            if rage && (s, p) != (side, user) && damaging {",
+  "new": "            if false && rage && (s, p) != (side, user) && damaging {"
+ },
+ {
+  "name": "rage-end",
+  "old": "                B::Rage => {\n                    self.st_mut(side, user).volatiles.rage = false;",
+  "new": "                B::Rage => {"
+ },
+ {
+  "name": "spotlight-priority",
+  "old": "                        (OneTurn::SPOTLIGHT, 2),",
+  "new": "                        (OneTurn::SPOTLIGHT, 0),"
+ },
+ {
+  "name": "spotlight-singles",
+  "old": "            if data.script == Script::Spotlight && self.active_per_side() == 1 {",
+  "new": "            if data.script == Script::Spotlight && false {"
+ },
+ {
+  "name": "snatch-steal",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if !data.flags.has(\"snatch\")\n            || data.is_z",
+  "new": "        if true\n            || data.is_z"
+ },
+ {
+  "name": "snatch-once",
+  "old": "        self.st_mut(s, p).volatiles.one_turn.remove(OneTurn::SNATCH);",
+  "new": ""
+ },
+ {
+  "name": "telekinesis-immunity-tie",
+  "old": "            volatiles.telekinesis > 0,\n        ];\n        self.tie_draw(",
+  "new": "        ];\n        self.tie_draw("
+ }
+]

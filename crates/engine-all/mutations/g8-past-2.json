@@ -1,0 +1,164 @@
+[
+ {
+  "name": "laser-focus-crit",
+  "old": "            let ratio = if merciless || laser_focus {",
+  "new": "            let ratio = if merciless {"
+ },
+ {
+  "name": "laser-focus-duration",
+  "old": "        } else if id == \"laserfocus\" {\n            self.st_mut(side, pokemon).volatiles.laser_focus = 2;",
+  "new": "        } else if id == \"laserfocus\" {\n            self.st_mut(side, pokemon).volatiles.laser_focus = 1;"
+ },
+ {
+  "name": "laser-focus-restart",
+  "old": "        if id == \"laserfocus\" && present && mon.hp > 0 {\n            self.st_mut(side, pokemon).volatiles.laser_focus = 2;",
+  "new": "        if id == \"laserfocus\" && present && mon.hp > 0 {\n            self.st_mut(side, pokemon).volatiles.laser_focus = 1;"
+ },
+ {
+  "name": "laser-focus-psych-up",
+  "old": "        if theirs.volatiles.laser_focus > 0 {\n            self.st_mut(to.0, to.1).volatiles.laser_focus = 2;",
+  "new": "        if theirs.volatiles.laser_focus > 2 {\n            self.st_mut(to.0, to.1).volatiles.laser_focus = 2;"
+ },
+ {
+  "name": "laser-focus-transform",
+  "old": "        state.volatiles.laser_focus = if them.volatiles.laser_focus > 0 { 2 } else { 0 };",
+  "new": ""
+ },
+ {
+  "name": "laser-focus-baton-pass",
+  "old": "    new.laser_focus = old.laser_focus;\n",
+  "new": "",
+  "note": "Baton Pass hands on a laserfocus that ends at that turn's residual (its duration is 2 only in the turn it starts, when Baton Pass cannot also be used): only the residual order could show it, and nothing ties with it there."
+ },
+ {
+  "name": "psycho-shift-no-status",
+  "old": "        if data.script == Script::PsychoShift && self.mon(side, user).status == Status::None\n            || data.script == Script::Autotomize",
+  "new": "        if data.script == Script::Autotomize"
+ },
+ {
+  "name": "psycho-shift-cure",
+  "old": "                if data.script == Script::PsychoShift {\n                    self.clear_status(side, user);\n                }",
+  "new": ""
+ },
+ {
+  "name": "purify-heal",
+  "old": "                    self.heal_by_move(side, user, max_hp.div_ceil(2), data);",
+  "new": "                    self.heal_by_move(side, user, max_hp / 4, data);"
+ },
+ {
+  "name": "purify-not-fail",
+  "old": "                } else {\n                    not_fail = true;\n                }\n                did = Some(true);\n            }\n            // Venom Drench",
+  "new": "                } else {\n                    continue;\n                }\n                did = Some(true);\n            }\n            // Venom Drench"
+ },
+ {
+  "name": "venom-drench-poisoned",
+  "old": "                if !matches!(self.mon(s, p).status, Status::Poison | Status::Toxic) {\n                    continue;\n                }\n                let drops",
+  "new": "                let drops"
+ },
+ {
+  "name": "venom-drench-drops",
+  "old": "                let drops = [-1, 0, -1, 0, -1, 0, 0];",
+  "new": "                let drops = [-1, 0, -1, 0, 0, 0, 0];"
+ },
+ {
+  "name": "flower-shield-grass",
+  "old": "                                self.types(s, p).contains(&Type::Grass)\n                                    && !self.st(s, p).volatiles.one_turn.has(OneTurn::MAX_GUARD)",
+  "new": "                                s == side\n                                    && self.types(s, p).contains(&Type::Grass)\n                                    && !self.st(s, p).volatiles.one_turn.has(OneTurn::MAX_GUARD)"
+ },
+ {
+  "name": "flower-shield-fails",
+  "old": "                            raised |= self.boost(t, &boosts, (side, user)).unwrap_or(false);\n                        }\n                        ok &= raised;\n                    }\n                    // Teatime",
+  "new": "                            raised |= self.boost(t, &boosts, (side, user)).unwrap_or(false);\n                        }\n                        ok &= raised || true;\n                    }\n                    // Teatime"
+ },
+ {
+  "name": "autotomize-cap",
+  "old": "                if self.has_ability(side, user, Ability::Contrary) {\n                    speed == -6\n                } else {\n                    speed == 6\n                }",
+  "new": "                if self.has_ability(side, user, Ability::Contrary) {\n                    speed == -6\n                } else {\n                    speed == 7\n                }"
+ },
+ {
+  "name": "autotomize-weight",
+  "old": "                        Some((species, weight.saturating_sub(1000).max(1) as u16));",
+  "new": "                        Some((species, weight.saturating_sub(100).max(1) as u16));"
+ },
+ {
+  "name": "autotomize-transform",
+  "old": "        state.weight = them.weight.filter(|&(set_for, _)| set_for == species);",
+  "new": ""
+ },
+ {
+  "name": "core-enforcer-moved",
+  "old": "            || self.newly_switched(s, p)\n            || self.will_move(s, p)\n            || self.item(s, p) == ItemEffect::AbilityShield",
+  "new": "            || self.newly_switched(s, p)\n            || self.item(s, p) == ItemEffect::AbilityShield"
+ },
+ {
+  "name": "core-enforcer-shield",
+  "old": "            || self.will_move(s, p)\n            || self.item(s, p) == ItemEffect::AbilityShield",
+  "new": "            || self.will_move(s, p)"
+ },
+ {
+  "name": "core-enforcer-sub",
+  "old": "            if data.script == Script::CoreEnforcer {\n                self.core_enforcer(t);\n            }",
+  "new": ""
+ },
+ {
+  "name": "thousand-arrows-immunity",
+  "old": "            || data.script == Script::ThousandArrows && move_type == Some(Type::Ground)\n",
+  "new": ""
+ },
+ {
+  "name": "thousand-arrows-neutral",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                        Script::ThousandArrows if thousand_arrows_neutral => 0,\n",
+  "new": ""
+ },
+ {
+  "name": "thousand-arrows-grounded",
+  "old": "            && defender_types.contains(&Type::Flying)\n            && !self.grounded_negated(target.0, target.1, ring_target);",
+  "new": "            && defender_types.contains(&Type::Flying);"
+ },
+ {
+  "name": "thousand-waves-trap",
+  "old": "            if data.script == Script::ThousandWaves\n                && self.slot_of(side, user).is_some()",
+  "new": "            if data.script == Script::SpiritShackle\n                && self.slot_of(side, user).is_some()"
+ },
+ {
+  "name": "skull-bash-charge",
+  "old": "                        boosts[if data.id == \"skullbash\" { 1 } else { 2 }] = 1;",
+  "new": "                        boosts[2] = 1;"
+ },
+ {
+  "name": "spectral-thief-steal",
+  "old": "                    self.boost((side, user), &stolen, (side, user));\n                    for (stage, &steal)",
+  "new": "                    for (stage, &steal)"
+ },
+ {
+  "name": "spectral-thief-clear",
+  "old": "                        if steal > 0 {\n                            *stage = 0;\n                        }",
+  "new": ""
+ },
+ {
+  "name": "nature-power-terrain",
+  "old": "                    Terrain::Electric => \"thunderbolt\",",
+  "new": "                    Terrain::Electric => \"triattack\","
+ },
+ {
+  "name": "nature-power-misty",
+  "old": "                    Terrain::Misty => \"moonblast\",",
+  "new": "                    Terrain::Misty => \"dazzlinggleam\","
+ },
+ {
+  "name": "nature-power-protean",
+  "old": "            && !data.script.calls_move()\n            && let Some(t) = move_type\n            && self.types(side, user).to_vec() != [t]",
+  "new": "            && let Some(t) = move_type\n            && self.types(side, user).to_vec() != [t]"
+ },
+ {
+  "name": "thousand-arrows-ring-target",
+  "old": "            && !self.grounded_negated(target.0, target.1, ring_target);",
+  "new": "            && !self.grounded_negated(target.0, target.1, false && ring_target);"
+ },
+ {
+  "name": "laser-focus-crit-tie",
+  "old": "            usize::from(volatiles.laser_focus > 0)\n                + usize::from(volatiles.chi_strike > 0)\n",
+  "new": "            usize::from(volatiles.chi_strike > 0)\n"
+ }
+]

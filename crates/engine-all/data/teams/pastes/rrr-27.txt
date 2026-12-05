@@ -1,0 +1,60 @@
+Pincurchin (M) @ Life Orb  
+Ability: Lightning Rod  
+Level: 50  
+EVs: 2 Atk / 32 SpA / 32 SpD  
+Sassy Nature  
+- Rising Voltage  
+- Hex  
+- Recover  
+- Assurance  
+
+Qwilfish (M) @ Poison Barb  
+Ability: Poison Point  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 Spe  
+Adamant Nature  
+- Barb Barrage  
+- Reversal  
+- Swords Dance  
+- Toxic  
+
+Sceptile (F) @ White Herb  
+Ability: Unburden  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 SpD  
+Modest Nature  
+- Leaf Storm  
+- Upper Hand  
+- Vacuum Wave  
+- Endure  
+
+Kleavor (F) @ Hard Stone  
+Ability: Sheer Force  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Adamant Nature  
+- Stone Axe  
+- Swords Dance  
+- Aerial Ace  
+- Sandstorm  
+
+Klefki (M) @ Choice Scarf  
+Ability: Prankster  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Gentle Nature  
+- Steel Beam  
+- Psychic  
+- Psyshock  
+- Draining Kiss  
+
+Rampardos (M)  
+Ability: Sheer Force  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Naughty Nature  
+- Rock Slide  
+- Head Smash  
+- Thief  
+- Facade  
+

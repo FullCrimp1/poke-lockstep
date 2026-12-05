@@ -1,0 +1,64 @@
+[
+ {
+  "name": "regmd-water-veil-status",
+  "file": "crates/engine/src/turn/status.rs",
+  "old": "                | Ability::ThermalExchange\n                | Ability::WaterVeil\n        ) {\n            handlers.push(self.handler(target, 0, sub_order::ABILITY, SetStatus::Ability));",
+  "new": "                | Ability::ThermalExchange\n        ) {\n            handlers.push(self.handler(target, 0, sub_order::ABILITY, SetStatus::Ability));",
+  "note": "Water Veil's onUpdate cures a burn at once (flow.rs), so without the onSetStatus block the burn lands and goes in the same action: no state shows it. Each guard backs up the other."
+ },
+ {
+  "name": "regmd-transistor-amount",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                Ability::Transistor if move_type == Some(Type::Electric) => {\n                    StatModifier::Chain(5325)",
+  "new": "                Ability::Transistor if move_type == Some(Type::Electric) => {\n                    StatModifier::Chain(calc::MOD_1_5)"
+ },
+ {
+  "name": "regmd-dragons-maw",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                Ability::DragonsMaw if move_type == Some(Type::Dragon) => {\n                    StatModifier::Chain(calc::MOD_1_5)",
+  "new": "                Ability::DragonsMaw if move_type == Some(Type::Dragon) => {\n                    StatModifier::Chain(calc::MOD_1)"
+ },
+ {
+  "name": "regmd-download-side",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "                if def > 0 && def >= spd {\n                    raise[2] = 1;\n                } else if spd > 0 {\n                    raise[0] = 1;",
+  "new": "                if def > 0 && def >= spd {\n                    raise[0] = 1;\n                } else if spd > 0 {\n                    raise[2] = 1;"
+ },
+ {
+  "name": "regmd-download-tie",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "                if def > 0 && def >= spd {",
+  "new": "                if def > 0 && def > spd {",
+  "note": "Only a tie between the foes' Defense and Special Defense totals tells >= from >; no scenario has one (Showdown: `if (totaldef && totaldef >= totalspd)`, copied as written)."
+ },
+ {
+  "name": "regmd-costar",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "                    self.copy_boosts_and_crit_volatiles((side, pokemon), ally);\n                }\n            }\n            // Supreme Overlord",
+  "new": "                    let _ = ally;\n                }\n            }\n            // Supreme Overlord"
+ },
+ {
+  "name": "regmd-color-change",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    let color = AfterSecondary::ColorChange(t);\n                    handlers.push(self.handler(t, 0, sub_order::ABILITY, color));",
+  "new": "                    let _ = AfterSecondary::ColorChange(t);"
+ },
+ {
+  "name": "regmd-slow-start-attack",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                Ability::SlowStart if physical && source.ability_state > 0 => {\n                    StatModifier::Chain(calc::MOD_0_5)",
+  "new": "                Ability::SlowStart if physical && source.ability_state > 0 => {\n                    StatModifier::Chain(calc::MOD_1)"
+ },
+ {
+  "name": "regmd-slow-start-speed",
+  "file": "crates/engine/src/turn/queue.rs",
+  "old": "                    ability == Ability::SlowStart && state.ability_state > 0,",
+  "new": "                    false,"
+ },
+ {
+  "name": "regmd-slow-start-turns",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "            Ability::SlowStart => self.st_mut(side, pokemon).ability_state = 5,",
+  "new": "            Ability::SlowStart => self.st_mut(side, pokemon).ability_state = 3,"
+ }
+]

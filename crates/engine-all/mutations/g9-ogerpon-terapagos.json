@@ -1,0 +1,95 @@
+[
+ {
+  "name": "ogerpon-tera-forme",
+  "old": "        if let Some(forme) = tera_forme.and_then(|f| dex.species_id(&f)) {\n            self.perm_forme_change(side, pokemon, forme);",
+  "new": "        if let Some(forme) = tera_forme.and_then(|f| dex.species_id(&f)).filter(|_| false) {\n            self.perm_forme_change(side, pokemon, forme);"
+ },
+ {
+  "name": "ogerpon-tera-type",
+  "old": "                Type::Fire | Type::Grass | Type::Rock | Type::Water\n",
+  "new": "                Type::Fire | Type::Grass | Type::Rock | Type::Water | Type::Steel\n"
+ },
+ {
+  "name": "embody-boost",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                if self.dex().species(base).name == forme\n                    && self.mon(side, pokemon).terastallized()",
+  "new": "                if self.dex().species(base).name == forme\n                    && false"
+ },
+ {
+  "name": "mask-boost",
+  "old": "            SpeciesItem::Mask(forme) => return base.name.starts_with(forme),",
+  "new": "            SpeciesItem::Mask(_) => return false,"
+ },
+ {
+  "name": "tera-regression",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                if perm_forme_regresses && !transformed {\n                    mon.set_perm_forme(None);",
+  "new": "                if false {\n                    mon.set_perm_forme(None);"
+ },
+ {
+  "name": "tera-shift",
+  "old": "                if dex.species(base).base_species == \"Terapagos\"\n                    && species.id != \"terapagosterastal\"",
+  "new": "                if false"
+ },
+ {
+  "name": "update-max-hp",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        mon.set_max_hp(new_max);\n    }",
+  "new": "        \n    }"
+ },
+ {
+  "name": "tera-shell",
+  "old": "            } else if move_type.is_some() && type_mod >= 0 && mon.hp == mon.max_hp() {",
+  "new": "            } else if false {"
+ },
+ {
+  "name": "teraform-zero",
+  "old": "                        self.clear_weather();\n                        self.clear_terrain();",
+  "new": "                        self.clear_terrain();"
+ },
+ {
+  "name": "starstorm-stellar",
+  "old": "            // onModifyType: Stellar from Terapagos-Stellar.\n            Some(Type::Stellar)",
+  "new": "            // onModifyType: Stellar from Terapagos-Stellar.\n            Some(Type::Normal)"
+ },
+ {
+  "name": "starstorm-spread",
+  "old": "                || data.script == Script::TeraStarstorm && self.terapagos_stellar(side, user)\n            {",
+  "new": "            {"
+ },
+ {
+  "name": "transform-tera-lost",
+  "old": "                [\"Ogerpon\", \"Terapagos\"].contains(&self.dex().species(f).base_species.as_str())",
+  "new": "                [\"Mew\"].contains(&self.dex().species(f).base_species.as_str())"
+ },
+ {
+  "name": "gorilla-start",
+  "old": "            Ability::GorillaTactics => self.st_mut(side, pokemon).ability_state = 0,\n",
+  "new": ""
+ },
+ {
+  "name": "cosmetic-formes",
+  "old": "            forme.id = to_id(&name.replace(['é', 'É'], \"e\"));\n            forme.name = name;\n            species.push(forme);",
+  "new": "            let _ = (forme, name);"
+ },
+ {
+  "name": "benched-tera-ability",
+  "old": "                    if let Some(forme) = self.team[index].perm_forme() {\n                        fresh.ability = dex",
+  "new": "                    if let Some(forme) = self.team[index].perm_forme().filter(|_| false) {\n                        fresh.ability = dex"
+ },
+ {
+  "name": "notransform-ice-face",
+  "old": "                    .is_some_and(|v| v.as_i64().unwrap_or(0) != 0)\n            })\n            .map(|a| a.id.clone())",
+  "new": "                    .is_some_and(|v| v.as_i64().unwrap_or(0) != 0)\n                    && a.id != \"iceface\"\n            })\n            .map(|a| a.id.clone())"
+ },
+ {
+  "name": "notransform-gulp-missile",
+  "old": "                    .is_some_and(|v| v.as_i64().unwrap_or(0) != 0)\n            })\n            .map(|a| a.id.clone())",
+  "new": "                    .is_some_and(|v| v.as_i64().unwrap_or(0) != 0)\n                    && a.id != \"gulpmissile\"\n            })\n            .map(|a| a.id.clone())"
+ },
+ {
+  "name": "morpeko-transformed-faint",
+  "old": "if mon.terastallized() && morpeko && !transformed {",
+  "new": "if mon.terastallized() && morpeko {"
+ }
+]

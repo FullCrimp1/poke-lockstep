@@ -1,0 +1,93 @@
+[
+ {
+  "name": "g5n-support-skydrop",
+  "file": "crates/engine-all/src/support.rs",
+  "old": "    if m.script == Script::SkyDrop && dex.meta.generation <= 4 {",
+  "new": "    if m.script == Script::SkyDrop && dex.meta.generation <= 5 {"
+ },
+ {
+  "name": "g5n-flow-skydrop-foes",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                    .filter(|&(holder, _)| holder.0 != side)",
+  "new": "                    .filter(|&(holder, _)| holder.0 == side)"
+ },
+ {
+  "name": "g5n-flow-skydrop-ties",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                if sky_drops.len() >= 2 {",
+  "new": "                if sky_drops.len() >= 3 {"
+ },
+ {
+  "name": "g5n-moves-sport-gen",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    Script::Sport if self.rules.generation <= 5 => {",
+  "new": "                    Script::Sport if self.rules.generation <= 4 => {"
+ },
+ {
+  "name": "g5n-moves-sport-target",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        let target = if self.rules.generation <= 3 {\n                            (side, user)\n                        } else {\n                            first.unwrap_or((side, user))\n                        };",
+  "new": "                        let target = if self.rules.generation <= 3 {\n                            (side, user)\n                        } else {\n                            (side, user)\n                        };"
+ },
+ {
+  "name": "g5n-moves-sport-fails",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        ok &= self.add_volatile(target, &data.id, (side, user));",
+  "new": "                        self.add_volatile(target, &data.id, (side, user));"
+ },
+ {
+  "name": "g5n-damage-sport-gen",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        if self.rules.generation <= 5 {\n            let holders",
+  "new": "        if self.rules.generation <= 4 {\n            let holders"
+ },
+ {
+  "name": "g5n-damage-sport-foes",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            for holder in holders.chain(self.live_actives(1 - side)) {",
+  "new": "            for holder in holders {"
+ },
+ {
+  "name": "g5n-damage-sport-types",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "[(v.mud_sport, Type::Electric), (v.water_sport, Type::Fire)]",
+  "new": "[(v.mud_sport, Type::Fire), (v.water_sport, Type::Electric)]"
+ },
+ {
+  "name": "g5n-damage-sport-modifier",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                        let (priority, modifier) = if gen4 { (3, 2048) } else { (1, 1352) };\n                        let weakens = move_type == Some(weakened);\n                        let effect = BasePower::Chain(weakens.then_some(modifier));",
+  "new": "                        let (priority, modifier) = if gen4 { (3, 2048) } else { (1, 2048) };\n                        let weakens = move_type == Some(weakened);\n                        let effect = BasePower::Chain(weakens.then_some(modifier));"
+ },
+ {
+  "name": "g5n-damage-sport-priority",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                        let (priority, modifier) = if gen4 { (3, 2048) } else { (1, 1352) };",
+  "new": "                        let (priority, modifier) = if gen4 { (3, 2048) } else { (-1, 1352) };",
+  "note": "unobservable in gen 5: no other BasePower handler sits between priorities 1 and -1 there but a move's own (Fusion Bolt's and Fusion Flare's 2x), and a 2x chained either side of 1352/4096 rounds the same"
+ },
+ {
+  "name": "g5n-volatiles-sport-present",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            \"mudsport\" => state.volatiles.mud_sport,",
+  "new": "            \"mudsport\" => false,"
+ },
+ {
+  "name": "g5n-battle-sport-dump",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "            (self.water_sport, \"watersport\"),",
+  "new": "            (self.water_sport, \"mudsport\"),"
+ },
+ {
+  "name": "g5n-moves-copycat-none",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    LastMove::None if self.rules.generation == 5 => break 'used true,",
+  "new": "                    LastMove::None if self.rules.generation == 4 => break 'used true,"
+ },
+ {
+  "name": "g5n-hit-present-sub",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "!self.bide_hit_reaches(t) || present_heal {",
+  "new": "!self.bide_hit_reaches(t) {"
+ }
+]

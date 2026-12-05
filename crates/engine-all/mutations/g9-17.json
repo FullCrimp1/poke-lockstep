@@ -1,0 +1,12 @@
+[
+ {
+  "name": "zen-end-keeps-transformed",
+  "old": "                    transform.flag_cleared = transform.species.is_some();",
+  "new": "                    transform.flag_cleared = false;"
+ },
+ {
+  "name": "recharge-without-mustrecharge",
+  "old": "        if action.move_slot == RECHARGE {\n            self.set_move_result(side, user, MoveResult::Failure);\n            return false;\n        }\n",
+  "new": ""
+ }
+]

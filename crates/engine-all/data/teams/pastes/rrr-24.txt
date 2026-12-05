@@ -1,0 +1,60 @@
+Passimian (M) @ Sitrus Berry  
+Ability: Receiver  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Naughty Nature  
+- Drain Punch  
+- Seismic Toss  
+- Beat Up  
+- Acrobatics  
+
+Cofagrigus (M)  
+Ability: Mummy  
+Level: 50  
+EVs: 2 HP / 32 Def / 32 SpA  
+Modest Nature  
+- Shadow Ball  
+- Giga Drain  
+- Toxic Spikes  
+- Thief  
+
+Kingambit (F) @ Chople Berry  
+Ability: Pressure  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Jolly Nature  
+- Kowtow Cleave  
+- Rock Tomb  
+- Low Sweep  
+- Swords Dance  
+
+Indeedee (Indeedee-F) (F) @ Terrain Extender  
+Ability: Psychic Surge  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 Spe  
+Mild Nature  
+- Psychic  
+- Alluring Voice  
+- Healing Wish  
+- Psychic Terrain  
+
+Rhyperior (M) @ Lum Berry  
+Ability: Reckless  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Naive Nature  
+- Earthquake  
+- Stone Edge  
+- Outrage  
+- Superpower  
+
+Tauros (M) @ Life Orb  
+Ability: Anger Point  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Gentle Nature  
+- Raging Bull  
+- Iron Tail  
+- Giga Impact  
+- Throat Chop  
+

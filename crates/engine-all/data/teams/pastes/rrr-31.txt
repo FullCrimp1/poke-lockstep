@@ -1,0 +1,60 @@
+Chimecho (F) @ Chimechite  
+Ability: Levitate  
+Level: 50  
+EVs: 2 HP / 32 Def / 32 SpA  
+Bold Nature  
+- Psychic  
+- Cosmic Power  
+- Icy Wind  
+- Reflect  
+
+Typhlosion (F) @ Choice Scarf  
+Ability: Blaze  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 Spe  
+Mild Nature  
+- Flamethrower  
+- Solar Beam  
+- Thunder Punch  
+- Burning Jealousy  
+
+Diggersby (F) @ Sitrus Berry  
+Ability: Pickup  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Lonely Nature  
+- Earthquake  
+- Body Slam  
+- Brick Break  
+- Quick Attack  
+
+Mabosstiff (M) @ Black Glasses  
+Ability: Guard Dog  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Lonely Nature  
+- Jaw Lock  
+- Taunt  
+- Double-Edge  
+- Payback  
+
+Heliolisk (M) @ Magnet  
+Ability: Sand Veil  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Modest Nature  
+- Thunderbolt  
+- Thunder Wave  
+- Charge  
+- Grass Knot  
+
+Garbodor (F) @ Poison Barb  
+Ability: Stench  
+Level: 50  
+EVs: 32 Atk / 2 SpD / 32 Spe  
+Jolly Nature  
+- Gunk Shot  
+- Poison Jab  
+- Amnesia  
+- Pain Split  
+

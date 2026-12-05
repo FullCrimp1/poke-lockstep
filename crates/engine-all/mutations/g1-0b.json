@@ -1,0 +1,115 @@
+[
+ {
+  "name": "g1b-lock-repeats-damage",
+  "old": "        if lock.0 != 0 && lock.locked() == pokemon_code(target.0, target.1) {\n            return Gen1Damage::Amount(u32::from(lock.damage()));\n        }",
+  "new": "        if lock.0 != 0 && lock.locked() == 255 {\n            return Gen1Damage::Amount(u32::from(lock.damage()));\n        }"
+ },
+ {
+  "name": "g1b-trapper-always-hits",
+  "old": "        if traps.bind() > 0 && traps.bind_source() == pokemon_code(user.0, user.1) {\n            accuracy = None;\n        }",
+  "new": "        if traps.bind() > 0 && traps.bind_source() == 255 {\n            accuracy = None;\n        }"
+ },
+ {
+  "name": "g1b-trapped-cannot-move",
+  "old": "        if self.st(side, user).volatiles.traps.bind() > 0 {\n            return false;\n        }",
+  "new": "        if self.st(side, user).volatiles.traps.bind() > 9 {\n            return false;\n        }"
+ },
+ {
+  "name": "g1b-lock-duration-sample",
+  "old": "        let duration = [2u8, 2, 2, 3, 3, 3, 4, 5][self.rng.sample(8)];",
+  "new": "        let duration = [2u8, 3, 3, 3, 3, 3, 4, 5][self.rng.sample(8)];"
+ },
+ {
+  "name": "g1b-fake-trapped",
+  "old": "                if lock.total() != 5 {\n",
+  "new": "                if lock.total() == 9 {\n"
+ },
+ {
+  "name": "g1b-metronome-outer-aftermove",
+  "old": "        if data.id == \"metronome\" {\n            return;\n        }",
+  "new": "        if data.id == \"metronomex\" {\n            return;\n        }"
+ },
+ {
+  "name": "g1b-recover-glitch",
+  "old": "            if hp == max || (hp + 255 == max || hp + 511 == max) && hp % 256 != 0 {\n                return None;\n            }\n            self.heal(target.0, target.1, max / 2);",
+  "new": "            if hp == max {\n                return None;\n            }\n            self.heal(target.0, target.1, max / 2);"
+ },
+ {
+  "name": "g1b-screens-double",
+  "old": "                    * if screened { 2 } else { 1 },",
+  "new": "                    * 1,"
+ },
+ {
+  "name": "g1b-mist",
+  "old": "                for b in boosts.iter_mut() {\n                    *b = (*b).max(0);\n                }",
+  "new": "                for b in boosts.iter_mut() {\n                    *b = *b;\n                }"
+ },
+ {
+  "name": "g1b-flinch-ends-recharge",
+  "old": "                    // Gen 1's flinch onStart: the recharge ends.\n                    self.st_mut(target.0, target.1).volatiles.must_recharge = 0;",
+  "new": "                    // Gen 1's flinch onStart: the recharge ends.\n                    let _ = 0;"
+ },
+ {
+  "name": "g1b-fight-cannotmove",
+  "old": "        if selected == Gen1Selection::CANNOT_MOVE {\n            return RECHARGE;\n        }",
+  "new": "        if selected == Gen1Selection::CANNOT_MOVE {\n            return 0;\n        }"
+ },
+ {
+  "name": "g1b-direct-damage-lastdamage",
+  "old": "        let damage = damage.max(1);\n        self.last_damage = damage.min(u32::from(u16::MAX)) as u16;",
+  "new": "        let damage = damage.max(1);"
+ },
+ {
+  "name": "g1b-bide-rage",
+  "old": "        // The raging target's onHit (Bide is a damaging move).\n        if self.mon(target.0, target.1).hp > 0",
+  "new": "        // The raging target's onHit (Bide is a damaging move).\n        if self.mon(target.0, target.1).hp > 9999"
+ },
+ {
+  "name": "g1b-freeze-clause",
+  "old": "                    status == Status::Freeze\n                        && source.0 != side",
+  "new": "                    status == Status::Freeze\n                        && source.0 == 9"
+ },
+ {
+  "name": "g1b-dream-eater-substitute",
+  "old": "                || self.st(target.0, target.1).volatiles.substitute > 0)\n        {\n            return false;",
+  "new": "                || self.st(target.0, target.1).volatiles.substitute > 9000)\n        {\n            return false;"
+ },
+ {
+  "name": "g1b-fight-nomove-priority",
+  "old": "            None if selected == Gen1Selection::STRUGGLE => self.dex().struggle.priority,\n            None => 0,",
+  "new": "            None if selected == Gen1Selection::STRUGGLE => self.dex().struggle.priority,\n            None => return None,"
+ },
+ {
+  "name": "g1b-selected-move-priority",
+  "old": "            Some(id) => self.dex().move_data(id).priority,",
+  "new": "            Some(_) => return None,",
+  "note": "unobservable: a selected move is the one the action runs (its own slot, or a called move by its id), so its data gives the same priority; only nomove and cannotmove differ (g1b-fight-nomove-priority)"
+ },
+ {
+  "name": "g1b-pp-below-zero-in-custom-games",
+  "old": "            *pp = if math_trunc {\n                pp.wrapping_sub(1)\n            } else {",
+  "new": "            *pp = if math_trunc && false {\n                pp.wrapping_sub(1)\n            } else {"
+ },
+ {
+  "name": "g1b-negative-pp-is-none",
+  "old": "        if pp >= 128 { 0 } else { pp }",
+  "new": "        pp",
+  "note": "not reached by the scenarios: choosing goes through usable_move's own check (g1b-negative-pp-not-usable); pp_of's matters only to Mimic's pick of a foe's move with PP and the Endless Battle Clause's all-out-of-PP check, with a Custom Game's PP below 0"
+ },
+ {
+  "name": "g1b-negative-pp-not-usable",
+  "old": "        if pp == 0 || pp >= 128 {\n            return None;\n        }",
+  "new": "        if pp == 0 {\n            return None;\n        }"
+ },
+ {
+  "name": "g1b-two-turn-refund-no-wrap",
+  "old": "            *pp = if *pp >= 128 {\n                pp.wrapping_add(1)\n            } else {\n                (*pp + 1) % 64\n            };",
+  "new": "            *pp = pp.wrapping_add(1);",
+  "note": "unobservable in the scenarios: the Transform PP glitch's `% 64` differs only at 63 PP (after an underflow)"
+ },
+ {
+  "name": "g1b-haze-cannotmove-runs",
+  "old": "                            self.insert_action(Action {\n                                move_slot: RECHARGE,\n                                target: 0,\n                                ..action\n                            });",
+  "new": "                            let _ = action;"
+ }
+]

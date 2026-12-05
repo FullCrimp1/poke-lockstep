@@ -1,0 +1,60 @@
+Rotom @ Magnet  
+Ability: Levitate  
+Level: 50  
+EVs: 2 HP / 32 Def / 32 SpA  
+Lax Nature  
+- Thunderbolt  
+- Volt Switch  
+- Foul Play  
+- Double Team  
+
+Luxray (M) @ Life Orb  
+Ability: Intimidate  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Impish Nature  
+- Supercell Slam  
+- Agility  
+- Quick Attack  
+- Double-Edge  
+
+Samurott (Samurott-Hisui) (F)  
+Ability: Sharpness  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Naughty Nature  
+- Ceaseless Edge  
+- Upper Hand  
+- Thief  
+- Facade  
+
+Heracross (M) @ Heracronite  
+Ability: Swarm  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Jolly Nature  
+- Close Combat  
+- Night Slash  
+- Reversal  
+- Rock Tomb  
+
+Malamar (M) @ Black Glasses  
+Ability: Suction Cups  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 SpD  
+Sassy Nature  
+- Knock Off  
+- Substitute  
+- Payback  
+- Brutal Swing  
+
+Camerupt (F) @ Cameruptite  
+Ability: Magma Armor  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Calm Nature  
+- Eruption  
+- Heat Wave  
+- Lava Plume  
+- Body Slam  
+

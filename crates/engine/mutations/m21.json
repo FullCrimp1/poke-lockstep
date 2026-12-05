@@ -1,0 +1,93 @@
+[
+ {
+  "name": "grav-grounded",
+  "file": "crates/engine/src/turn/field.rs",
+  "old": "        self.field.gravity > 0\n            || volatiles.lingering.ingrain()",
+  "new": "        false\n            || volatiles.lingering.ingrain()"
+ },
+ {
+  "name": "smack-grounded",
+  "file": "crates/engine/src/turn/field.rs",
+  "old": "            || volatiles.smack_down()\n",
+  "new": ""
+ },
+ {
+  "name": "grav-beforemove",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "B::Gravity => data.flags.has(\"gravity\"),",
+  "new": "B::Gravity => false,"
+ },
+ {
+  "name": "grav-fail",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                        ok &= self.field.gravity == 0;",
+  "new": "                        ok &= true;"
+ },
+ {
+  "name": "grav-magnet",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                                    self.st_mut(s, p).volatiles.assorted.set_magnet_rise(0);\n",
+  "new": ""
+ },
+ {
+  "name": "grav-res",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "            (self.field.gravity, 2, ResidualEffect::Gravity),",
+  "new": "            (self.field.gravity, 7, ResidualEffect::Gravity),",
+  "note": "caught only by the random battles (--battles)"
+ },
+ {
+  "name": "room-toggle",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                        *turns = if *turns > 0 { 0 } else { 5 };",
+  "new": "                        *turns = 5;"
+ },
+ {
+  "name": "wr-def",
+  "file": "crates/engine/src/turn/field.rs",
+  "old": "            stat::DEF if self.field.wonder_room > 0 => stat::SPD,",
+  "new": "            stat::DEF if false => stat::SPD,"
+ },
+ {
+  "name": "wr-bodypress",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "            Some(defense @ (stat::DEF | stat::SPD)) => self.wonder_room_stat(defense),",
+  "new": "            Some(defense @ (stat::DEF | stat::SPD)) => defense,"
+ },
+ {
+  "name": "wr-confusion",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "let defense = self.stored_stat(side, user, self.wonder_room_stat(stat::DEF));",
+  "new": "let defense = self.stored_stat(side, user, stat::DEF);"
+ },
+ {
+  "name": "wr-ssa",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    b.st(s, p).boosts[b.wonder_room_stat(i) - 1],",
+  "new": "                    b.st(s, p).boosts[i - 1],"
+ },
+ {
+  "name": "gravapple",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "            Script::GravApple if self.field.gravity > 0 => Some(calc::MOD_1_5),",
+  "new": "            Script::GravApple if false => Some(calc::MOD_1_5),"
+ },
+ {
+  "name": "smack-magnet",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "                applies = true;\n                self.st_mut(side, pokemon)\n                    .volatiles\n                    .assorted\n                    .set_magnet_rise(0);",
+  "new": "                applies = true;"
+ },
+ {
+  "name": "magnetrise-smack",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                        || self.st(side, user).volatiles.smack_down())",
+  "new": "                        || false)"
+ },
+ {
+  "name": "grav-modifymove",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                        self.field.gravity_ran = true;\n                        data.flags.has(\"gravity\")",
+  "new": "                        self.field.gravity_ran = true;\n                        false"
+ }
+]

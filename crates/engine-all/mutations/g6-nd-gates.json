@@ -1,0 +1,48 @@
+[
+ {
+  "name": "tailwind-swamp-no-tie",
+  "old": "        self.sides[side].tailwind > 0 && self.sides[side].grass_pledge > 0\n",
+  "new": "        false\n"
+ },
+ {
+  "name": "tailwind-swamp-tie-one-side",
+  "old": "        self.sides[side].tailwind > 0 && self.sides[side].grass_pledge > 0\n",
+  "new": "        side == 1 && self.sides[side].tailwind > 0 && self.sides[side].grass_pledge > 0\n"
+ },
+ {
+  "name": "tailwind-swamp-tie-inactive",
+  "old": "        if self.side_speed_ties(side)\n            && self.slot_of(side, pokemon).is_some()\n            && !self.mon(side, pokemon).fainted()\n",
+  "new": "        if self.side_speed_ties(side)\n"
+ },
+ {
+  "name": "tailwind-swamp-speeds-cached",
+  "old": "        let ties = self.unaware_holders() >= 2 || (0..2).any(|side| self.side_speed_ties(side));\n",
+  "new": "        let ties = self.unaware_holders() >= 2;\n"
+ },
+ {
+  "name": "tailwind-swamp-gyro-ball",
+  "old": "            self.speed_stat_ties(target);\n            self.speed_stat_ties((side, user));\n",
+  "new": "            self.unaware_ties(target);\n            self.unaware_ties((side, user));\n"
+ },
+ {
+  "name": "future-sight-no-miracle-eye",
+  "old": "            && !self.identified(move_type, (s, p))\n",
+  "new": "\n"
+ },
+ {
+  "name": "future-sight-ignores-immunity",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            || move_type.is_some_and(|t| self.immune_after_negation(t, target))",
+  "new": "            || !self.run_immunity_as(data, move_type, target, false)"
+ },
+ {
+  "name": "future-sight-no-ring-target",
+  "old": "        self.item(s, p) != ItemEffect::RingTarget\n            && !self.identified(move_type, (s, p))\n",
+  "new": "        !self.identified(move_type, (s, p))\n"
+ },
+ {
+  "name": "liquid-ooze-no-instafaint",
+  "old": "                    self.instafaint(side, pokemon);\n                }\n                return false;\n",
+  "new": "                }\n                return false;\n"
+ }
+]

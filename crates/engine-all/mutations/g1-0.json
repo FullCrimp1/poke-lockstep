@@ -1,0 +1,119 @@
+[
+ {
+  "name": "g1-crit-focus-energy-bug",
+  "old": "                chance /= 2;\n            } else {\n                chance = (chance * 2).clamp(1, 255);",
+  "new": "                chance = (chance * 2).clamp(1, 255);\n            } else {\n                chance = (chance * 2).clamp(1, 255);"
+ },
+ {
+  "name": "g1-damage-cap-997",
+  "old": "        damage = (damage / 50).min(997) + 2;",
+  "new": "        damage = damage / 50 + 2;",
+  "note": "near-unobservable: damage is capped at the target's HP afterwards, so the 997 cap only shows through a substitute's uncapped damage feeding Counter or Bide"
+ },
+ {
+  "name": "g1-quarter-stats",
+  "file": "crates/engine-all/src/turn/gen1.rs",
+  "old": "            attack = ((attack / 4) & wrap).max(1);\n            defense = (defense / 4) & wrap;",
+  "new": "            attack = attack.max(1);\n            defense = (defense / 4) & wrap;"
+ },
+ {
+  "name": "g1-roll",
+  "file": "crates/engine-all/src/turn/gen1.rs",
+  "old": "        if damage > 1 {\n            damage = damage * self.rng.random_range(217, 256) / 255;\n        }",
+  "new": "        if damage > 1 {\n            damage = damage * self.rng.random_range(217, 256) / 256;\n        }"
+ },
+ {
+  "name": "g1-par-drop-at-once",
+  "old": "                Status::Paralysis => state.gen1_modify_stat(stat::SPE, 0.25),\n                Status::Burn => state.gen1_modify_stat(stat::ATK, 0.5),\n                // tox",
+  "new": "                Status::Paralysis => {}\n                Status::Burn => state.gen1_modify_stat(stat::ATK, 0.5),\n                // tox"
+ },
+ {
+  "name": "g1-drops-again",
+  "old": "            self.gen1_status_drops_again(1 - user.0);\n        }\n        if let Some((num, den)) = effects.heal",
+  "new": "        }\n        if let Some((num, den)) = effects.heal"
+ },
+ {
+  "name": "g1-sleep-wake-turn",
+  "old": "            mon.status_time = mon.status_time.saturating_sub(1);\n            self.st_mut(side, user).volatiles.locks.clear_last_move();\n            return false;",
+  "new": "            mon.status_time = mon.status_time.saturating_sub(1);\n            self.st_mut(side, user).volatiles.locks.clear_last_move();\n            if self.mon(side, user).status_time > 0 {\n                return false;\n            }"
+ },
+ {
+  "name": "g1-par-chance",
+  "old": "        if status == Status::Paralysis && self.rng.chance(63, 256) {",
+  "new": "        if status == Status::Paralysis && self.rng.chance(64, 256) {"
+ },
+ {
+  "name": "g1-self-target-plus-one",
+  "old": "            if data.target == MoveTarget::SelfTarget {\n                a += 1;\n            }",
+  "new": "            if data.target == MoveTarget::SelfTarget {\n                a += 0;\n            }",
+  "note": "unobservable: no gen 1 move aimed at its user has a numeric accuracy (all `true`)"
+ },
+ {
+  "name": "g1-invulnerable-swift",
+  "old": "            && !matches!(data.id.as_str(), \"swift\" | \"transform\")",
+  "new": "            && !matches!(data.id.as_str(), \"transform\")"
+ },
+ {
+  "name": "g1-sub-hp-plus-one",
+  "old": "            let hp = self.mon(target.0, target.1).max_hp() / 4 + 1;",
+  "new": "            let hp = self.mon(target.0, target.1).max_hp() / 4;"
+ },
+ {
+  "name": "g1-sub-broken-no-self",
+  "file": "crates/engine-all/src/turn/gen1.rs",
+  "old": "                    if effects.self_volatile.as_deref() == Some(\"partialtrappinglock\") {\n                        self.gen1_self_effects(user, effects, data);\n                    }\n                    return Some(0);",
+  "new": "                    self.gen1_self_effects(user, effects, data);\n                    return Some(0);"
+ },
+ {
+  "name": "g1-counter-double",
+  "old": "                return Gen1Damage::Amount(2 * u32::from(self.last_damage));",
+  "new": "                return Gen1Damage::Amount(u32::from(self.last_damage));"
+ },
+ {
+  "name": "g1-rage-boost",
+  "file": "crates/engine-all/src/turn/gen1.rs",
+  "old": "            self.gen1_boost(target, &[1, 0, 0, 0, 0, 0, 0]);\n        }\n        if let Some(mut boosts) = effects.boosts",
+  "new": "            \n        }\n        if let Some(mut boosts) = effects.boosts"
+ },
+ {
+  "name": "g1-thrash-confusion",
+  "old": "                    self.add_volatile(user, \"confusion\", user);\n                    rampage_ended = true;",
+  "new": "                    rampage_ended = true;"
+ },
+ {
+  "name": "g1-mimic-slot",
+  "file": "crates/engine-all/src/turn/gen1.rs",
+  "old": "            let slot = self.sides[user.0].gen1.slot;\n            // A transformed user's slot is its copy of the target's (Transform's 5 PP kept).\n            if self.st(user.0, user.1).transform.species.is_some() {",
+  "new": "            let slot = 0;\n            // A transformed user's slot is its copy of the target's (Transform's 5 PP kept).\n            if self.st(user.0, user.1).transform.species.is_some() {"
+ },
+ {
+  "name": "g1-conversion",
+  "old": "            let types = self.types(target.0, target.1).to_vec();",
+  "new": "            let types = self.types(user.0, user.1).to_vec();"
+ },
+ {
+  "name": "g1-leech-seed-counter",
+  "old": "            let base_max = u32::from(self.base_max_hp(side, user));\n            let amount = (base_max / 16).max(1) * counter;",
+  "new": "            let base_max = u32::from(self.base_max_hp(side, user));\n            let amount = (base_max / 16).max(1);"
+ },
+ {
+  "name": "g1-switch-in-damage",
+  "old": "            self.deal_damage(side, pokemon, (max_hp / 16).max(1));\n        }\n    }",
+  "new": "        }\n    }"
+ },
+ {
+  "name": "g1-skip-lastdamage",
+  "old": "            if !SKIP_LASTDAMAGE.contains(&data.id.as_str()) {\n                self.last_damage = 0;\n            }",
+  "new": "            self.last_damage = 0;"
+ },
+ {
+  "name": "g1-transform-modified",
+  "old": "            self.st_mut(side, user).modified = them.modified;",
+  "new": "            let _ = them.modified;"
+ },
+ {
+  "name": "g1-reset-drops",
+  "old": "            Status::Paralysis => self.gen1_modify_stat(stat::SPE, 0.25),\n            Status::Burn => self.gen1_modify_stat(stat::ATK, 0.5),\n            _ => {}\n        }\n    }",
+  "new": "            _ => {}\n        }\n    }"
+ }
+]

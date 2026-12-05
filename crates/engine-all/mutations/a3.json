@@ -1,0 +1,588 @@
+[
+ {
+  "name": "armor",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                Ability::BattleArmor | Ability::ShellArmor\n            );",
+  "new": "                Ability::NoAbility\n            );"
+ },
+ {
+  "name": "unaware-atk",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        if self.unaware_ignores((side, user), target, true) {\n            atk_stage = 0;\n        }",
+  "new": ""
+ },
+ {
+  "name": "unaware-def",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        if self.unaware_ignores((side, user), target, false)\n            || target == (side, user)",
+  "new": "        if false\n            || target == (side, user)"
+ },
+ {
+  "name": "unaware-acc",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        let accuracy_stage = if self.unaware_ignores((side, user), target, true) {",
+  "new": "        let accuracy_stage = if false {"
+ },
+ {
+  "name": "unaware-eva",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        let evasion = if self.ignores_evasion(side, user, data)\n            || self.unaware_ignores((side, user), target, false)\n        {",
+  "new": "        let evasion = if self.ignores_evasion(side, user, data)\n        {"
+ },
+ {
+  "name": "unaware-hp",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            && self.mon(holder.0, holder.1).hp > 0\n            && self.breakable_ability(holder.0, holder.1) == Ability::Unaware",
+  "new": "            && self.breakable_ability(holder.0, holder.1) == Ability::Unaware"
+ },
+ {
+  "name": "unaware-active",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            && (offensive || active == target)\n            && self.slot_of(user.0, user.1).is_some()\n",
+  "new": "            && (offensive || active == target)\n",
+  "note": "equivalent: a user that is not active reads as NOT_ACTIVE (no boosts, no ability), so there is nothing for Unaware to ignore"
+ },
+ {
+  "name": "unaware-ties",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "    pub(super) fn unaware_ties(&mut self, (side, pokemon): (usize, u8)) {\n",
+  "new": "    pub(super) fn unaware_ties(&mut self, (side, pokemon): (usize, u8)) {\n        return;\n"
+ },
+ {
+  "name": "unaware-speed-ties",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "        self.unaware_ties((side, pokemon));\n        if self.side_speed_ties(side)",
+  "new": "        if self.side_speed_ties(side)"
+ },
+ {
+  "name": "heavy",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            Ability::HeavyMetal => 2 * weight,",
+  "new": "            Ability::HeavyMetal =>  weight,"
+ },
+ {
+  "name": "light",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            Ability::LightMetal => weight / 2,",
+  "new": "            Ability::LightMetal => weight ,"
+ },
+ {
+  "name": "dryskin-bp",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "BasePower::Chain(applies.then_some(5120));",
+  "new": "BasePower::Chain(applies.then_some(4096));"
+ },
+ {
+  "name": "punkrock-bp",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::PunkRock if flag(\"sound\") => Some(5325),",
+  "new": "Ability::PunkRock if flag(\"sound\") => None,"
+ },
+ {
+  "name": "modatk-tie",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "handlers.push(self.handler(target, priority, sub_order::ABILITY, effect));",
+  "new": "handlers.push(self.handler(target, priority, sub_order::ITEM, effect));"
+ },
+ {
+  "name": "thickfat",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "(Ability::ThickFat, Some(Type::Fire | Type::Ice))",
+  "new": "(Ability::ThickFat, Some(Type::Fire))"
+ },
+ {
+  "name": "heatproof-atk",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            | (Ability::Heatproof | Ability::WaterBubble, Some(Type::Fire))",
+  "new": "            | (Ability::WaterBubble, Some(Type::Fire))"
+ },
+ {
+  "name": "bubble-atk",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            | (Ability::Heatproof | Ability::WaterBubble, Some(Type::Fire))",
+  "new": "            | (Ability::Heatproof, Some(Type::Fire))"
+ },
+ {
+  "name": "salt-atk",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "| (Ability::PurifyingSalt, Some(Type::Ghost))",
+  "new": "| (Ability::PurifyingSalt, Some(Type::Dark))"
+ },
+ {
+  "name": "bubble-own",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                Ability::WaterBubble if move_type == Some(Type::Water) => {\n                    StatModifier::Chain(2 * calc::MOD_1)\n                }\n",
+  "new": ""
+ },
+ {
+  "name": "furcoat",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Ability::FurCoat => StatModifier::Chain(2 * calc::MOD_1),",
+  "new": "Ability::FurCoat => StatModifier::None,"
+ },
+ {
+  "name": "furcoat-spd",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        if def == stat::DEF\n",
+  "new": "        if true\n"
+ },
+ {
+  "name": "marvel",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            Ability::MarvelScale if target_mon.status != Status::None => {",
+  "new": "            Ability::MarvelScale if false => {"
+ },
+ {
+  "name": "grasspelt",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            Ability::GrassPelt if terrain == Terrain::Grassy => {",
+  "new": "            Ability::GrassPelt if false => {"
+ },
+ {
+  "name": "weather-chain",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "StatModifier::modify_if(applies, calc::MOD_1_5);",
+  "new": "StatModifier::chain_if(applies, calc::MOD_1_5);"
+ },
+ {
+  "name": "multiscale",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                Ability::Multiscale | Ability::ShadowShield\n                    if target_mon.hp",
+  "new": "                Ability::ShadowShield\n                    if target_mon.hp"
+ },
+ {
+  "name": "filter",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                Ability::Filter | Ability::SolidRock | Ability::PrismArmor if effectiveness > 0 => {",
+  "new": "                Ability::PrismArmor if effectiveness > 0 => {"
+ },
+ {
+  "name": "fluffy-fire",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    if move_type == Some(Type::Fire) {\n                        modifier *= 2;\n                    }",
+  "new": ""
+ },
+ {
+  "name": "fluffy-contact",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    if self.makes_contact(side, user, data, used.physical) {\n                        modifier /= 2;\n                    }",
+  "new": ""
+ },
+ {
+  "name": "punkrock-dmg",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                Ability::PunkRock if data.flags.has(\"sound\") => calc::MOD_0_5,",
+  "new": ""
+ },
+ {
+  "name": "friendguard",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            let modifier = if applies { calc::MOD_0_75",
+  "new": "            let modifier = if applies { calc::MOD_1"
+ },
+ {
+  "name": "friendguard-self",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    && p != target.1\n                    && self.breakable_ability(s, p) == Ability::FriendGuard;",
+  "new": "                    && self.breakable_ability(s, p) == Ability::FriendGuard;"
+ },
+ {
+  "name": "md-order",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        for &h in &handlers {\n            let next = match h.effect {\n                Fixed(next) => next,",
+  "new": "        for &h in handlers.iter().rev() {\n            let next = match h.effect {\n                Fixed(next) => next,"
+ },
+ {
+  "name": "md-sort",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        self.sort_handlers(&mut handlers);\n        let mut modifier = calc::MOD_1;\n        for &h in &handlers {\n            let next = match h.effect {\n                Fixed(next) => next,",
+  "new": "        let mut modifier = calc::MOD_1;\n        for &h in &handlers {\n            let next = match h.effect {\n                Fixed(next) => next,"
+ },
+ {
+  "name": "dryskin-absorb",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            | (Ability::WaterAbsorb | Ability::DrySkin, Some(Type::Water))",
+  "new": "            | (Ability::WaterAbsorb, Some(Type::Water))"
+ },
+ {
+  "name": "dryskin-fail",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                let amount = quarter();\n                self.heal(s, p, amount);\n                true",
+  "new": "                let amount = quarter();\n                self.heal(s, p, amount);\n                false"
+ },
+ {
+  "name": "dryskin-sun",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                (Weather::Sun, Ability::SolarPower | Ability::DrySkin) => {",
+  "new": "                (Weather::Sun, Ability::SolarPower) => {"
+ },
+ {
+  "name": "dryskin-rain",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                (Weather::Rain, Ability::DrySkin) => {",
+  "new": "                (Weather::Rain, Ability::NoAbility) => {"
+ },
+ {
+  "name": "heatproof-burn",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                        Status::Burn if heatproof => ((max_hp / burn).max(1) / 2).max(1),\n",
+  "new": ""
+ },
+ {
+  "name": "salt-status",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "            | (_, Ability::PurifyingSalt)\n",
+  "new": ""
+ },
+ {
+  "name": "salt-yawn",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                Ability::Insomnia | Ability::VitalSpirit | Ability::PurifyingSalt => id == \"yawn\",",
+  "new": "                Ability::Insomnia | Ability::VitalSpirit => id == \"yawn\","
+ },
+ {
+  "name": "salt-rest",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                    | (_, Ability::PurifyingSalt)\n",
+  "new": ""
+ },
+ {
+  "name": "hh-restart",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            volatiles.helping_hand_restarts = volatiles.helping_hand_restarts.saturating_add(1);\n            return true;",
+  "new": "            return true;"
+ },
+ {
+  "name": "pb-steelbeam",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                Script::SteelBeam if !parental_bond => {",
+  "new": "                Script::SteelBeam => {"
+ },
+ {
+  "name": "gyro-ties",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            self.speed_stat_ties(target);\n            self.speed_stat_ties((side, user));\n        }",
+  "new": "        }"
+ },
+ {
+  "name": "glaive-chilly",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            volatiles.one_turn.has(OneTurn::CHILLY_RECEPTION),\n            100,",
+  "new": "            volatiles.one_turn.has(OneTurn::CHILLY_RECEPTION),\n            99,"
+ },
+ {
+  "name": "speed-fainted",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        if self.slot_of(side, pokemon).is_none() || self.mon(side, pokemon).fainted() {\n            return;\n        }",
+  "new": "        if self.slot_of(side, pokemon).is_none() {\n            return;\n        }"
+ },
+ {
+  "name": "hw-dormant",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "        if !*present || !swap && *dormant || gen7 && swap {",
+  "new": "        if !*present || gen7 && swap {"
+ },
+ {
+  "name": "mb-half",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    150 * u32::from(taken)\n",
+  "new": "                    100 * (3 * u32::from(taken) / 2)\n"
+ },
+ {
+  "name": "twoturn-called",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        let target_loc = if caller_slot.is_none() {",
+  "new": "                        let target_loc = if true {"
+ },
+ {
+  "name": "curse-none",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            && target.is_none_or(|t| {\n                self.rules.generation >= 9\n                    && t.0 == side\n                    && (t != (side, user) || !self.champions())\n            });",
+  "new": "            && target.is_some_and(|t| {\n                self.rules.generation >= 9\n                    && t.0 == side\n                    && (t != (side, user) || !self.champions())\n            });"
+ },
+ {
+  "name": "burnup-added",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            state.added_type = 0;\n            state.attacked_by &= !ActiveState::TYPE_NOT_KNOWN;\n        }",
+  "new": "            state.attacked_by &= !ActiveState::TYPE_NOT_KNOWN;\n        }"
+ },
+ {
+  "name": "disable-called",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": " if slot == CALLED {\n                    locks.set_disable_called();\n                } else {",
+  "new": " if slot == CALLED {\n                    locks.move_disable(None);\n                } else {"
+ },
+ {
+  "name": "syrup-skip",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                if lingering.syrup_bomb() == 0 {\n                    return false;\n                }",
+  "new": "",
+  "note": "unreachable so far: syrupbomb's Update ends it only once its source is not active, and nothing in the Residual makes a source leave (a fainted one stays active until replaced)"
+ },
+ {
+  "name": "fs-user-inactive",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        self.unaware_ties((side, user));\n        self.unaware_ties(target);",
+  "new": "        self.unaware_ties(target);\n        self.unaware_ties(target);"
+ },
+ {
+  "name": "sturdy-ohko",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                targets.retain(|&(s, p)| self.breakable_ability(s, p) != Ability::Sturdy);",
+  "new": "                targets.retain(|&(s, p)| self.breakable_ability(s, p) != Ability::NoAbility || true);"
+ },
+ {
+  "name": "sturdy-ohko-break",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                targets.retain(|&(s, p)| self.breakable_ability(s, p) != Ability::Sturdy);",
+  "new": "                targets.retain(|&(s, p)| self.ability(s, p) != Ability::Sturdy);"
+ },
+ {
+  "name": "sturdy-full",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                        && full\n                        && damage >= hp\n                        && self.breakable_ability(side, pokemon) == Ability::Sturdy",
+  "new": "                        && damage >= hp\n                        && self.breakable_ability(side, pokemon) == Ability::Sturdy"
+ },
+ {
+  "name": "sturdy-hold",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                OnDamage::Sturdy => {\n                    by_move",
+  "new": "                OnDamage::Sturdy => {\n                    false && by_move"
+ },
+ {
+  "name": "sturdy-break",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                        && self.breakable_ability(side, pokemon) == Ability::Sturdy",
+  "new": "                        && self.ability(side, pokemon) == Ability::Sturdy"
+ },
+ {
+  "name": "disguise-damage",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "                    if by_move\n                        && self.disguised(side, pokemon)\n                        && !(self.gen8_dlc1() && self.transformed(side, pokemon))\n                    {",
+  "new": "                    if false && by_move\n                        && self.disguised(side, pokemon)\n                        && !(self.gen8_dlc1() && self.transformed(side, pokemon))\n                    {"
+ },
+ {
+  "name": "disguise-break",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        self.breakable_ability(side, pokemon) == Ability::Disguise\n            && matches!(",
+  "new": "        self.ability(side, pokemon) == Ability::Disguise\n            && matches!("
+ },
+ {
+  "name": "disguise-species",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "                \"mimikyu\" | \"mimikyutotem\"\n            )",
+  "new": "                \"mimikyu\" | \"mimikyutotem\" | \"mimikyubusted\" | \"mimikyubustedtotem\"\n            )"
+ },
+ {
+  "name": "disguise-update",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "            if self.disguised(side, pokemon) && self.st(side, pokemon).ability_state != 0 {\n                self.bust_disguise(side, pokemon);\n            }",
+  "new": ""
+ },
+ {
+  "name": "disguise-busted-bit",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        let sheet = self.sheet(side, pokemon);\n        self.mon_mut(side, pokemon).set_forme_changed();\n        let stored = *sheet.forme_stats(self.mon(side, pokemon).mega_evolved());",
+  "new": "        let sheet = self.sheet(side, pokemon);\n        \n        let stored = *sheet.forme_stats(self.mon(side, pokemon).mega_evolved());"
+ },
+ {
+  "name": "disguise-types",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        state.speed = stored[stat::SPE] as i16;\n        state.set_types = [0, 0];\n",
+  "new": "        state.speed = stored[stat::SPE] as i16;\n"
+ },
+ {
+  "name": "disguise-stats",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        state.stats.copy_from_slice(&stored[1..]);\n",
+  "new": ""
+ },
+ {
+  "name": "disguise-speed",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "        state.speed = stored[stat::SPE] as i16;\n",
+  "new": "",
+  "note": "hard to stage: Mimikyu-Busted has Mimikyu's Speed, so the cached speed changes only after a Speed Swap, and updateSpeed refreshes it from the stored stats before the next action; only a speed sort between the bust and that refresh would show it"
+ },
+ {
+  "name": "disguise-hp",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "            let damage = (u32::from(self.base_max_hp(side, pokemon)) / 8).max(1);\n            self.deal_damage(side, pokemon, damage);",
+  "new": ""
+ },
+ {
+  "name": "disguise-crit",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            && !disguised\n",
+  "new": "",
+  "note": "equivalent: a hit on a disguised Mimikyu deals no damage, and nothing implemented reads the critical hit otherwise"
+ },
+ {
+  "name": "disguise-eff",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        let effectiveness = if disguised { 0 } else { type_mod };",
+  "new": "        let effectiveness = type_mod;"
+ },
+ {
+  "name": "disguise-sub",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        let disguised = (self.disguised(target.0, target.1)\n            || physical && self.ice_faced(target.0, target.1))\n            && !(target != (side, user)",
+  "new": "        let disguised = (self.disguised(target.0, target.1)\n            || physical && self.ice_faced(target.0, target.1))\n            && true || !(target != (side, user)"
+ },
+ {
+  "name": "disguise-transform",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        if state.transform.species.is_some()\n            && !state.transform.flag_cleared\n            && state.ability != Ability::NoAbility",
+  "new": "        if false\n            && !state.transform.flag_cleared\n            && state.ability != Ability::NoAbility"
+ },
+ {
+  "name": "gastro-cantsuppress",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    ability_flag(self.dex(), theirs, \"cantsuppress\")\n                        || self.item(s, p) == ItemEffect::AbilityShield",
+  "new": "                    self.item(s, p) == ItemEffect::AbilityShield"
+ },
+ {
+  "name": "gastro-copy",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    new.gastro_acid = old.gastro_acid && !ability_flag(dex, fresh.ability, \"cantsuppress\");",
+  "new": "    new.gastro_acid = old.gastro_acid;"
+ },
+ {
+  "name": "transform-busted",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "        state.transform.species.or(state.forme).unwrap_or_else(|| {\n            self.mon(side, pokemon)\n                .base_species(self.dex(), self.sheet(side, pokemon))\n        })",
+  "new": "        state.transform.species.or(state.forme).unwrap_or(self.sheet(side, pokemon).species)"
+ },
+ {
+  "name": "thermal-status",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                    | (Status::Poison | Status::Toxic, Ability::PastelVeil)\n                    | (\n                        Status::Burn,\n                        Ability::WaterBubble | Ability::ThermalExchange | Ability::WaterVeil,\n                    ) => true,",
+  "new": "                    | (Status::Poison | Status::Toxic, Ability::PastelVeil)\n                    | (\n                        Status::Burn,\n                        Ability::WaterBubble  | Ability::WaterVeil,\n                    ) => true,"
+ },
+ {
+  "name": "thermal-cure",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                | (\n                    Ability::WaterBubble | Ability::ThermalExchange | Ability::WaterVeil,\n                    Status::Burn,\n                ) => {",
+  "new": "                | (\n                    Ability::WaterBubble  | Ability::WaterVeil,\n                    Status::Burn,\n                ) => {"
+ },
+ {
+  "name": "thermal-boost",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    && self.breakable_ability(s, p) == Ability::ThermalExchange =>",
+  "new": "                    && false =>"
+ },
+ {
+  "name": "thermal-break",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    && self.breakable_ability(s, p) == Ability::ThermalExchange =>",
+  "new": "                    && true =>"
+ },
+ {
+  "name": "stalwart-target",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    || self.tracks_target(side, user))\n",
+  "new": "                    )\n"
+ },
+ {
+  "name": "stalwart-redirect",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                    || data.target != MoveTarget::Scripted && self.tracks_target(side, pokemon);",
+  "new": ";"
+ },
+ {
+  "name": "stalwart-suppress",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "            self.ability(side, pokemon),\n            Ability::Stalwart | Ability::PropellerTail",
+  "new": "            self.st(side, pokemon).ability,\n            Ability::Stalwart | Ability::PropellerTail"
+ },
+ {
+  "name": "mb-pressure",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    && (self.has_ability(s, p, Ability::Pressure)",
+  "new": "                    && (self.breakable_ability(s, p) == Ability::Pressure"
+ },
+ {
+  "name": "mb-illusion",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::Illusion => {",
+  "new": "            Ability::Illusion if self.breakable_ability(s, p) == Ability::Illusion => {"
+ },
+ {
+  "name": "mb-toxicdebris",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            Ability::ToxicDebris if physical => {",
+  "new": "            Ability::ToxicDebris if physical && self.breakable_ability(s, p) == Ability::ToxicDebris => {"
+ },
+ {
+  "name": "mb-cloudnine",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "                    && matches!(self.ability(side, p), Ability::CloudNine | Ability::AirLock)",
+  "new": "                    && matches!(self.breakable_ability(side, p), Ability::CloudNine | Ability::AirLock)"
+ },
+ {
+  "name": "mb-unnerve",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "            .any(|&(s, p)| is_unnerve(self.ability(s, p)) && self.st(s, p).ability_state != 0)",
+  "new": "            .any(|&(s, p)| is_unnerve(self.breakable_ability(s, p)) && self.st(s, p).ability_state != 0)"
+ },
+ {
+  "name": "mb-steely",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                let next = match self.ability(s, p) {\n                    Ability::SteelySpirit if move_type == Some(Type::Steel) => Some(calc::MOD_1_5),",
+  "new": "                let next = match self.breakable_ability(s, p) {\n                    Ability::SteelySpirit if move_type == Some(Type::Steel) => Some(calc::MOD_1_5),"
+ },
+ {
+  "name": "mb-fairyaura",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            } else {\n                self.ability(s, p)\n            };\n            let applies = *aura && holds == ability;",
+  "new": "            } else {\n                self.breakable_ability(s, p)\n            };\n            let applies = *aura && holds == ability;"
+ },
+ {
+  "name": "partial-boost-fails",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            state.stats_lowered |= boosts.iter().any(|&d| d < 0);\n        }\n        Some(success)",
+  "new": "            state.stats_lowered |= boosts.iter().any(|&d| d < 0);\n        }\n        Some(capped == 0 && success)"
+ },
+ {
+  "name": "recharge-loc",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "                                match state.volatiles.locks.last_move_target() {\n                                    0 => 1,\n                                    loc => loc,\n                                },",
+  "new": "                                1,"
+ },
+ {
+  "name": "defog-infiltrator",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                if self.st(s, p).volatiles.substitute == 0\n                    || !gen5 && self.infiltrator == pokemon_code(side, user)\n",
+  "new": "                if self.st(s, p).volatiles.substitute == 0\n"
+ },
+ {
+  "name": "perish-dryskin",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            return true;\n        }\n        if (s, p) != (side, user) {\n            let stopped = self.ability_try_hit((side, user), data, move_type, (s, p));",
+  "new": "            return true;\n        }\n        if (s, p) != (side, user) {\n            let stopped = self.ability_try_hit((side, user), data, None, (s, p));"
+ },
+ {
+  "name": "unnerve-ties",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        self.ability_handler_ties(&holders);\n        let healing",
+  "new": "        let healing"
+ },
+ {
+  "name": "futuremove-self",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "            return data.flags.has(\"futuremove\").then_some((side, pokemon));",
+  "new": "            return None;"
+ },
+ {
+  "name": "unaware-confusion",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        let mut boosts = self.st(side, user).boosts;\n        if self.rules.generation <= 6 && self.unaware_ignores((side, user), (side, user), true) {",
+  "new": "        let mut boosts = if self.st(side, user).ability == Ability::Unaware { [0; 7] } else { self.st(side, user).boosts };\n        if self.rules.generation <= 6 && self.unaware_ignores((side, user), (side, user), true) {"
+ },
+ {
+  "name": "snow-off",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Weather::Snow if def == stat::DEF => Some(Type::Ice),",
+  "new": "Weather::Snow if def == stat::DEF => Some(Type::Fire),"
+ }
+]

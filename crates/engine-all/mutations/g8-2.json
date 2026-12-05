@@ -1,0 +1,27 @@
+[
+ {
+  "name": "snow-warning-hail",
+  "old": "                    Ability::SnowWarning if self.rules.generation <= 8 => Weather::Hail,\n",
+  "new": ""
+ },
+ {
+  "name": "type-handler-off-field",
+  "old": "            || self.slot_of(side, pokemon).is_none()\n            || self.mon(side, pokemon).fainted()\n        {\n            return None;",
+  "new": "        {\n            return None;"
+ },
+ {
+  "name": "dancer-breaker-reset",
+  "old": "            self.ability_breaker = 0;\n            if !self.run_move_as(action, true) {",
+  "new": "            if !self.run_move_as(action, true) {"
+ },
+ {
+  "name": "instruct-shell-trap",
+  "old": "                    || one_turn.has(OneTurn::SHELL_TRAP)\n",
+  "new": ""
+ },
+ {
+  "name": "battle-bond-brought",
+  "old": "            && self.sides[1 - s]\n                .in_battle()\n                .any(",
+  "new": "            && (0..self.sides[1 - s].team_size)\n                .any("
+ }
+]

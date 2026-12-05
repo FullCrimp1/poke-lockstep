@@ -1,0 +1,383 @@
+[
+ {
+  "name": "teleport-try",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    && (self.bench(side).is_empty()\n                        || self.st(side, user).volatiles.commanded != 0",
+  "new": "                    && (false\n                        || self.st(side, user).volatiles.commanded != 0"
+ },
+ {
+  "name": "fillet-away-try-half",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "let share = if data.id == \"filletaway\" { 50 } else { 33 };",
+  "new": "let share = 33;"
+ },
+ {
+  "name": "fillet-away-cost-half",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "let share = if data.id == \"filletaway\" { 50 } else { 33 };",
+  "new": "let share = 33;"
+ },
+ {
+  "name": "heart-swap-every-stage",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "_ => &[0, 1, 2, 3, 4, 5, 6],",
+  "new": "_ => &[0, 1, 2, 3, 4],"
+ },
+ {
+  "name": "shore-up-sand",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "let factor = if self.weather() == Weather::Sand {",
+  "new": "let factor = if self.weather() == Weather::Rain {"
+ },
+ {
+  "name": "shore-up-not-fail",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                not_fail = !self.heal_by_move(s, p, amount, data);\n                did = Some(true);\n                // Gen 7's return null, not NOT_FAIL (data/mods/gen7/moves.ts): the hit fails.",
+  "new": "                did = Some(self.heal_by_move(s, p, amount, data));\n                // Gen 7's return null, not NOT_FAIL (data/mods/gen7/moves.ts): the hit fails."
+ },
+ {
+  "name": "floral-healing-grassy",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "let amount = if self.field.terrain == Terrain::Grassy {",
+  "new": "let amount = if false {"
+ },
+ {
+  "name": "floral-healing-round-up",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    max_hp.div_ceil(2)\n                };\n                not_fail = !self.heal_by_move(s, p, amount, data);",
+  "new": "                    max_hp/ 2\n                };\n                not_fail = !self.heal_by_move(s, p, amount, data);"
+ },
+ {
+  "name": "floral-healing-not-fail",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                not_fail = !self.heal_by_move(s, p, amount, data);\n                // A foe healed is stale for good (`staleness`).\n                if !not_fail && s != side {\n                    self.mon_mut(s, p).set_staleness(Pokemon::STALE_EXTERNAL);\n                }\n                did = Some(true);\n                // Gen 7's returns null, not NOT_FAIL: the hit fails.",
+  "new": "                let healed = self.heal_by_move(s, p, amount, data);\n                // A foe healed is stale for good (`staleness`).\n                if healed && s != side {\n                    self.mon_mut(s, p).set_staleness(Pokemon::STALE_EXTERNAL);\n                }\n                did = Some(healed);\n                // Gen 7's returns null, not NOT_FAIL: the hit fails."
+ },
+ {
+  "name": "ally-heal-quarter",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "max_hp()), 1024)",
+  "new": "max_hp()), 2048)"
+ },
+ {
+  "name": "ally-heal-cure",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "did = Some(self.clear_status(s, p) || healed);",
+  "new": "did = Some(healed);"
+ },
+ {
+  "name": "ally-heal-fails",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "did = Some(self.clear_status(s, p) || healed);",
+  "new": "self.clear_status(s, p);\n                did = Some(true);"
+ },
+ {
+  "name": "take-heart-cure",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "did = Some(self.clear_status(s, p) || raised);",
+  "new": "did = Some(raised);"
+ },
+ {
+  "name": "take-heart-fails",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "did = Some(self.clear_status(s, p) || raised);",
+  "new": "self.clear_status(s, p);\n                did = Some(true);"
+ },
+ {
+  "name": "burning-bulwark-burn",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        } else if shields.has(OneTurn::BURNING_BULWARK) {\n            self.try_set_status(user, Status::Burn, (s, p));",
+  "new": "        } else if shields.has(OneTurn::BURNING_BULWARK) {"
+ },
+ {
+  "name": "silk-trap-speed",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            drop[stat::SPE - 1] = -1;\n            self.boost(user, &drop, (s, p));",
+  "new": "            drop[stat::ATK - 1] = -1;\n            self.boost(user, &drop, (s, p));"
+ },
+ {
+  "name": "burning-bulwark-blocks-status",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        || (shields.has(OneTurn::KINGS_SHIELD)",
+  "new": "                        || shields.has(OneTurn::BURNING_BULWARK)\n                        || shields.has(OneTurn::SILK_TRAP)\n                        || (shields.has(OneTurn::KINGS_SHIELD)"
+ },
+ {
+  "name": "feint-breaks-new-shields",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "    pub const PROTECTING: OneTurn = OneTurn(2 | 64 | 128 | 256 | 65536 | 131072 | 262144);",
+  "new": "    pub const PROTECTING: OneTurn = OneTurn(2 | 64 | 128 | 256  | 262144);"
+ },
+ {
+  "name": "mist-handler",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "        if self.sides[side].mist > 0 {\n            handlers.push(Handler::unheld",
+  "new": "        if false {\n            handlers.push(Handler::unheld"
+ },
+ {
+  "name": "mist-own-falls",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                        && from_other\n                        && !self.infiltrates(source, side)",
+  "new": "                        && !self.infiltrates(source, side)"
+ },
+ {
+  "name": "mist-infiltrates",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                        && from_other\n                        && !self.infiltrates(source, side)",
+  "new": "                        && from_other"
+ },
+ {
+  "name": "mist-after-abilities",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            handlers.push(Handler::unheld(\n                0,\n                sub_order::SIDE_CONDITION,",
+  "new": "            handlers.push(Handler::unheld(\n                1,\n                sub_order::SIDE_CONDITION,"
+ },
+ {
+  "name": "mist-duration",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                (self.sides[side].mist, 4, ResidualEffect::Mist),\n",
+  "new": ""
+ },
+ {
+  "name": "defog-mist",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                target_side.mist = 0;\n",
+  "new": ""
+ },
+ {
+  "name": "court-change-mist",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                            (&mut a.mist, &mut b.mist),\n",
+  "new": ""
+ },
+ {
+  "name": "tar-shot-first-type",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "i8::from(tar_shot && i == 0)",
+  "new": "i8::from(tar_shot)"
+ },
+ {
+  "name": "tar-shot-fire",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "let tar_shot = t == Type::Fire && defender.volatiles.tar_shot;",
+  "new": "let tar_shot = defender.volatiles.tar_shot;"
+ },
+ {
+  "name": "tar-shot-tera",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": " || id == \"tarshot\")",
+  "new": ")"
+ },
+ {
+  "name": "tar-shot-baton-pass",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    new.tar_shot = old.tar_shot;\n",
+  "new": ""
+ },
+ {
+  "name": "lunar-dance-pp",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                    *self.pp_mut(side, pokemon, i) = self.max_pp_of(side, pokemon, i);\n",
+  "new": ""
+ },
+ {
+  "name": "lunar-dance-pp-only",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": " && mon.status == Status::None && !pp_used\n        {",
+  "new": " && mon.status == Status::None \n        {"
+ },
+ {
+  "name": "curse-self-roll",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            self.rng.skip(100);\n            self.boost((side, user), &[1, 1, 0, 0, -1, 0, 0], (side, user));",
+  "new": "            self.boost((side, user), &[1, 1, 0, 0, -1, 0, 0], (side, user));"
+ },
+ {
+  "name": "curse-volatile",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "did = Some(self.add_volatile((s, p), \"curse\", (side, user)));",
+  "new": "did = Some(true);"
+ },
+ {
+  "name": "curse-resolved-normal",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "                    && data.target == MoveTarget::SelfTarget\n                    && self.champions()\n",
+  "new": "                    && data.target == MoveTarget::SelfTarget\n"
+ },
+ {
+  "name": "curse-at-self-random",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "(t != (side, user) || !self.champions())",
+  "new": "t != (side, user)",
+  "note": "getTarget never gives a `normal` move its own user's position (validTargetLoc), so a Ghost type's Curse is never aimed at itself in the base game: equivalent."
+ },
+ {
+  "name": "ivy-cudgel-masks",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    \"Ogerpon-Wellspring\" | \"Ogerpon-Wellspring-Tera\" => Type::Water,\n",
+  "new": ""
+ },
+ {
+  "name": "conversion-has-type",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    !self.types(s, p).contains(&t) && self.set_types(s, p, &[t])",
+  "new": "                    self.set_types(s, p, &[t])"
+ },
+ {
+  "name": "conversion-2-resists",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "(chart.effectiveness(a, &[t]) < 0 || chart.immune(a, &[t]))",
+  "new": "(chart.effectiveness(a, &[t]) > 0 || chart.immune(a, &[t]))"
+ },
+ {
+  "name": "conversion-2-draw",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "resisting[self.rng.sample(resisting.len())]",
+  "new": "resisting[0]"
+ },
+ {
+  "name": "conversion-2-own-types",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                                && (keep_own || !own.contains(&t))\n",
+  "new": ""
+ },
+ {
+  "name": "last-used-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                .map_or(typeless, |t| t as u8 + 1);",
+  "new": "                .map_or(typeless, |_| Type::Normal as u8 + 1);"
+ },
+ {
+  "name": "sketch-for-good",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if sketch {\n            let mon = self.mon_mut(side, user);",
+  "new": "        if false {\n            let mon = self.mon_mut(side, user);"
+ },
+ {
+  "name": "mimic-pp",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            state.mimic_pp = mimic_pp;",
+  "new": "            state.mimic_pp = mimic_pp * 8 / 5;"
+ },
+ {
+  "name": "copy-known-move",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": " || own.contains(&last)\n",
+  "new": "\n"
+ },
+ {
+  "name": "copy-last-move-gone",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            state.volatiles.locks.set_last_move(CALLED);\n",
+  "new": ""
+ },
+ {
+  "name": "doodle-failroleplay",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "if !ability_flag(dex, theirs, \"failroleplay\") {",
+  "new": "if true {"
+ },
+ {
+  "name": "doodle-not-fail",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                not_fail = !success;\n                did = Some(true);",
+  "new": "                did = Some(success);"
+ },
+ {
+  "name": "pledge-waits",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                if let Some(index) = ally_pledge {\n",
+  "new": "                if let Some(index) = ally_pledge.filter(|_| false) {\n"
+ },
+ {
+  "name": "pledge-same-kind",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        && pledge_code(self.aimed_move_data(&a)) != own\n",
+  "new": "\n"
+ },
+ {
+  "name": "pledge-power",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Script::Pledge if self.move_pledge_combo(side, user, data).is_some() => 150,",
+  "new": "Script::Pledge if self.move_pledge_combo(side, user, data).is_some() => 80,"
+ },
+ {
+  "name": "pledge-stab",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "            || self.move_pledge_combo(side, user, data).is_some();",
+  "new": ";"
+ },
+ {
+  "name": "pledge-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            Some(combo.move_type())",
+  "new": "            Some(data.move_type)"
+ },
+ {
+  "name": "sea-of-fire-set",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    self.sides[s].fire_pledge = 4;",
+  "new": "                    self.sides[s].fire_pledge = 0;"
+ },
+ {
+  "name": "swamp-set",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    self.sides[s].grass_pledge = 4;",
+  "new": "                    self.sides[s].grass_pledge = 0;"
+ },
+ {
+  "name": "rainbow-set",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            self.sides[side].water_pledge = 4;",
+  "new": "            self.sides[side].water_pledge = 0;"
+ },
+ {
+  "name": "sea-of-fire-fire-types",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    if !self.types(s, p).contains(&Type::Fire) {",
+  "new": "                    if true {"
+ },
+ {
+  "name": "sea-of-fire-damage",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "                    if !self.types(s, p).contains(&Type::Fire) {\n                        let max_hp = u32::from(self.base_max_hp(s, p));\n                        self.deal_damage(s, p, (max_hp / 8).max(1));\n                    }\n                    true\n                }\n                // G-Max Cannonade's, Vine Lash's, Wildfire's and Volcalith's onResidual: 1/6 of",
+  "new": "                    if !self.types(s, p).contains(&Type::Fire) {\n                        let max_hp = u32::from(self.base_max_hp(s, p));\n                        self.deal_damage(s, p, (max_hp / 16).max(1));\n                    }\n                    true\n                }\n                // G-Max Cannonade's, Vine Lash's, Wildfire's and Volcalith's onResidual: 1/6 of"
+ },
+ {
+  "name": "swamp-speed",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "(self.sides[side].grass_pledge > 0, calc::MOD_1 / 4),",
+  "new": "(self.sides[side].grass_pledge > 0, calc::MOD_1 / 2),"
+ },
+ {
+  "name": "rainbow-doubles",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "let doubled = |c: u8| u32::from(c) * if rainbow { 2 } else { 1 };",
+  "new": "let doubled = |c: u8| u32::from(c);"
+ },
+ {
+  "name": "pledge-pressure",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if caller_slot.is_none() && self.move_pledge != 0 && data.script == Script::Pledge {",
+  "new": "        if false {",
+  "note": "Pressure charges the combining pledge's slot only when the user also knows the other pledge; no scenario sets that up (left to the sweeps)."
+ },
+ {
+  "name": "pledge-court-change",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                            (&mut a.water_pledge, &mut b.water_pledge),\n",
+  "new": ""
+ },
+ {
+  "name": "metronome-pool-draw",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    }\n                }\n                if pool.is_empty() {\n                    break 'used true;\n                }\n                let called = pool[self.rng.sample(pool.len())];\n                self.st_mut(side, user).called_move = Some(called);\n                let called_data = self.move_data(side, user, CALLED);\n                let called_data = self.called_as_z(side, user, data, called_data);\n                // (A Z-Move's call aims as the called move's Z-Move: see Sleep Talk's.)\n                let aim = if called_data.is_z {",
+  "new": "                    }\n                }\n                if pool.is_empty() {\n                    break 'used true;\n                }\n                let called = pool[0];\n                self.st_mut(side, user).called_move = Some(called);\n                let called_data = self.move_data(side, user, CALLED);\n                let called_data = self.called_as_z(side, user, data, called_data);\n                // (A Z-Move's call aims as the called move's Z-Move: see Sleep Talk's.)\n                let aim = if called_data.is_z {"
+ },
+ {
+  "name": "metronome-protean",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            && !data.script.calls_move()\n            && let Some(t) = move_type",
+  "new": "            && !(data.script.calls_move() && data.script != Script::Metronome)\n            && let Some(t) = move_type",
+  "note": "The engine runs Metronome's onHit before its PrepareHit step (as for Copycat and Sleep Talk), so Protean is never reached for Metronome itself: equivalent."
+ }
+]

@@ -1,0 +1,60 @@
+Squawkabilly (Squawkabilly-Yellow) (F) @ Sharp Beak  
+Ability: Intimidate  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 SpD  
+Relaxed Nature  
+- Brave Bird  
+- Pounce  
+- Quick Attack  
+- Endeavor  
+
+Noivern (M) @ Choice Scarf  
+Ability: Frisk  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 SpD  
+Quiet Nature  
+- Draco Meteor  
+- Switcheroo  
+- Air Slash  
+- Hyper Voice  
+
+Pikachu (F) @ Light Ball  
+Ability: Lightning Rod  
+Level: 50  
+EVs: 32 SpA / 2 SpD / 32 Spe  
+Modest Nature  
+- Thunderbolt  
+- Alluring Voice  
+- Encore  
+- Volt Tackle  
+
+Torterra (F) @ Leftovers  
+Ability: Shell Armor  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Lax Nature  
+- Bullet Seed  
+- Hard Press  
+- Frenzy Plant  
+- Sandstorm  
+
+Reuniclus (M) @ Twisted Spoon  
+Ability: Regenerator  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 Spe  
+Modest Nature  
+- Psychic  
+- Charm  
+- Safeguard  
+- Grass Knot  
+
+Glaceon (M) @ Never-Melt Ice  
+Ability: Ice Body  
+Level: 50  
+EVs: 32 HP / 2 Def / 32 SpA  
+Quiet Nature  
+- Freeze-Dry  
+- Facade  
+- Charm  
+- Icy Wind  
+

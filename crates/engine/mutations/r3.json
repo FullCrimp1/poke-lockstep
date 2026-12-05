@@ -1,0 +1,32 @@
+[
+ {
+  "name": "r3-level-zero",
+  "file": "crates/engine/src/battle.rs",
+  "old": "            level: if set.level == 0 { 50 } else { set.level },\n",
+  "new": "            level: set.level,\n"
+ },
+ {
+  "name": "r3-instruct-called",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                    slot < STRUGGLE || (slot == CALLED && self.st(s, p).called_move.is_some())\n",
+  "new": "                    slot < STRUGGLE\n"
+ },
+ {
+  "name": "r3-called-nopp",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        if action.move_slot == CALLED && !locked {\n            self.set_move_result(side, user, MoveResult::Failure);\n            return;\n        }\n",
+  "new": ""
+ },
+ {
+  "name": "r3-terrain-pulse-grounded",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        self.move_facts.set_user_grounded(grounded);\n",
+  "new": ""
+ },
+ {
+  "name": "r3-sucker-punch-recharge",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        let recharging = self.st(s, p).volatiles.must_recharge > 0;\n",
+  "new": "        let recharging = false;\n"
+ }
+]

@@ -1,0 +1,106 @@
+[
+ {
+  "name": "aura-guard",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                Ability::AuraGuard if self.makes_contact(side, user, data, used.physical) => {\n                    calc::MOD_0_5\n                }\n",
+  "new": ""
+ },
+ {
+  "name": "mega-sol-off",
+  "file": "crates/engine/src/turn/field.rs",
+  "old": "        self.active_pokemon != 0 && {",
+  "new": "        false && {"
+ },
+ {
+  "name": "mega-sol-active-pokemon",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        // setActiveMove (before BeforeMove): the user is `activePokemon`.\n        self.active_pokemon = pokemon_code(side, user);\n",
+  "new": "        // setActiveMove (before BeforeMove): the user is `activePokemon`.\n",
+  "note": "equivalent: between runMove's setActiveMove and useMoveInner's only BeforeMove runs, and nothing there reads the effective weather (a confusion self-hit's getConfusionDamage runs no ModifyDef or ModifySpD, so no sand or snow boost; mega-sol-off covers Mega Sol itself)"
+ },
+ {
+  "name": "mega-sol-clear",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "        self.active_pokemon = 0;\n",
+  "new": "",
+  "note": "equivalent: activePokemon is only read while a move is in use (Mega Sol's weather, Disable's turn count), and everything that uses a move sets it first: runMove, useMoveInner and Future Sight's hit (mega-sol-future-sight)"
+ },
+ {
+  "name": "mega-sol-weather-ball-type",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            Some(match self.move_weather() {",
+  "new": "            Some(match self.weather() {"
+ },
+ {
+  "name": "mega-sol-weather-ball-power",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "            Script::WeatherBall if self.move_weather() != Weather::None => 2 * base,",
+  "new": "            Script::WeatherBall if self.weather() != Weather::None => 2 * base,"
+ },
+ {
+  "name": "mega-sol-solar-beam-power",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "                        self.move_weather(),\n                        Weather::Rain | Weather::Sand | Weather::Snow",
+  "new": "                        self.weather(),\n                        Weather::Rain | Weather::Sand | Weather::Snow"
+ },
+ {
+  "name": "mega-sol-stat-boost",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "            let applies = self.move_weather() == self.field.weather",
+  "new": "            let applies = self.weather() == self.field.weather"
+ },
+ {
+  "name": "mega-sol-damage",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "        let weather = match (self.move_weather(), move_type) {",
+  "new": "        let weather = match (self.weather(), move_type) {"
+ },
+ {
+  "name": "mega-sol-growth",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "data.script == Script::Growth && self.move_weather() == Weather::Sun",
+  "new": "data.script == Script::Growth && self.weather() == Weather::Sun"
+ },
+ {
+  "name": "mega-sol-synthesis",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                let factor = match self.move_weather() {",
+  "new": "                let factor = match self.weather() {"
+ },
+ {
+  "name": "mega-sol-charge",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    let weather = self.move_weather();\n                    let at_once",
+  "new": "                    let weather = self.weather();\n                    let at_once"
+ },
+ {
+  "name": "mega-sol-accuracy",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "        if data.script == Script::RainAccuracy {\n            self.move_weather()",
+  "new": "        if data.script == Script::RainAccuracy {\n            self.weather()"
+ },
+ {
+  "name": "mega-sol-blizzard",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "        if data.script == Script::RainAccuracy {\n            self.move_weather()\n        } else {\n            self.weather()\n        }",
+  "new": "        self.move_weather()"
+ },
+ {
+  "name": "white-herb-start",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "            ItemEffect::WhiteHerb => self.white_herb_start(side, pokemon),",
+  "new": "            ItemEffect::WhiteHerb => self.white_herb(side, pokemon),"
+ },
+ {
+  "name": "snore-asleep-hits",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    && data.script != Script::Snore\n",
+  "new": ""
+ },
+ {
+  "name": "mega-sol-future-sight",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        self.active_pokemon = pokemon_code(side, user);\n        self.active_target = pokemon_code(target.0, target.1);",
+  "new": "        self.active_target = pokemon_code(target.0, target.1);"
+ }
+]

@@ -1,0 +1,140 @@
+[
+ {
+  "name": "ally-switch-gen8",
+  "old": "                && self.rules.generation >= 9\n                && !self.ally_switch_prepare(side, user)",
+  "new": "                && !self.ally_switch_prepare(side, user)"
+ },
+ {
+  "name": "charge-after-move-gen8",
+  "old": "        if (self.rules.generation <= 8\n            || self.move_type(side, user, data, struggle) == Some(Type::Electric))",
+  "new": "        if (self.move_type(side, user, data, struggle) == Some(Type::Electric))"
+ },
+ {
+  "name": "charge-aborted-gen8",
+  "old": "            && (data.move_type == Type::Electric || self.rules.generation <= 8)",
+  "new": "            && (data.move_type == Type::Electric)"
+ },
+ {
+  "name": "sword-every-start",
+  "old": "                if self.rules.generation <= 8 || !self.mon(side, pokemon).sword_boost() =>",
+  "new": "                if !self.mon(side, pokemon).sword_boost() =>"
+ },
+ {
+  "name": "shield-every-start",
+  "old": "                if self.rules.generation <= 8 || !self.mon(side, pokemon).shield_boost() =>",
+  "new": "                if !self.mon(side, pokemon).shield_boost() =>"
+ },
+ {
+  "name": "protean-every-move",
+  "old": "            && (self.rules.generation <= 8 || self.st(side, user).ability_state == 0)",
+  "new": "            && (self.st(side, user).ability_state == 0)"
+ },
+ {
+  "name": "transistor-gen8",
+  "old": "                    StatModifier::Chain(if self.rules.generation <= 8 {\n                        calc::MOD_1_5",
+  "new": "                    StatModifier::Chain(if self.rules.generation <= 8 {\n                        5325"
+ },
+ {
+  "name": "heatproof-no-stat-gen8",
+  "old": "            Ability::Heatproof if self.rules.generation <= 8 => None,\n",
+  "new": ""
+ },
+ {
+  "name": "heatproof-base-power-gen8",
+  "old": "            let effect = BasePower::Chain(applies.then_some(calc::MOD_0_5));\n            handlers.push(self.handler(target, 18, sub_order::ABILITY, effect));",
+  "new": "            let effect = BasePower::Chain(applies.then_some(calc::MOD_1));\n            handlers.push(self.handler(target, 18, sub_order::ABILITY, effect));"
+ },
+ {
+  "name": "heatproof-mold-breaker-gen8",
+  "old": "                && self.breakable_ability(target.0, target.1) == Ability::Heatproof;",
+  "new": "                && self.ability(target.0, target.1) == Ability::Heatproof;"
+ },
+ {
+  "name": "illuminate-try-boost-gen8",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            Ability::Illuminate if self.rules.generation <= 8 || self.gen9_predlc() => {}\n",
+  "new": ""
+ },
+ {
+  "name": "illuminate-evasion-gen8",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    Ability::Illuminate => self.rules.generation >= 9 && !self.gen9_predlc(),",
+  "new": "                    Ability::Illuminate => true && !self.gen9_predlc(),"
+ },
+ {
+  "name": "battle-bond-ash",
+  "old": "            if self.rules.generation <= 8 {\n                let ash = self.dex().species_id(\"greninjaash\").expect(\"in the dex\");",
+  "new": "            if false {\n                let ash = self.dex().species_id(\"greninjaash\").expect(\"in the dex\");"
+ },
+ {
+  "name": "ash-regression",
+  "old": "|| id.starts_with(\"ogerpon\") || id == \"greninjaash\"",
+  "new": "|| id.starts_with(\"ogerpon\")"
+ },
+ {
+  "name": "water-shuriken-power",
+  "old": "            Script::WaterShuriken if self.ash_greninja(side, user) => base + 5,\n",
+  "new": ""
+ },
+ {
+  "name": "water-shuriken-hits",
+  "old": "                    if data.script == Script::WaterShuriken && self.ash_greninja(side, user) =>\n                {\n                    3\n                }",
+  "new": "                    if data.script == Script::WaterShuriken && self.ash_greninja(side, user) =>\n                {\n                    2\n                }"
+ },
+ {
+  "name": "mimikyu-regression",
+  "old": "                if mimikyu && mon.forme_changed() && !transformed {\n                    mon.clear_forme_changed();\n                }\n",
+  "new": ""
+ },
+ {
+  "name": "web-source-gen8",
+  "old": "                let source = if self.rules.generation <= 8 {\n                    self.sides[side].hazards.web_source()",
+  "new": "                let source = if false {\n                    self.sides[side].hazards.web_source()"
+ },
+ {
+  "name": "web-source-set",
+  "old": "                            self.sides[1 - side].hazards.set_web_source((side, user));\n",
+  "new": ""
+ },
+ {
+  "name": "web-source-cleared",
+  "old": "            Hazard::StickyWeb => self.web_source = 0,\n",
+  "new": "",
+  "note": "Tidiness only: the source is read only while the web is up, and a web set again records its new setter (the source of a web that is gone is never read)."
+ },
+ {
+  "name": "griseous-orb-stays-gen8",
+  "old": "            \"griseousorb\" if self.handlers.iter().any(|h| h == \"onTakeItem\") => Some(\"Giratina\"),\n",
+  "new": ""
+ },
+ {
+  "name": "secondary-wraps-gen8",
+  "old": "                let wrapped = |chance: u32| if wraps { chance % 256 } else { chance };",
+  "new": "                let wrapped = |chance: u32| if wraps { chance } else { chance };"
+ },
+ {
+  "name": "transform-keeps-last-move",
+  "old": "                called_move = old_moves[usize::from(slot)];\n",
+  "new": ""
+ },
+ {
+  "name": "left-counted",
+  "old": "            .filter(|&i| !self.mon(side, i).fainted() && !self.mon(side, i).left_counted())",
+  "new": "            .filter(|&i| !self.mon(side, i).fainted())"
+ },
+ {
+  "name": "yawn-source",
+  "old": "                    let source = lingering.yawn_source();\n",
+  "new": "                    let source = (side, pokemon);\n"
+ },
+ {
+  "name": "yawn-safeguard",
+  "old": "                    !yawn && source != target && !self.infiltrates(source, side)",
+  "new": "                    source != target && !self.infiltrates(source, side)"
+ },
+ {
+  "name": "yawn-flower-veil",
+  "old": "                        !yawn\n                            && source != target\n                            && self.types(side, pokemon).contains(&Type::Grass)",
+  "new": "                        source != target\n                            && self.types(side, pokemon).contains(&Type::Grass)"
+ }
+]

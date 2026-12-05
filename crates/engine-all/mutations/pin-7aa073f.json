@@ -1,0 +1,199 @@
+[
+ {
+  "name": "pin2-trap-immune-gen6",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "self.rules.generation >= 6 && self.types(side, pokemon).contains(&Type::Ghost)",
+  "new": "self.types(side, pokemon).contains(&Type::Ghost)"
+ },
+ {
+  "name": "pin2-trap-immune-ghost",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "self.rules.generation >= 6 && self.types(side, pokemon).contains(&Type::Ghost)",
+  "new": "self.rules.generation >= 6 && false"
+ },
+ {
+  "name": "pin2-trap-choice",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "            && !self.trapping_immune(side, pokemon)\n    }",
+  "new": "    }"
+ },
+ {
+  "name": "pin2-mean-look-try-immunity",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "if matches!(data.script, Script::Octolock | Script::MeanLook) {",
+  "new": "if data.script == Script::Octolock {"
+ },
+ {
+  "name": "pin2-jaw-lock-immune",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                && !self.trapping_immune(side, user)\n                && !self.trapping_immune(s, p)\n                && self.st(side, user)",
+  "new": "                && self.st(side, user)"
+ },
+ {
+  "name": "pin2-jaw-lock-trapped",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                && self.st(side, user).volatiles.traps.trapped_by() == 0\n                && self.st(s, p).volatiles.traps.trapped_by() == 0\n",
+  "new": ""
+ },
+ {
+  "name": "pin2-spirit-shackle-immune",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    && !self.mon(side, user).fainted()\n                    && !self.trapping_immune(s, p)\n",
+  "new": "                    && !self.mon(side, user).fainted()\n"
+ },
+ {
+  "name": "pin2-maybe-trap-ghost",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "let ghost = self.trapping_immune(side, pokemon);",
+  "new": "let ghost = false;"
+ },
+ {
+  "name": "pin2-baton-pass-trapped-gen7",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    if dex.meta.generation <= 7 {\n        new.traps.set_trapped_by",
+  "new": "    if dex.meta.generation <= 4 {\n        new.traps.set_trapped_by"
+ },
+ {
+  "name": "pin2-last-resort-disable",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "                && !self.last_resort_ready(side, pokemon).0\n",
+  "new": "                && false\n"
+ },
+ {
+  "name": "pin2-flash-fire-any-ability",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "&& (self.champions() || user_ability == Ability::FlashFire);",
+  "new": "&& user_ability == Ability::FlashFire;"
+ },
+ {
+  "name": "pin2-flash-fire-no-on-end",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "Ability::FlashFire if !self.champions() => {",
+  "new": "Ability::FlashFire => {"
+ },
+ {
+  "name": "pin2-commanding-champions-only",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "self.champions() && self.st(side, pokemon).volatiles.commanding",
+  "new": "self.st(side, pokemon).volatiles.commanding"
+ },
+ {
+  "name": "pin2-random-ally-commanding",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                            && !self.mon(side, pokemon).fainted()\n                            && !self.commanding_target(s, p)\n",
+  "new": "                            && !self.mon(side, pokemon).fainted()\n",
+  "note": "getRandomTarget for an adjacentAlly move runs only for a called one from the commanded Dondozo; at the commanding Tatsugiri it would miss at the Invulnerability step, the same state as no target (sleek's pin7a-random-ally-commanding)."
+ },
+ {
+  "name": "pin2-random-foe-commanding",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                    .filter(|&(s, p)| !self.commanding_target(s, p))\n                    .collect();\n                if foes.is_empty()",
+  "new": "                    .collect();\n                if foes.is_empty()"
+ },
+ {
+  "name": "pin2-darts-loc-commanding",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "Some((s, p)) if !self.mon(s, p).fainted() && !self.commanding_target(s, p) => {",
+  "new": "Some((s, p)) if !self.mon(s, p).fainted() => {"
+ },
+ {
+  "name": "pin2-get-target-commanding",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "let gone = self.mon(s, p).fainted() || self.commanding_target(s, p);",
+  "new": "let gone = self.mon(s, p).fainted();"
+ },
+ {
+  "name": "pin2-spread-foes-commanding",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                    if !self.commanding_target(t.0, t.1) {\n                        targets.push(t);\n                    }\n",
+  "new": "                    targets.push(t);\n"
+ },
+ {
+  "name": "pin2-spread-allies-commanding",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "if t.1 != pokemon && open(self, t) {",
+  "new": "if t.1 != pokemon && !self.mon(t.0, t.1).fainted() {"
+ },
+ {
+  "name": "pin2-allies-commanding",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                .filter(|&(s, p)| !self.commanding_target(s, p))\n                .collect(),",
+  "new": "                .collect(),",
+  "note": "Howl and Life Dew from the commanded Dondozo: the commanding Tatsugiri in the list misses at the Invulnerability step, the same state as leaving it out (sleek's pin7a-allies-commanding)."
+ },
+ {
+  "name": "pin2-retarget-commanding",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "if !open(self, target) && target.0 != side {",
+  "new": "if self.mon(target.0, target.1).fainted() && target.0 != side {",
+  "note": "getTarget already sends a move aimed at a commanding foe to a random foe; one reaches getMoveTargets only when every foe left is commanding, and getRandomTarget then gives the same position back (sleek's pin7a-retarget-commanding-foe)."
+ },
+ {
+  "name": "pin2-no-target-commanding",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "if !open(self, targets[0]) && !data.flags.has(\"futuremove\") {",
+  "new": "if self.mon(targets[0].0, targets[0].1).fainted() && !data.flags.has(\"futuremove\") {"
+ },
+ {
+  "name": "pin2-smart-ally-commanding",
+  "file": "crates/engine-all/src/turn/targets.rs",
+  "old": "                        && !self.commanding_target(target.0, ally)\n",
+  "new": "",
+  "note": "Dragon Darts at a commanded Dondozo: with the Tatsugiri as second target, its miss at the Invulnerability step ends smartTarget and both hits go to Dondozo, as when it is left out (sleek's pin7a-smart-ally-commanding)."
+ },
+ {
+  "name": "pin2-snipe-shot-commanding",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    && !self.mon(s, p).fainted()\n                    && !self.commanding_target(s, p) =>",
+  "new": "                    && !self.mon(s, p).fainted() =>",
+  "note": "Equivalent since 7aa073fb2: a tracking move left on its commanding original target is retargeted by the champions getMoveTargets with the same single getRandomTarget draw, and no redirection either way (sleek's regmd-commanding-tracks-target)."
+ },
+ {
+  "name": "pin2-order-up-active",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                && (!self.champions()\n                    || self.slot_of(side, source).is_some()",
+  "new": "                && (true\n                    || self.slot_of(side, source).is_some()"
+ },
+ {
+  "name": "pin2-special-order",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            Ability::SpecialOrder => {\n                let mut raise = [0; 7];\n                raise[2] = 1;",
+  "new": "            Ability::SpecialOrder => {\n                let mut raise = [0; 7];\n                raise[2] = 0;"
+ },
+ {
+  "name": "pin2-stalwart-bypass-sub",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                self.infiltrator = pokemon_code(side, user) | Battle::BYPASS_SUB;",
+  "new": "                self.infiltrator = 0;"
+ },
+ {
+  "name": "pin2-toxic-boost-double",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "                    Some(if b.champions() {\n                        2 * calc::MOD_1",
+  "new": "                    Some(if false {\n                        2 * calc::MOD_1"
+ },
+ {
+  "name": "pin2-false-drag-out-fails-status",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                        failed[i] = refused && data.category == Category::Status;",
+  "new": "                        failed[i] = false && refused;"
+ },
+ {
+  "name": "pin2-false-drag-out-sky-drop",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                            || volatiles.commanded != 0\n                            || self\n                                .sky_drops()",
+  "new": "                            || volatiles.commanded != 0\n                            || false && self\n                                .sky_drops()"
+ },
+ {
+  "name": "pin2-bypasses-sub-infiltrator",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            || self.infiltrator & !Battle::BYPASS_SUB == pokemon_code(side, user)\n    }",
+  "new": "            || false\n    }"
+ },
+ {
+  "name": "pin2-bypasses-sub-flag",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        data.flags.has(\"bypasssub\")\n            || self.infiltrator & !Battle::BYPASS_SUB",
+  "new": "        false\n            || self.infiltrator & !Battle::BYPASS_SUB"
+ }
+]

@@ -1,0 +1,129 @@
+[
+ {
+  "name": "sr-type",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                let type_mod = chart.effectiveness(rock, &types).clamp(-6, 6);",
+  "new": "                let type_mod = 0i8;"
+ },
+ {
+  "name": "spikes-grounded",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            Hazard::Spikes if grounded && !boots => {",
+  "new": "            Hazard::Spikes if !boots => {"
+ },
+ {
+  "name": "spikes-layers",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                let share = [0, 3, 4, 6][usize::from(layers)];",
+  "new": "                let share = [0, 3, 3, 3][usize::from(layers)];"
+ },
+ {
+  "name": "tspikes-absorb",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                if types.contains(&Type::Poison) {\n                    self.sides[side].hazards.remove(Hazard::ToxicSpikes);",
+  "new": "                if types.contains(&Type::Poison) {\n                    let _ = 0;"
+ },
+ {
+  "name": "tspikes-steel",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                } else if !types.contains(&Type::Steel) && !boots {",
+  "new": "                } else if !boots {",
+  "note": "equivalent: try_set_status already refuses poison on a Steel type, with no side effects"
+ },
+ {
+  "name": "tspikes-toxic",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                    let status = if self.sides[side].hazards.toxic_spikes() >= 2 {",
+  "new": "                    let status = if self.sides[side].hazards.toxic_spikes() >= 3 {"
+ },
+ {
+  "name": "web-grounded",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            Hazard::StickyWeb if grounded && !boots => {",
+  "new": "            Hazard::StickyWeb if !boots => {"
+ },
+ {
+  "name": "hazard-order-speed",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            .map(|h| h.effect)\n            .enumerate()\n            .filter(|(_, t)| switchers.contains(t))",
+  "new": "            .map(|h| h.effect)\n            .rev()\n            .enumerate()\n            .filter(|(_, t)| switchers.contains(t))"
+ },
+ {
+  "name": "court-change-fail",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        ok &= any;\n                    }\n                    // Heal Bell",
+  "new": "                    }\n                    // Heal Bell"
+ },
+ {
+  "name": "court-screens",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                            (&mut a.reflect, &mut b.reflect),\n",
+  "new": ""
+ },
+ {
+  "name": "defog-screens",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                target_side.reflect = 0;\n",
+  "new": ""
+ },
+ {
+  "name": "defog-own",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                success |= self.sides[side].hazards.clear();\n",
+  "new": ""
+ },
+ {
+  "name": "defog-terrain",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    self.clear_terrain();\n                }\n                did = Some(success || gen5);",
+  "new": "                    \n                }\n                did = Some(success || gen5);"
+ },
+ {
+  "name": "spin-seed",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        volatiles.lingering.set_leech_seed(0);\n",
+  "new": ""
+ },
+ {
+  "name": "spin-bind",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        self.st_mut(side, user).volatiles.traps.set_bind(0, 0);\n    }",
+  "new": "        \n    }"
+ },
+ {
+  "name": "spin-hazards",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        self.sides[side].hazards.clear();\n        self.st_mut(side, user).volatiles.traps.set_bind(0, 0);",
+  "new": "        self.st_mut(side, user).volatiles.traps.set_bind(0, 0);"
+ },
+ {
+  "name": "subdamage-off",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if self.mon(side, user).hp > 0 {\n                self.after_hit(side, user, data);\n            }\n            behind_sub[i] = true;",
+  "new": "            \n            behind_sub[i] = true;"
+ },
+ {
+  "name": "tidyup-hazards",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                removed |= self.sides[1 - side].hazards.clear();\n",
+  "new": ""
+ },
+ {
+  "name": "foehits-fallback",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                hits.retain_foe_hits(|h| {",
+  "new": "                hits.retain_foe_hits(|_| false);\n                hits.retain_foe_hits(|h| {"
+ },
+ {
+  "name": "spikes-max",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "            Hazard::Spikes if self.spikes < 3 => self.spikes += 1,",
+  "new": "            Hazard::Spikes => self.spikes = (self.spikes + 1).min(3),"
+ },
+ {
+  "name": "hazard-order",
+  "file": "crates/engine-all/src/battle.rs",
+  "old": "            self.order[free] = hazard as u8;",
+  "new": "            self.order.copy_within(0..free, 1);\n            self.order[0] = hazard as u8;"
+ }
+]

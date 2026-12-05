@@ -1,0 +1,297 @@
+[
+ {
+  "name": "stored-stat-sheet",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "            Some(slot) => self.sides[side].slots[slot].stats[stat - stat::ATK],",
+  "new": "            Some(_) => self.sheet(side, pokemon).stats[stat],"
+ },
+ {
+  "name": "haze-off",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                self.st_mut(s, p).boosts = [0; 7];\n            }",
+  "new": "                \n            }"
+ },
+ {
+  "name": "clearsmog-off",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if data.script == Script::ClearSmog {\n                self.st_mut(s, p).boosts = [0; 7];",
+  "new": "            if data.script == Script::ClearSmog {\n                let _ = 0;"
+ },
+ {
+  "name": "powerswap-stages",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    \"powerswap\" => &[0, 2],\n                    \"guardswap\" => &[1, 3],",
+  "new": "                    \"powerswap\" => &[0, 0],\n                    \"guardswap\" => &[1, 3],"
+ },
+ {
+  "name": "guardswap-stages",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    \"guardswap\" => &[1, 3],",
+  "new": "                    \"guardswap\" => &[1, 1],"
+ },
+ {
+  "name": "speedswap-off",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                self.st_mut(side, user).stats[i] = theirs;\n                did = Some(true);\n            }\n            // Power Split",
+  "new": "                did = Some(true);\n            }\n            // Power Split"
+ },
+ {
+  "name": "split-round",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    let average = (total / 2) as u16;",
+  "new": "                    let average = total.div_ceil(2) as u16;"
+ },
+ {
+  "name": "powersplit-stats",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    [stat::ATK, stat::SPA]\n",
+  "new": "                    [stat::ATK, stat::ATK]\n"
+ },
+ {
+  "name": "guardsplit-stats",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    [stat::DEF, stat::SPD]\n",
+  "new": "                    [stat::DEF, stat::DEF]\n"
+ },
+ {
+  "name": "powertrick-off",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            state.stats.swap(0, stat::DEF - stat::ATK);",
+  "new": "            let _ = &state.stats;"
+ },
+ {
+  "name": "powertrick-once",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "            *flag = !*flag;\n            state.stats.swap(0, stat::DEF - stat::ATK);",
+  "new": "            if *flag { return false; }\n            *flag = true;\n            state.stats.swap(0, stat::DEF - stat::ATK);"
+ },
+ {
+  "name": "topsy-fail",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                did = Some(any);",
+  "new": "                did = Some(true);"
+ },
+ {
+  "name": "topsy-off",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                for b in boosts.iter_mut() {\n                    *b = -*b;\n                }",
+  "new": "                for b in boosts.iter_mut() {\n                    *b = *b;\n                }"
+ },
+ {
+  "name": "acu-amount",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                boosts[below[self.rng.sample(below.len())]] = 2;",
+  "new": "                boosts[below[self.rng.sample(below.len())]] = 1;"
+ },
+ {
+  "name": "acu-nodraw",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                boosts[below[self.rng.sample(below.len())]] = 2;",
+  "new": "                boosts[below[0]] = 2;"
+ },
+ {
+  "name": "fellstinger-always",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                && last_target.is_some_and(|(s, p)| self.mon(s, p).hp == 0)",
+  "new": "                && last_target.is_some()"
+ },
+ {
+  "name": "dc-dragon",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "assorted.set_dragon_cheer(if dragon { 2 } else { 1 });",
+  "new": "assorted.set_dragon_cheer(if dragon { 1 } else { 1 });"
+ },
+ {
+  "name": "fe-excl",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"focusenergy\" if assorted.dragon_cheer() > 0 => return false,",
+  "new": "\"focusenergy\" if false => return false,"
+ },
+ {
+  "name": "dc-excl",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"dragoncheer\" if assorted.focus_energy() => return false,",
+  "new": "\"dragoncheer\" if false => return false,"
+ },
+ {
+  "name": "psychup-boosts",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "        mine.boosts = theirs.boosts;\n",
+  "new": ""
+ },
+ {
+  "name": "psychup-crit",
+  "file": "crates/engine-all/src/turn/abilities.rs",
+  "old": "            .set_dragon_cheer(theirs.volatiles.assorted.dragon_cheer());",
+  "new": "            .set_dragon_cheer(0);"
+ },
+ {
+  "name": "stock-max",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                if layers >= 3 {\n                    return false;\n                }\n                let before",
+  "new": "                if layers >= 4 {\n                    return false;\n                }\n                let before",
+  "note": "equivalent: Stockpile's onTry (moves.rs) fails at 3 layers first; nothing else adds the volatile"
+ },
+ {
+  "name": "stock-track",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                    spd + u8::from(after[3] != before[3]),",
+  "new": "                    spd + 1,"
+ },
+ {
+  "name": "stock-end",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "        if def > 0 || spd > 0 {\n            let mut boosts = [0; 7];",
+  "new": "        if false {\n            let mut boosts = [0; 7];"
+ },
+ {
+  "name": "spitup-bp",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "Script::SpitUp => 100 * u32::from(source.volatiles.assorted.stockpile().0),",
+  "new": "Script::SpitUp => 100,"
+ },
+ {
+  "name": "spitup-end",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if data.script == Script::SpitUp {\n            self.end_stockpile(side, user);",
+  "new": "        if false {\n            self.end_stockpile(side, user);"
+ },
+ {
+  "name": "swallow-share",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "let share = [1024, 2048, 4096][usize::from(layers) - 1];",
+  "new": "let share = [1024, 1024, 4096][usize::from(layers) - 1];"
+ },
+ {
+  "name": "swallow-try",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                || matches!(data.script, Script::SpitUp | Script::Swallow)\n                    && layers == 0",
+  "new": "                || data.script == Script::SpitUp\n                    && layers == 0"
+ },
+ {
+  "name": "minimize-acc",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": " data.flags.has(\"minimize\")\n            && self.st(target.0, target.1).volatiles.assorted.minimize()",
+  "new": " false"
+ },
+ {
+  "name": "lockon-acc",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        turns > 0 && code == pokemon_code(target.0, target.1)",
+  "new": "        false && code == pokemon_code(target.0, target.1)"
+ },
+ {
+  "name": "lockon-duration",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": ".set_lock_on(2, code);",
+  "new": ".set_lock_on(1, code);"
+ },
+ {
+  "name": "magnetrise-ground",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "                && volatiles.assorted.magnet_rise() == 0",
+  "new": "                && true"
+ },
+ {
+  "name": "magnetrise-duration",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "\"magnetrise\" => assorted.set_magnet_rise(5),",
+  "new": "\"magnetrise\" => assorted.set_magnet_rise(4),"
+ },
+ {
+  "name": "electrify-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        let move_type = if self.st(side, user).volatiles.assorted.electrify() && !struggle\n            || self.field.ion_deluge > 0 && move_type == Some(Type::Normal)\n        {",
+  "new": "        let move_type = if false && !struggle\n            || self.field.ion_deluge > 0 && move_type == Some(Type::Normal)\n        {"
+ },
+ {
+  "name": "electrify-fail",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            || data.script == Script::Electrify\n                && !self.will_move(targets[0].0, targets[0].1)",
+  "new": "            || data.script == Script::Electrify\n                && false"
+ },
+ {
+  "name": "attract-chance",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "B::Attract => self.rng.chance(1, 2),",
+  "new": "B::Attract => self.rng.chance(1, 3),"
+ },
+ {
+  "name": "attract-gender",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "                if !matches!(genders, (Male, Female) | (Female, Male)) {",
+  "new": "                if false {"
+ },
+ {
+  "name": "attract-update",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                if self.slot_of(s, p).is_none() || self.mon(s, p).fainted() {\n                    self.st_mut(side, pokemon).volatiles.assorted.set_attract(0);",
+  "new": "                if false {\n                    self.st_mut(side, pokemon).volatiles.assorted.set_attract(0);"
+ },
+ {
+  "name": "bp-no-boosts",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    state.boosts = from.boosts;\n",
+  "new": "\n"
+ },
+ {
+  "name": "bp-powertrick-swap",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    if old.power_trick {\n        state.stats.swap(0, stat::DEF - stat::ATK);\n    }",
+  "new": "    if false {\n        state.stats.swap(0, stat::DEF - stat::ATK);\n    }"
+ },
+ {
+  "name": "bp-leechseed",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    n.set_leech_seed(o.leech_seed());\n",
+  "new": "\n"
+ },
+ {
+  "name": "bp-curse",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    n.set_curse(o.curse());\n",
+  "new": "\n"
+ },
+ {
+  "name": "bp-dragoncheer",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    n.set_dragon_cheer(o.dragon_cheer());\n",
+  "new": "\n"
+ },
+ {
+  "name": "bp-copies-minimize",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    n.set_magnet_rise(o.magnet_rise());\n",
+  "new": "    n.set_magnet_rise(o.magnet_rise());\n    n.set_minimize(o.minimize());\n"
+ },
+ {
+  "name": "bp-flag",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    mon.set_baton_pass_flag(true);",
+  "new": "                    mon.set_baton_pass_flag(false);"
+ },
+ {
+  "name": "parting-always",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            && (data.script != Script::PartingShot || parting_shot_dropped)",
+  "new": "            && true"
+ },
+ {
+  "name": "parting-drops",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                drops[0] = -1;\n                drops[2] = -1;\n                // Gen 6's switches out whatever the drops did (data/mods/gen6/moves.ts).\n                parting_shot_dropped = self.boost((s, p), &drops, (side, user)) == Some(true)",
+  "new": "                drops[0] = -1;\n                drops[2] = 0;\n                // Gen 6's switches out whatever the drops did (data/mods/gen6/moves.ts).\n                parting_shot_dropped = self.boost((s, p), &drops, (side, user)) == Some(true)"
+ },
+ {
+  "name": "chilly-switch-needs-snow",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    ok |= !self.bench(side).is_empty() && !commanded;",
+  "new": "                    ok &= !self.bench(side).is_empty() && !commanded;"
+ },
+ {
+  "name": "heal-inactive",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "        let amount = if amount > 0 && amount <= 1 { 1 } else { amount };\n        if self.mon(side, pokemon).revived_in_place() {\n            return false;\n        }\n        // Heal Block's onTryHeal.",
+  "new": "        let amount = if amount > 0 && amount <= 1 { 1 } else { amount };\n        // Heal Block's onTryHeal."
+ }
+]

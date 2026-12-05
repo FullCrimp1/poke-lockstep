@@ -1,0 +1,20 @@
+[
+ {
+  "name": "r2-trap-raw-ability",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "                    Ability::ShadowTag | Ability::ArenaTrap | Ability::MagnetPull\n                ) && match self.ability(s, p) {",
+  "new": "                    Ability::ShadowTag | Ability::MagnetPull\n                ) && match self.ability(s, p) {"
+ },
+ {
+  "name": "r2-gorilla-raw-ability",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "            || state.ability == Ability::GorillaTactics\n                && self.ability(side, pokemon) == Ability::GorillaTactics",
+  "new": "            || state.ability != Ability::GorillaTactics\n                && self.ability(side, pokemon) == Ability::GorillaTactics"
+ },
+ {
+  "name": "r2-target-kind-found",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "Some(kind) => match found.iter().flatten().find(|(k, _)| *k == kind) {",
+  "new": "Some(kind) => match found.iter().flatten().find(|(k, _)| *k != kind) {"
+ }
+]

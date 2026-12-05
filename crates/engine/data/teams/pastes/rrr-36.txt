@@ -1,0 +1,60 @@
+Gyarados (F) @ Wacan Berry  
+Ability: Intimidate  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 Spe  
+Naughty Nature  
+- Waterfall  
+- Bulldoze  
+- Iron Head  
+- Body Slam  
+
+Scrafty (F) @ Scraftinite  
+Ability: Shed Skin  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Def  
+Relaxed Nature  
+- Knock Off  
+- Fake Out  
+- Iron Head  
+- Low Sweep  
+
+Goodra (Goodra-Hisui) (F) @ Choice Scarf  
+Ability: Sap Sipper  
+Level: 50  
+EVs: 32 SpA / 2 SpD / 32 Spe  
+Hasty Nature  
+- Flash Cannon  
+- Sludge Bomb  
+- Surf  
+- Fire Blast  
+
+Chimecho (F) @ Chimechite  
+Ability: Levitate  
+Level: 50  
+EVs: 32 HP / 2 Def / 32 SpA  
+Quiet Nature  
+- Psychic  
+- Energy Ball  
+- Shadow Ball  
+- Calm Mind  
+
+Drampa (M) @ Zoom Lens  
+Ability: Cloud Nine  
+Level: 50  
+EVs: 2 HP / 32 SpA / 32 SpD  
+Quiet Nature  
+- Hyper Voice  
+- Draco Meteor  
+- Hyper Beam  
+- Glare  
+
+Raichu (Raichu-Alola) (F) @ Magnet  
+Ability: Surge Surfer  
+Level: 50  
+EVs: 2 HP / 32 SpA / 32 Spe  
+Modest Nature  
+- Thunderbolt  
+- Reflect  
+- Psychic Terrain  
+- Thunder  
+

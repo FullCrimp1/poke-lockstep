@@ -1,0 +1,27 @@
+[
+ {
+  "name": "bond-secondaries-substitute",
+  "old": "            let bond_first = used.parental_bond\n",
+  "new": "            let bond_first = !shielded\n                && used.parental_bond\n"
+ },
+ {
+  "name": "defense-0-divides",
+  "old": "    x.checked_div(u64::from(defense)).unwrap_or(0)\n",
+  "new": "    x / u64::from(defense)\n"
+ },
+ {
+  "name": "defense-0-floor",
+  "old": "                    .map_or(u64::MAX, |d| d / 50)\n",
+  "new": "                    .map_or(0, |d| d / 50)\n"
+ },
+ {
+  "name": "later-hit-immunity",
+  "old": "                if hit_number > 1\n                    && data.category != Category::Status\n",
+  "new": "                if hit_number > 99\n                    && data.category != Category::Status\n"
+ },
+ {
+  "name": "later-hit-immune-no-targets",
+  "old": "                    immune_break = !smart;\n",
+  "new": "                    immune_break = false;\n"
+ }
+]

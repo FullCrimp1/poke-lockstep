@@ -1,0 +1,191 @@
+[
+ {
+  "name": "regmd-commander-pass",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "if mon.fainted() || volatiles.lingering.commanding() {",
+  "new": "if mon.fainted() {"
+ },
+ {
+  "name": "regmd-commander-trapped",
+  "file": "crates/engine/src/turn/choices.rs",
+  "old": "if volatiles.lingering.commanding() || volatiles.lingering.commanded() != 0 {",
+  "new": "if false {"
+ },
+ {
+  "name": "regmd-commander-drag",
+  "file": "crates/engine/src/turn/switching.rs",
+  "old": "        lingering.commanding() || lingering.commanded() != 0\n",
+  "new": "        let _ = lingering;\n        false\n"
+ },
+ {
+  "name": "regmd-commander-drag-fails-status",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "} else if data.category == Category::Status && self.drag_out_refused(s, p) {",
+  "new": "} else if false {"
+ },
+ {
+  "name": "regmd-commander-invulnerable",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "        if self.st(t.0, t.1).volatiles.lingering.commanding() {\n            return data.id != \"helpinghand\";",
+  "new": "        if false {\n            return data.id != \"helpinghand\";"
+ },
+ {
+  "name": "regmd-commander-helping-hand",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            return data.id != \"helpinghand\";",
+  "new": "            return true;",
+  "note": "Helping Hand at a commanding Tatsugiri gets past the Invulnerability step, then its own onTryHit fails it (the Tatsugiri never moves): a miss and a failure leave the same state."
+ },
+ {
+  "name": "regmd-commander-boosts",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "            self.boost_by(\n                target,\n                &[2, 2, 2, 2, 2, 0, 0],",
+  "new": "            self.boost_by(\n                target,\n                &[0, 0, 0, 0, 0, 0, 0],"
+ },
+ {
+  "name": "regmd-commander-cancel",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "            self.queue.cancel(side as u8, pokemon);\n            self.add_volatile((side, pokemon), \"commanding\"",
+  "new": "            self.add_volatile((side, pokemon), \"commanding\""
+ },
+ {
+  "name": "regmd-commander-release",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "                    .set_commanding(false);\n                self.reconcile_volatile_order();",
+  "new": "                    .set_commanding(true);\n                self.reconcile_volatile_order();"
+ },
+ {
+  "name": "regmd-commander-switch-in",
+  "file": "crates/engine/src/turn/switching.rs",
+  "old": "                handlers.push((-2, rank, 7, (side, pokemon), SwitchIn::Commander));\n",
+  "new": ""
+ },
+ {
+  "name": "regmd-commander-update",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "            if self.ability(side, pokemon) == Ability::Commander {\n                self.commander_update(side, pokemon);",
+  "new": "            if false {\n                self.commander_update(side, pokemon);"
+ },
+ {
+  "name": "regmd-commander-u-turn",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            && self.st(side, user).volatiles.lingering.commanded() == 0\n            && (!self.bench(side).is_empty() || data.script == Script::RevivalBlessing)",
+  "new": "            && (!self.bench(side).is_empty() || data.script == Script::RevivalBlessing)"
+ },
+ {
+  "name": "regmd-commander-baton-pass",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                    && self.st(side, user).volatiles.lingering.commanded() == 0;",
+  "new": ";"
+ },
+ {
+  "name": "regmd-commander-shed-tail",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "                        || self.st(side, user).volatiles.lingering.commanded() != 0\n",
+  "new": ""
+ },
+ {
+  "name": "regmd-commander-chilly-reception",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "let commanded = self.st(side, user).volatiles.lingering.commanded() != 0;",
+  "new": "let commanded = false;"
+ },
+ {
+  "name": "regmd-commander-eject-button",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            || lingering.commanding()\n            || lingering.commanded() != 0\n",
+  "new": ""
+ },
+ {
+  "name": "regmd-order-up-off",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            if data.script == Script::OrderUp && !sheer_force {",
+  "new": "            if false {"
+ },
+ {
+  "name": "regmd-order-up-droopy",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "\"tatsugiridroopy\" => Lingering::ORDER_UP_DEF,",
+  "new": "\"tatsugiridroopy\" => Lingering::ORDER_UP_ATK,"
+ },
+ {
+  "name": "regmd-order-up-stretchy",
+  "file": "crates/engine/src/turn/volatiles.rs",
+  "old": "\"tatsugiristretchy\" => Lingering::ORDER_UP_SPE,",
+  "new": "\"tatsugiristretchy\" => Lingering::ORDER_UP_ATK,"
+ },
+ {
+  "name": "regmd-commanding-retarget",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "let gone = self.mon(s, p).fainted() || self.commanding(s, p);",
+  "new": "let gone = self.mon(s, p).fainted();"
+ },
+ {
+  "name": "regmd-commanding-ally-stays",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "            if gone && s == side {",
+  "new": "            if self.mon(s, p).fainted() && s == side {"
+ },
+ {
+  "name": "regmd-commanding-random-target",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "                    if !self.commanding(s, p) {",
+  "new": "                    if true {"
+ },
+ {
+  "name": "regmd-commanding-smart-target",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "Some((s, p)) if !self.mon(s, p).fainted() && !self.commanding(s, p) => Some((s, p)),",
+  "new": "Some((s, p)) if !self.mon(s, p).fainted() => Some((s, p)),"
+ },
+ {
+  "name": "regmd-commanding-tracks-target",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    && !self.mon(s, p).fainted()\n                    && !self.commanding(s, p) =>",
+  "new": "                    && !self.mon(s, p).fainted() =>",
+  "note": "Equivalent since Showdown 7aa073fb2: a tracking move left on its commanding original target is retargeted by the champions getMoveTargets, with the same single getRandomTarget draw getTarget would have made (and no redirection either way: tracksTarget)."
+ },
+ {
+  "name": "regmd-storm-drain-redirect",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "Ability::StormDrain => Some(Type::Water),",
+  "new": "Ability::StormDrain => None,"
+ },
+ {
+  "name": "regmd-storm-drain-absorb",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            (Ability::LightningRod, Some(Type::Electric))\n            | (Ability::StormDrain, Some(Type::Water)) => {",
+  "new": "            (Ability::LightningRod, Some(Type::Electric)) => {"
+ },
+ {
+  "name": "regmd-storm-drain-estimate",
+  "file": "crates/engine/src/turn/estimate.rs",
+  "old": "Ability::WaterAbsorb | Ability::DrySkin | Ability::StormDrain, Type::Water",
+  "new": "Ability::WaterAbsorb | Ability::DrySkin, Type::Water",
+  "note": "The engine's cheap damage estimate for searches (turn/estimate.rs): no scenario compares it with Showdown."
+ },
+ {
+  "name": "regmd-special-order-boost",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "                boosts[2] = 1;\n                self.boost((side, pokemon), &boosts, (side, pokemon));\n            }\n            Ability::ElectricSurge",
+  "new": "                boosts[2] = 0;\n                self.boost((side, pokemon), &boosts, (side, pokemon));\n            }\n            Ability::ElectricSurge"
+ },
+ {
+  "name": "regmd-special-order-switch-in",
+  "file": "crates/engine/src/turn/mod.rs",
+  "old": "        | Ability::CuriousMedicine\n        | Ability::Download\n        | Ability::SpecialOrder => Some(0),",
+  "new": "        | Ability::CuriousMedicine\n        | Ability::Download\n         => Some(0),"
+ },
+ {
+  "name": "regmd-stalwart-bypasssub",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "            } else if self.has_ability(side, user, Ability::Stalwart) {\n                self.infiltrator",
+  "new": "            } else if false {\n                self.infiltrator"
+ },
+ {
+  "name": "regmd-stalwart-not-infiltrating",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                self.infiltrator = pokemon_code(side, user) | Battle::BYPASS_SUB;",
+  "new": "                self.infiltrator = pokemon_code(side, user);"
+ }
+]

@@ -1,0 +1,86 @@
+[
+ {
+  "name": "pin7a-flash-fire-priority",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "handlers.push(self.handler((side, user), 5, sub_order::CONDITION, effect));",
+  "new": "handlers.push(self.handler((side, user), 0, sub_order::CONDITION, effect));",
+  "note": "Every other Attack or Special Attack modifier a Fire move meets in the pool (Blaze, Choice Band and Specs, Solar Power, Huge Power, Water Bubble, Slow Start) is 1.5x, 2x or 0.5x, and chaining any of them with Flash Fire's 1.5x is exact in either order."
+ },
+ {
+  "name": "pin7a-flash-fire-ability-check",
+  "file": "crates/engine/src/turn/damage.rs",
+  "old": "StatModifier::chain_if(move_type == Some(Type::Fire), calc::MOD_1_5);",
+  "new": "StatModifier::chain_if(move_type == Some(Type::Fire) && user_ability == Ability::FlashFire, calc::MOD_1_5);"
+ },
+ {
+  "name": "pin7a-flash-fire-on-end",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "            // its holder leaves the field.\n",
+  "new": "            // its holder leaves the field.\n            Ability::FlashFire => self.st_mut(side, pokemon).volatiles.set_flash_fire(false),\n"
+ },
+ {
+  "name": "pin7a-flash-fire-baton-pass",
+  "file": "crates/engine/src/turn/mod.rs",
+  "old": "it is not passed.)\n",
+  "new": "it is not passed.)\n    new.set_flash_fire(old.flash_fire());\n"
+ },
+ {
+  "name": "pin7a-random-ally-commanding",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "                            && !self.mon(side, pokemon).fainted()\n                            && !self.commanding(s, p)\n",
+  "new": "                            && !self.mon(side, pokemon).fainted()\n",
+  "note": "getRandomTarget for an adjacentAlly move runs only for a called one (Metronome, Copycat) from the commanded Dondozo; at the commanding Tatsugiri it would miss at the Invulnerability step, leaving the same state as no target."
+ },
+ {
+  "name": "pin7a-spread-foes-commanding",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "                    if !self.commanding(t.0, t.1) {\n                        targets.push(t);\n                    }\n",
+  "new": "                    targets.push(t);\n"
+ },
+ {
+  "name": "pin7a-spread-allies-commanding",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "if t.1 != pokemon && open(self, t) {",
+  "new": "if t.1 != pokemon && !self.mon(t.0, t.1).fainted() {"
+ },
+ {
+  "name": "pin7a-allies-commanding",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "                .filter(|&(s, p)| !self.commanding(s, p))\n",
+  "new": "",
+  "note": "Howl and Life Dew from the commanded Dondozo: the commanding Tatsugiri in the list misses at the Invulnerability step, the same state as leaving it out."
+ },
+ {
+  "name": "pin7a-retarget-commanding-foe",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "if !open(self, target) && target.0 != side {",
+  "new": "if self.mon(target.0, target.1).fainted() && target.0 != side {",
+  "note": "getTarget already sends a move aimed at a commanding foe to a random foe; one reaches getMoveTargets only when every foe left is commanding, and then getRandomTarget gives the same position back."
+ },
+ {
+  "name": "pin7a-no-target-commanding",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "if !open(self, targets[0]) && !data.flags.has(\"futuremove\") {",
+  "new": "if self.mon(targets[0].0, targets[0].1).fainted() && !data.flags.has(\"futuremove\") {"
+ },
+ {
+  "name": "pin7a-smart-ally-commanding",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "                        && !self.commanding(target.0, ally)\n",
+  "new": "",
+  "note": "Dragon Darts at a commanded Dondozo: with the Tatsugiri as second target, its miss at the Invulnerability step ends smartTarget and both hits go to Dondozo, as when it is left out."
+ },
+ {
+  "name": "pin7a-smart-target-commanding",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "                        if self.mon(target.0, target.1).hp == 0\n                            || self.commanding(target.0, target.1)\n                        {",
+  "new": "                        if self.mon(target.0, target.1).hp == 0 {",
+  "note": "Dragon Darts never has a commanding Tatsugiri as its first target: getTarget passes over it (fainted or commanding), and a redirector is never commanding."
+ },
+ {
+  "name": "pin7a-order-up-active",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                    _ if !tatsugiri_active => None,\n",
+  "new": "                    _ if !tatsugiri_active && false => None,\n"
+ }
+]

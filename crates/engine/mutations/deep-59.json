@@ -1,0 +1,56 @@
+[
+ {
+  "name": "fling-try-add-volatile",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                self.try_add_volatile_abilities((side, user), \"fling\");",
+  "new": ""
+ },
+ {
+  "name": "choicelock-try-add-volatile",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                self.try_add_volatile_abilities((side, user), \"choicelock\");",
+  "new": ""
+ },
+ {
+  "name": "gem-try-add-volatile",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            self.try_add_volatile_abilities((side, user), \"gem\");",
+  "new": ""
+ },
+ {
+  "name": "unburden-add-volatile-events",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "                self.immunity_event((side, pokemon));\n                self.try_add_volatile_abilities((side, pokemon), \"unburden\");",
+  "new": ""
+ },
+ {
+  "name": "rage-powder-immunity-event",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "                    self.immunity_event((side, user));\n                    self.has_ability(side, user, Ability::Overcoat)",
+  "new": "                    self.has_ability(side, user, Ability::Overcoat)"
+ },
+ {
+  "name": "psych-up-crit-copy-events",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "            if present {\n                self.immunity_event(user);\n                self.try_add_volatile_abilities(user, id);\n            }",
+  "new": "            if present {\n                let _ = id;\n            }"
+ },
+ {
+  "name": "try-hit-side-soundproof-sort",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                            Ability::MagicBounce | Ability::SapSipper | Ability::Soundproof\n",
+  "new": "                            Ability::MagicBounce | Ability::SapSipper\n"
+ },
+ {
+  "name": "try-hit-side-sap-sipper-sort",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                            Ability::MagicBounce | Ability::SapSipper | Ability::Soundproof\n",
+  "new": "                            Ability::MagicBounce | Ability::Soundproof\n"
+ },
+ {
+  "name": "ripen-sorted-with-unnerve",
+  "file": "crates/engine/src/turn/items.rs",
+  "old": "        if self.st(side, pokemon).ability == Ability::Berserk {\n            holders.push((side, pokemon));\n        }",
+  "new": "        if matches!(self.st(side, pokemon).ability, Ability::Berserk | Ability::Ripen) {\n            holders.push((side, pokemon));\n        }"
+ }
+]

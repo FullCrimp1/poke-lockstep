@@ -1,0 +1,7 @@
+[
+ {
+  "name": "damp-not-breakable",
+  "old": "                        && self.breakable_ability(s, p) == Ability::Damp\n",
+  "new": "                        && self.ability(s, p) == Ability::Damp\n"
+ }
+]

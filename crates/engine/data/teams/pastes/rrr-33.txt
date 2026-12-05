@@ -1,0 +1,60 @@
+Raichu (Raichu-Alola) (M) @ Magnet  
+Ability: Surge Surfer  
+Level: 50  
+EVs: 32 HP / 32 SpA / 2 Spe  
+Rash Nature  
+- Thunderbolt  
+- Nasty Plot  
+- Thunder Wave  
+- Charge Beam  
+
+Tyrantrum (F) @ Choice Scarf  
+Ability: Rock Head  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Adamant Nature  
+- Head Smash  
+- Earthquake  
+- Lash Out  
+- Bulldoze  
+
+Toxapex (F) @ Zoom Lens  
+Ability: Merciless  
+Level: 50  
+EVs: 32 HP / 32 Def / 2 SpD  
+Bold Nature  
+- Toxic  
+- Liquidation  
+- Body Slam  
+- Gunk Shot  
+
+Lycanroc (F) @ Hard Stone  
+Ability: Keen Eye  
+Level: 50  
+EVs: 32 Atk / 2 SpD / 32 Spe  
+Adamant Nature  
+- Rock Slide  
+- Endeavor  
+- Rock Tomb  
+- Iron Head  
+
+Barbaracle (M) @ Barbaracite  
+Ability: Tough Claws  
+Level: 50  
+EVs: 32 Atk / 32 SpD / 2 Spe  
+Careful Nature  
+- Liquidation  
+- Mud-Slap  
+- Icy Wind  
+- Mud Shot  
+
+Furfrou (M) @ Leftovers  
+Ability: Fur Coat  
+Level: 50  
+EVs: 2 Atk / 32 SpD / 32 Spe  
+Hasty Nature  
+- Charm  
+- Psychic Fangs  
+- Ice Fang  
+- Thunder Fang  
+

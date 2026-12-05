@@ -1,0 +1,111 @@
+[
+ {
+  "name": "g2-lockedmove-duration",
+  "old": "                let turns = self.rng.random_range(2, 4) as u8;\n                let rampage = &mut self.st_mut(side, pokemon).volatiles.rampage;\n                rampage.start_locked(slot, 0);",
+  "new": "                let turns = self.rng.random_range(2, 5) as u8;\n                let rampage = &mut self.st_mut(side, pokemon).volatiles.rampage;\n                rampage.start_locked(slot, 0);"
+ },
+ {
+  "name": "g2-lockedmove-no-restart",
+  "old": "                if rampage.locked() > 0 {\n                    return false;\n                }\n                let turns = self.rng.random_range(2, 4) as u8;",
+  "new": "                let turns = self.rng.random_range(2, 4) as u8;"
+ },
+ {
+  "name": "g2-lockedmove-end-confuses",
+  "old": "        if self.sides[side].safeguard == 0 {\n            self.add_volatile_from((side, pokemon), \"confusion\", (side, pokemon), \"lockedmove\");\n        }",
+  "new": ""
+ },
+ {
+  "name": "g2-lockedmove-safeguard",
+  "old": "        if self.sides[side].safeguard == 0 {\n            self.add_volatile_from((side, pokemon), \"confusion\", (side, pokemon), \"lockedmove\");",
+  "new": "        if true {\n            self.add_volatile_from((side, pokemon), \"confusion\", (side, pokemon), \"lockedmove\");"
+ },
+ {
+  "name": "g2-lockedmove-confusion-afresh",
+  "old": "        v.rampage.end_locked();\n        v.confusion = 0;\n        self.reconcile_volatile_order();",
+  "new": "        v.rampage.end_locked();\n        self.reconcile_volatile_order();"
+ },
+ {
+  "name": "g2-lockedmove-aborted",
+  "old": "            if self.rules.generation == 2 {\n                self.st_mut(side, user).volatiles.rampage.end_locked();\n            }",
+  "new": ""
+ },
+ {
+  "name": "g2-lockedmove-sleep-ends",
+  "old": "                if self.st(side, pokemon).volatiles.locks.last_move() == Some(STRUGGLE)\n                    || self.mon(side, pokemon).status == Status::Sleep\n                {",
+  "new": "                if self.st(side, pokemon).volatiles.locks.last_move() == Some(STRUGGLE) {",
+  "note": "a rampaging Pokémon put to sleep mid-rampage (its end checked at the residual) is not in the scenarios"
+ },
+ {
+  "name": "g2-rampage-move-fail-locks",
+  "old": "            && data.effects.self_volatile.as_deref() == Some(\"lockedmove\")\n            && self.slot_of(side, user).is_some()\n        {\n            self.add_volatile_from((side, user), \"lockedmove\", (side, user), &data.id);\n        }",
+  "new": "            && data.effects.self_volatile.as_deref() == Some(\"lockedmove\")\n            && self.slot_of(side, user).is_some()\n        {\n        }"
+ },
+ {
+  "name": "g2-swagger-miss",
+  "old": "                    self.st(t.0, t.1).boosts[0] >= 6\n                        || self.gen2_get_stat(t, stat::ATK, false, true) == 999",
+  "new": "                    self.st(t.0, t.1).boosts[0] >= 6"
+ },
+ {
+  "name": "g2-swagger-sub",
+  "old": "&& !swagger_sub\n",
+  "new": "\n"
+ },
+ {
+  "name": "g2-roar-last",
+  "old": "                Script::Gen2Only if effects.force_switch => self\n                    .queue\n                    .iter()\n                    .any(|a| matches!(a.kind, ActionKind::Move | ActionKind::Switch)),",
+  "new": ""
+ },
+ {
+  "name": "g2-roar-drag-at-once",
+  "old": "                    if self.rules.generation == 2\n                        && let Some(slot) = self.slot_of(s, p)\n                    {\n                        self.drag_in(s, slot);\n                        continue;\n                    }",
+  "new": ""
+ },
+ {
+  "name": "g2-thief-secondary",
+  "old": "                    if own && data.script == Script::Steal {\n                        self.item_after_hit(side, user, data, (s, p));\n                    }",
+  "new": ""
+ },
+ {
+  "name": "g2-thief-no-after-hit",
+  "old": "if !(self.rules.generation == 2 && data.script == Script::Steal) {",
+  "new": "if true {"
+ },
+ {
+  "name": "g2-flail-no-variance",
+  "old": "let no_variance = data.script == Script::Reversal;",
+  "new": "let no_variance = false;"
+ },
+ {
+  "name": "g2-metronome-not-known",
+  "old": "if matches!(self.rules.generation, 2 | 4) {",
+  "new": "if self.rules.generation == 4 {"
+ },
+ {
+  "name": "g2-fly-whirlwind",
+  "old": "|| hidden == \"fly\" && matches!(id, \"gust\" | \"twister\" | \"thunder\" | \"whirlwind\")",
+  "new": "|| hidden == \"fly\" && matches!(id, \"gust\" | \"twister\" | \"thunder\")"
+ },
+ {
+  "name": "g2-dig-oversight",
+  "old": "if hidden == \"fly\" && ground || OVERSIGHT.contains(&id) {",
+  "new": "if hidden == \"fly\" && ground {",
+  "note": "the oversight list (Mean Look, Foresight... at a digger or flyer through Lock-On) is not in the scenarios"
+ },
+ {
+  "name": "g2-minimize-double",
+  "file": "crates/engine-all/src/turn/gen2.rs",
+  "old": "            && data.flags.has(\"minimize\")\n            && modified == modified.floor()\n        {",
+  "new": "            && false\n            && modified == modified.floor()\n        {"
+ },
+ {
+  "name": "g2-bide-no-update",
+  "old": "            let result = self.spread_move_hit(used, &[target], 1);\n            self.st_mut(side, user).volatiles.bide = Default::default();\n            if target != (side, user)",
+  "new": "            let result = self.spread_move_hit(used, &[target], 1);\n            self.update();\n            self.st_mut(side, user).volatiles.bide = Default::default();\n            if target != (side, user)"
+ },
+ {
+  "name": "g2-conversion-2-struggle-slot",
+  "old": "                        _ if struggle => Some(Type::Normal),\n",
+  "new": "",
+  "note": "Struggle held in a move slot (Custom Game sets) is not in the scenarios"
+ }
+]

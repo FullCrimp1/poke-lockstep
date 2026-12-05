@@ -1,0 +1,60 @@
+Gourgeist (Gourgeist-Super) (F) @ Iron Ball  
+Ability: Frisk  
+Level: 50  
+EVs: 32 Atk / 32 Def / 2 SpD  
+Brave Nature  
+- Poltergeist  
+- Power Whip  
+- Brutal Swing  
+- Trick  
+
+Pidgeot (M) @ Pidgeotite  
+Ability: Tangled Feet  
+Level: 50  
+EVs: 32 HP / 2 Def / 32 SpA  
+Rash Nature  
+- Hurricane  
+- Air Slash  
+- Sky Attack  
+- Hyper Beam  
+
+Greninja (F) @ Greninjite  
+Ability: Protean  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 SpD  
+Relaxed Nature  
+- Water Shuriken  
+- Grass Knot  
+- Flip Turn  
+- Shadow Sneak  
+
+Gholdengo @ Choice Scarf  
+Ability: Good as Gold  
+Level: 50  
+EVs: 2 HP / 32 SpA / 32 Spe  
+Naive Nature  
+- Make It Rain  
+- Thunderbolt  
+- Dazzling Gleam  
+- Hex  
+
+Bellibolt (M) @ Magnet  
+Ability: Static  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 Spe  
+Bold Nature  
+- Parabolic Charge  
+- Slack Off  
+- Toxic  
+- Water Pulse  
+
+Swalot (M) @ Life Orb  
+Ability: Gluttony  
+Level: 50  
+EVs: 2 HP / 32 Atk / 32 Spe  
+Jolly Nature  
+- Gunk Shot  
+- Body Slam  
+- Body Press  
+- Bullet Seed  
+

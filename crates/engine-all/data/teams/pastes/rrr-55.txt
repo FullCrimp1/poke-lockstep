@@ -1,0 +1,60 @@
+Persian (F) @ Silk Scarf  
+Ability: Unnerve  
+Level: 50  
+EVs: 32 Atk / 2 Def / 32 SpD  
+Brave Nature  
+- Feint  
+- Thunder Wave  
+- Knock Off  
+- U-turn  
+
+Wyrdeer (F) @ Twisted Spoon  
+Ability: Sap Sipper  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Brave Nature  
+- Psyshield Bash  
+- Light Screen  
+- Earthquake  
+- Roar  
+
+Delphox (F) @ Delphoxite  
+Ability: Blaze  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 SpD  
+Quiet Nature  
+- Mystical Fire  
+- Psychic  
+- Nasty Plot  
+- Overheat  
+
+Greninja (F) @ Greninjite  
+Ability: Torrent  
+Level: 50  
+EVs: 32 SpA / 32 SpD / 2 Spe  
+Calm Nature  
+- Water Shuriken  
+- Dive  
+- Taunt  
+- Skitter Smack  
+
+Volcarona (M) @ Charti Berry  
+Ability: Swarm  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 SpD  
+Modest Nature  
+- Fiery Dance  
+- Hurricane  
+- Quiver Dance  
+- U-turn  
+
+Arcanine (Arcanine-Hisui) (M) @ Passho Berry  
+Ability: Intimidate  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 SpD  
+Brave Nature  
+- Flare Blitz  
+- Close Combat  
+- Iron Tail  
+- Wild Charge  
+

@@ -1,0 +1,99 @@
+[
+ {
+  "name": "gem-type",
+  "old": "            && move_type == Some(gem)\n",
+  "new": ""
+ },
+ {
+  "name": "gem-pledge",
+  "old": "            && !data.flags.has(\"pledgecombo\")\n            && targets.iter().any(|&t| t != (side, user))",
+  "new": "            && targets.iter().any(|&t| t != (side, user))"
+ },
+ {
+  "name": "gem-by-name",
+  "old": "i.name.strip_suffix(\" Gem\").and_then(Type::from_name) =>",
+  "new": "i.name.strip_suffix(\" Gems\").and_then(Type::from_name) =>"
+ },
+ {
+  "name": "stick-species",
+  "old": "                    2 * u8::from(crate::dex::to_id(base) == \"farfetchd\")",
+  "new": "                    2 * u8::from(crate::dex::to_id(base) != \"\")"
+ },
+ {
+  "name": "lucky-punch-species",
+  "old": "                    2 * u8::from(dex.species(base).name == \"Chansey\")",
+  "new": "                    2 * u8::from(dex.species(base).name != \"\")"
+ },
+ {
+  "name": "prz-cure-berry",
+  "old": "            \"cheriberry\" | \"przcureberry\" => ItemEffect::Berry(Berry::Cheri),",
+  "new": "            \"cheriberry\" => ItemEffect::Berry(Berry::Cheri),\n            \"przcureberry\" => ItemEffect::Berry(Berry::Pecha),"
+ },
+ {
+  "name": "mint-berry",
+  "old": "            \"chestoberry\" | \"mintberry\" => ItemEffect::Berry(Berry::Chesto),",
+  "new": "            \"chestoberry\" => ItemEffect::Berry(Berry::Chesto),\n            \"mintberry\" => ItemEffect::Berry(Berry::Rawst),"
+ },
+ {
+  "name": "miracle-berry-after-set-status",
+  "old": "            \"miracleberry\" => ItemEffect::Berry(Berry::Miracle),",
+  "new": "            \"miracleberry\" => ItemEffect::Berry(Berry::Lum),"
+ },
+ {
+  "name": "berserk-gene-confusion",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "                self.add_volatile_from(\n                    (side, pokemon),\n                    \"confusion\",\n                    (side, pokemon),\n                    \"berserkgene\",\n                );\n",
+  "new": ""
+ },
+ {
+  "name": "refresh-sleep",
+  "old": "                    Status::None | Status::Sleep | Status::Freeze",
+  "new": "                    Status::None | Status::Freeze"
+ },
+ {
+  "name": "wake-up-cure",
+  "old": "                if self.mon(s, p).status == status {\n                    self.clear_status(s, p);\n                }",
+  "new": ""
+ },
+ {
+  "name": "wake-up-power",
+  "old": "                    target_mon.status == Status::Sleep\n                        || self.has_ability(target.0, target.1, Ability::Comatose)",
+  "new": "                    target_mon.status == Status::Paralysis"
+ },
+ {
+  "name": "punishment-cap",
+  "old": "                (60 + 20 * raised).min(200)",
+  "new": "60 + 20 * raised"
+ },
+ {
+  "name": "punishment-raised",
+  "old": "                let raised: u32 = defender.boosts.iter().map(|&b| b.max(0) as u32).sum();",
+  "new": "                let raised: u32 = source.boosts.iter().map(|&b| b.max(0) as u32).sum();"
+ },
+ {
+  "name": "magnitude-table",
+  "old": "                85..95 => 110,",
+  "new": "                85..95 => 130,"
+ },
+ {
+  "name": "synchronoise",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            hit.retain(|&(s, p)| {\n                self.types(s, p)\n                    .iter()\n                    .any(|&t| t != Type::Unknown && own.contains(&t))\n            });",
+  "new": "            hit.retain(|&(s, p)| !own.is_empty() || self.types(s, p).is_empty());"
+ },
+ {
+  "name": "jump-kick-crash",
+  "old": "            \"highjumpkick\" | \"axekick\" | \"supercellslam\" | \"jumpkick\" => Script::Crash,",
+  "new": "            \"highjumpkick\" | \"axekick\" | \"supercellslam\" => Script::Crash,\n            \"jumpkick\" => Script::Snore,"
+ },
+ {
+  "name": "mimic-slot-unused",
+  "old": "        state.moves_used &= !(1 << slot);\n",
+  "new": ""
+ },
+ {
+  "name": "called-self-two-turn-loc",
+  "old": "                            self.loc_of(side, (side, user))\n",
+  "new": "                            0\n"
+ }
+]

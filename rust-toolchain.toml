@@ -1,0 +1,5 @@
+[toolchain]
+# Pinned, so that a new Rust release's lints cannot fail clippy's -D warnings in CI (or in a fresh
+# clone) before anyone has looked at them. Move it deliberately, with check.sh clean on the new one.
+channel = "1.99.0"
+components = ["rustfmt", "clippy"]

@@ -1,0 +1,7 @@
+[
+ {
+  "name": "magician-last-target",
+  "old": "                    let hit_targets = if smart && hit.len() > 1 {",
+  "new": "                    let hit_targets = if false {"
+ }
+]

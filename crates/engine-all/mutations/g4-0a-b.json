@@ -1,0 +1,391 @@
+[
+ {
+  "name": "g4-screens-tie",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        self.tie_draw(screens);\n",
+  "new": "        let _: usize = screens;\n"
+ },
+ {
+  "name": "g4-metronome-me-first-tie",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "        if source.volatiles.assorted.metronome() && source.volatiles.one_turn.has(OneTurn::ME_FIRST)\n        {\n            self.tie_draw(2);",
+  "new": "        if source.volatiles.assorted.metronome() && source.volatiles.one_turn.has(OneTurn::ME_FIRST)\n        {\n            self.tie_draw(1);"
+ },
+ {
+  "name": "g4-arceus-no-on-type",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "        if self.rules.generation <= 4 {\n            return None;\n        }\n        // None for a transformed",
+  "new": "        if self.rules.generation <= 3 {\n            return None;\n        }\n        // None for a transformed"
+ },
+ {
+  "name": "g4-multitype-type-locked",
+  "file": "crates/engine-all/src/turn/field.rs",
+  "old": "|| self.rules.generation == 4 && self.has_ability(side, pokemon, Ability::Multitype)",
+  "new": "|| self.rules.generation == 5 && self.has_ability(side, pokemon, Ability::Multitype)"
+ },
+ {
+  "name": "g4-arceus-before-switch-in-normal",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            self.set_types(side, pokemon, &[Type::Normal]);\n        }\n        // A runEvent",
+  "new": "        }\n        // A runEvent"
+ },
+ {
+  "name": "g4-check-win-tie",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "last_fainted.filter(|_| self.rules.generation > 4)",
+  "new": "last_fainted.filter(|_| self.rules.generation > 3)"
+ },
+ {
+  "name": "g4-arceus-fainted-by-hazards",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "if self.st(side, pokemon).ability != Ability::Multitype || self.mon(side, pokemon).fainted()",
+  "new": "if self.st(side, pokemon).ability != Ability::Multitype",
+  "note": "Unreachable since the gen 3 port deferred gens 3-4's runSwitch faints: the Arceus is not fainted yet when its forme handler runs, and the faint after it sets the species back (g4 arceus fainted by hazards still checks the outcome)."
+ },
+ {
+  "name": "g4-last-move-outermost",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "let last = if self.rules.generation <= 4 {\n            chosen",
+  "new": "let last = if self.rules.generation <= 3 {\n            chosen"
+ },
+ {
+  "name": "g4-magic-coat-no-ally-handler",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "&& self.rules.generation >= 5\n                        {\n                            let coat",
+  "new": "&& self.rules.generation >= 4\n                        {\n                            let coat"
+ },
+ {
+  "name": "g4-magic-coat-semi-invulnerable",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "&& (gen4 || self.semi_invulnerable(s, p).is_none())",
+  "new": "&& self.semi_invulnerable(s, p).is_none()",
+  "note": "Unobservable: a Pokémon cannot hold Magic Coat's one-turn volatile while semi-invulnerable (it cannot use Magic Coat on a charge or Fly turn, and the volatile ends with the turn)."
+ },
+ {
+  "name": "g4-magic-coat-removed-on-bounce",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    if gen4 {\n                        self.st_mut(s, p)\n                            .volatiles\n                            .one_turn\n                            .remove(OneTurn::MAGIC_COAT);",
+  "new": "                    if false {\n                        self.st_mut(s, p)\n                            .volatiles\n                            .one_turn\n                            .remove(OneTurn::MAGIC_COAT);"
+ },
+ {
+  "name": "g4-haze-focus-energy",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "let gen4 = self.rules.generation == 4;\n                        for s in 0..2",
+  "new": "let gen4 = self.rules.generation == 5;\n                        for s in 0..2"
+ },
+ {
+  "name": "g4-try-immunity-before-try-hit",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                if self.rules.generation == 4 {\n                    self.try_immunity(action, data, (side, user), &mut targets);\n                }",
+  "new": "                if self.rules.generation == 4 {\n                    \n                }"
+ },
+ {
+  "name": "g4-contact-abilities-need-damage",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if self.rules.generation <= 4\n            && lost == 0\n",
+  "new": "        if self.rules.generation <= 3\n            && lost == 0\n"
+ },
+ {
+  "name": "g4-rough-skin-needs-damage",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    if lost > 0 {\n                        let part",
+  "new": "                    if true {\n                        let part"
+ },
+ {
+  "name": "g4-slow-start-confusion",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "!data.id.is_empty() && data.category == Category::Physical,",
+  "new": "data.category == Category::Physical,"
+ },
+ {
+  "name": "g4-slow-start-struggle",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "!data.id.is_empty() && data.category == Category::Physical,",
+  "new": "false,"
+ },
+ {
+  "name": "g4-heal-block-berry-juice",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "&& (self.rules.generation <= 4\n                    || self.st(side, pokemon).volatiles.locks.heal_block() == 0)",
+  "new": "&& (self.rules.generation <= 3\n                    || self.st(side, pokemon).volatiles.locks.heal_block() == 0)"
+ },
+ {
+  "name": "g4-heal-block-heal",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "        if !z\n            && self.rules.generation >= 5\n            && self.st(side, pokemon).volatiles.locks.heal_block() > 0",
+  "new": "        if !z\n            && self.rules.generation >= 4\n            && self.st(side, pokemon).volatiles.locks.heal_block() > 0"
+ },
+ {
+  "name": "g4-heal-block-berries",
+  "file": "crates/engine-all/src/turn/items.rs",
+  "old": "        if healing\n            && self.rules.generation >= 5\n            && self.st(side, pokemon).volatiles.locks.heal_block() > 0",
+  "new": "        if healing\n            && self.rules.generation >= 4\n            && self.st(side, pokemon).volatiles.locks.heal_block() > 0"
+ },
+ {
+  "name": "g4-heal-block-wish",
+  "file": "crates/engine-all/src/turn/hp.rs",
+  "old": "    pub(super) fn heal_wish(&mut self, side: usize, pokemon: u8, amount: u32) -> bool {\n        if self.st(side, pokemon).volatiles.locks.heal_block() > 0 {",
+  "new": "    pub(super) fn heal_wish(&mut self, side: usize, pokemon: u8, amount: u32) -> bool {\n        if false {"
+ },
+ {
+  "name": "g4-mirror-move-struggle-recorded",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            || data.move_id.is_none() && data.id != \"struggle\"",
+  "new": "            || data.move_id.is_none()"
+ },
+ {
+  "name": "g4-helping-hand-misses-fly",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "if data.id == \"helpinghand\" && self.rules.generation >= 5",
+  "new": "if data.id == \"helpinghand\""
+ },
+ {
+  "name": "g4-fainted-pressure-field-move",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                if data.target == MoveTarget::All\n                    && self.rules.generation <= 4\n",
+  "new": "                if data.target == MoveTarget::All\n                    && self.rules.generation <= 3\n"
+ },
+ {
+  "name": "g4-fainted-pressure-counts",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        || self.rules.generation <= 4\n                            && self.mon(s, p).fainted()",
+  "new": "                        || self.rules.generation <= 3\n                            && self.mon(s, p).fainted()"
+ },
+ {
+  "name": "g4-conversion-2-struggle-normal",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "if used == ActiveState::TYPELESS && self.rules.generation <= 4 {",
+  "new": "if used == ActiveState::TYPELESS && self.rules.generation <= 3 {"
+ },
+ {
+  "name": "g4-transform-through-substitute",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "|| them.volatiles.substitute > 0 && generation >= 5",
+  "new": "|| them.volatiles.substitute > 0"
+ },
+ {
+  "name": "g4-transform-again",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "|| self.transformed(side, user) && generation >= 5",
+  "new": "|| self.transformed(side, user)"
+ },
+ {
+  "name": "g4-klutz-metronome-start",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "                let item = self.item(side, pokemon);\n                if item == ItemEffect::Metronome",
+  "new": "                let item = self.held_item(side, pokemon);\n                if item == ItemEffect::Metronome"
+ },
+ {
+  "name": "g4-taunt-disables-me-first",
+  "file": "crates/engine-all/src/turn/choices.rs",
+  "old": "&& (data.id != \"mefirst\" || self.rules.generation <= 4)",
+  "new": "&& data.id != \"mefirst\""
+ },
+ {
+  "name": "g4-taunt-stops-me-first",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "&& (data.id != \"mefirst\" || self.rules.generation <= 4)",
+  "new": "&& data.id != \"mefirst\""
+ },
+ {
+  "name": "g4-griseous-orb-skill-swap",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "if self.item_blocks_set_ability(target) || self.item_blocks_set_ability(source) {",
+  "new": "if self.item(target.0, target.1) == ItemEffect::AbilityShield\n            || self.item(source.0, source.1) == ItemEffect::AbilityShield\n        {"
+ },
+ {
+  "name": "g4-griseous-orb-skill-swap-source",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "if self.item_blocks_set_ability(target) || self.item_blocks_set_ability(source) {",
+  "new": "if self.item_blocks_set_ability(target) {"
+ },
+ {
+  "name": "g4-baton-pass-trapper",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "if copy == Copy::BatonPass && self.rules.generation <= 4 {\n            self.retarget_trapped",
+  "new": "if copy == Copy::BatonPass && self.rules.generation <= 3 {\n            self.retarget_trapped"
+ },
+ {
+  "name": "g4-baton-pass-trapped",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "    if dex.meta.generation <= 7 {\n        new.traps.set_trapped_by(old.traps.trapped_by());\n    }",
+  "new": "    if dex.meta.generation <= 7 {\n    }"
+ },
+ {
+  "name": "g4-baton-pass-lock-on",
+  "file": "crates/engine-all/src/turn/mod.rs",
+  "old": "        new.assorted.set_lock_on(duration, target);\n    }\n    if dex.meta.generation <= 7 {",
+  "new": "        \n    }\n    if dex.meta.generation <= 7 {",
+  "note": "Unobservable but through residual ties: Lock-On is used one turn and passed the next, and its duration ends at that turn's residual, before the receiver moves."
+ },
+ {
+  "name": "g4-disable-needs-slot",
+  "file": "crates/engine-all/src/turn/volatiles.rs",
+  "old": "if gen4.is_some() && (slot == CALLED || off_slots) {",
+  "new": "if gen4.is_some() && slot == CALLED && off_slots {"
+ },
+ {
+  "name": "g4-protect-keeps-rampage",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "if rampage.locked() > 0 && rampage.true_duration() >= 2 {",
+  "new": "if rampage.locked() > 0 && rampage.true_duration() >= 9 {"
+ },
+ {
+  "name": "g4-lowered-fraction-reverse-speed",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "            -(self.stat_speed(side, action.pokemon) as i16)",
+  "new": "            self.stat_speed(side, action.pokemon) as i16"
+ },
+ {
+  "name": "g4-action-speed-negated",
+  "file": "crates/engine-all/src/turn/queue.rs",
+  "old": "            return if trick_room { -speed } else { speed };\n        }\n        if self.champions()",
+  "new": "            return if trick_room { 10_000 - speed } else { speed };\n        }\n        if self.champions()",
+  "note": "Equivalent for every reachable Speed: 10000 - speed and -speed order alike, and the 13-bit cut changes nothing below 8,192 (no gen 4 Pokémon gets there)."
+ },
+ {
+  "name": "g4-last-item-passed-on",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "            self.mon_mut(side, incoming).set_last_item(last);",
+  "new": "            self.mon_mut(side, outgoing).set_last_item(last);"
+ },
+ {
+  "name": "g4-quick-claw-no-pressure",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "if std::mem::take(&mut self.quick_claw_move) && caller_slot.is_none() {",
+  "new": "if std::mem::take(&mut self.quick_claw_move) && false {"
+ },
+ {
+  "name": "g4-trick-after-knock-off",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                let knocked = self.rules.generation == 4\n",
+  "new": "                let knocked = self.rules.generation == 3\n"
+ },
+ {
+  "name": "g4-switcheroo-after-knock-off",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                    && data.id == \"trick\"\n",
+  "new": ""
+ },
+ {
+  "name": "g4-focus-sash-volatile-residual-tie",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "if self.sash_volatile & 1 << (side * MAX_TEAM + usize::from(pokemon)) != 0 {",
+  "new": "if false {"
+ },
+ {
+  "name": "g4-assist-gravity",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "&& !(gravity && m_data.flags.has(\"gravity\"))",
+  "new": ""
+ },
+ {
+  "name": "g4-assist-heal-block",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "&& !(heal_block && m_data.flags.has(\"heal\"))",
+  "new": ""
+ },
+ {
+  "name": "g4-snatch-pressure",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        if self.rules.generation <= 4\n            && (user_side, user) != (s, p)\n            && self.has_ability(user_side, user, Ability::Pressure)",
+  "new": "        if self.rules.generation <= 3\n            && (user_side, user) != (s, p)\n            && self.has_ability(user_side, user, Ability::Pressure)"
+ },
+ {
+  "name": "g4-transform-hidden-power-type",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "Some(self.hp_sheet(side, user).hp_type)",
+  "new": "Some(self.sheet(side, user).hp_type)"
+ },
+ {
+  "name": "g4-transform-hidden-power-power",
+  "file": "crates/engine-all/src/turn/damage.rs",
+  "old": "u32::from(self.hp_sheet(side, user).hp_power)",
+  "new": "u32::from(self.sheet(side, user).hp_power)"
+ },
+ {
+  "name": "g4-rough-skin-no-instafaint",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "                        self.deal_damage(side, user, (max_hp / part).max(1));\n",
+  "new": "                        self.deal_damage(side, user, (max_hp / part).max(1));\n                        self.instafaint(side, user);\n"
+ },
+ {
+  "name": "g4-mirror-move-attacked-by-list",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        list.copy_within(0..at, 1);\n        list[0] = (code, id);",
+  "new": "        list.fill((0, None));\n        let _ = at;\n        list[0] = (code, id);"
+ },
+ {
+  "name": "g4-mirror-move-each-attackers-latest",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            .position(|e| e.0 == code)\n            .unwrap_or(list.len() - 1);\n        let id",
+  "new": "            .position(|e| e.0 == 255)\n            .unwrap_or(list.len() - 1);\n        let id"
+ },
+ {
+  "name": "g4-mirror-move-fainted-attacker-dropped",
+  "file": "crates/engine-all/src/turn/flow.rs",
+  "old": "if entry.0 != 0 && self.slot_of(s, p).is_some() && !self.mon(s, p).fainted() {",
+  "new": "if entry.0 != 0 && self.slot_of(s, p).is_some() {"
+ },
+ {
+  "name": "g4-life-orb-volatile-residual-tie",
+  "file": "crates/engine-all/src/turn/residual.rs",
+  "old": "if self.life_orb_volatile & 1 << (side * MAX_TEAM + usize::from(pokemon)) != 0 {",
+  "new": "if false {"
+ },
+ {
+  "name": "g4-life-orb-volatile-cleared-by-recoil",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                    self.life_orb_volatile &= !(1 << (side * MAX_TEAM + usize::from(user)));\n",
+  "new": ""
+ },
+ {
+  "name": "g4-sleep-stops-called-multi-hit",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "                        || self.rules.generation == 4)",
+  "new": "                        || self.rules.generation == 5)"
+ },
+ {
+  "name": "g4-healing-wish-replacement-fainted",
+  "file": "crates/engine-all/src/turn/switching.rs",
+  "old": "if mon.hp == 0 && self.rules.generation <= 4 && !swap {",
+  "new": "if mon.hp == 0 && self.rules.generation <= 3 && !swap {"
+ },
+ {
+  "name": "g4-after-hit-before-damaging-hit",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "        if damaging && self.rules.generation <= 4 {\n            for (&target, _) in kept.iter().zip(&kept_sub).filter(|(_, sub)| !**sub) {",
+  "new": "        if damaging && self.rules.generation <= 3 {\n            for (&target, _) in kept.iter().zip(&kept_sub).filter(|(_, sub)| !**sub) {"
+ },
+ {
+  "name": "g4-sucker-punch-me-first",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "m.category != Category::Status || m.id == \"mefirst\" && !gen4",
+  "new": "m.category != Category::Status || m.id == \"mefirst\""
+ },
+ {
+  "name": "g4-freeze-clause",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "                    status == Status::Freeze\n                        && source.0 != side\n",
+  "new": "                    status == Status::Freeze\n                        && source.0 == side\n"
+ },
+ {
+  "name": "g4-freeze-clause-handler",
+  "file": "crates/engine-all/src/turn/status.rs",
+  "old": "if self.rules.battle_rules.has(\"freezeclausemod\") {",
+  "new": "if false {"
+ },
+ {
+  "name": "g4-snatch-twice",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "|| self.snatching && self.rules.generation >= 5",
+  "new": "|| self.snatching"
+ },
+ {
+  "name": "g4-snatch-twice-restored",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "        self.snatching = was_snatching;",
+  "new": "        self.snatching = false;",
+  "note": "Equivalent: a second Snatch ends the move the first snatched (it breaks at PrepareHit), so nothing runs between the inner reset and the outer one."
+ }
+]

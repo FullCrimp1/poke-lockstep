@@ -1,0 +1,60 @@
+Slowking (Slowking-Galar) (F) @ Leftovers  
+Ability: Curious Medicine  
+Level: 50  
+EVs: 32 Def / 32 SpA / 2 SpD  
+Relaxed Nature  
+- Psychic  
+- Hyper Beam  
+- Psychic Terrain  
+- Flamethrower  
+
+Sirfetch’d (F) @ Leek  
+Ability: Scrappy  
+Level: 50  
+EVs: 32 Atk / 32 SpD / 2 Spe  
+Lonely Nature  
+- Meteor Assault  
+- Solar Blade  
+- Poison Jab  
+- Leaf Blade  
+
+Gallade (M) @ Life Orb  
+Ability: Sharpness  
+Level: 50  
+EVs: 32 HP / 32 Atk / 2 Def  
+Brave Nature  
+- Sacred Sword  
+- Disable  
+- Substitute  
+- Aerial Ace  
+
+Raichu (F) @ Raichunite Y  
+Ability: Lightning Rod  
+Level: 50  
+EVs: 2 Atk / 32 Def / 32 SpA  
+Lax Nature  
+- Thunderbolt  
+- Reflect  
+- Volt Switch  
+- Nuzzle  
+
+Rotom @ Magnet  
+Ability: Levitate  
+Level: 50  
+EVs: 2 HP / 32 SpA / 32 Spe  
+Hasty Nature  
+- Thunderbolt  
+- Charge  
+- Electroweb  
+- Will-O-Wisp  
+
+Scovillain (M) @ Scovillainite  
+Ability: Moody  
+Level: 50  
+EVs: 32 SpA / 2 SpD / 32 Spe  
+Modest Nature  
+- Flamethrower  
+- Burning Jealousy  
+- Leech Seed  
+- Ingrain  
+

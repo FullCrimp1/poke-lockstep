@@ -1,0 +1,21 @@
+[
+ {
+  "name": "ohko-hidden-checks",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if !hidden\n                && (attacker.level < defender.level || immune || self.dynamaxed(target.0, target.1))",
+  "new": "            if (attacker.level < defender.level || immune || self.dynamaxed(target.0, target.1))"
+ },
+ {
+  "name": "ohko-hidden-accuracy",
+  "file": "crates/engine-all/src/turn/hit.rs",
+  "old": "            if !hidden {\n                accuracy += u32::from(attacker.level - defender.level);\n            }",
+  "new": "            accuracy += u32::from(attacker.level - defender.level);",
+  "note": "unreachable: only No Guard and Lock-On reach a semi-invulnerable target, and both make the move hit before the roll"
+ },
+ {
+  "name": "future-sight-infiltrator",
+  "file": "crates/engine-all/src/turn/moves.rs",
+  "old": "            self.infiltrator = pokemon_code(source.0, source.1);\n        }\n        self.future_sight_hit_now(target, source, doom_desire);",
+  "new": "            self.infiltrator = 0;\n        }\n        self.future_sight_hit_now(target, source, doom_desire);"
+ }
+]

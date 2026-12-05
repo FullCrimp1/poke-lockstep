@@ -1,0 +1,7 @@
+[
+ {
+  "name": "toxic-reset-at-entry",
+  "old": "        incoming_mon.set_revived_in_place(false);\n",
+  "new": "        incoming_mon.set_revived_in_place(false);\n        if incoming_mon.status == Status::Toxic {\n            incoming_mon.set_toxic_stage(0);\n        }\n"
+ }
+]

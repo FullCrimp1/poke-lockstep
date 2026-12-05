@@ -1,0 +1,202 @@
+[
+ {
+  "name": "syrup-once",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "                    if self.mon(side, pokemon).syrup_triggered() {\n                        return;\n                    }",
+  "new": ""
+ },
+ {
+  "name": "weather-ability",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "            Ability::Drizzle => self.set_weather(Weather::Rain, (side, pokemon)),",
+  "new": "            Ability::Drizzle => {}"
+ },
+ {
+  "name": "terrain-ability",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "            Ability::PsychicSurge => self.set_terrain(Terrain::Psychic, (side, pokemon)),",
+  "new": "            Ability::PsychicSurge => {}"
+ },
+ {
+  "name": "screen-cleaner",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "                for s in &mut self.sides {\n                    s.reflect = 0;",
+  "new": "                for s in &mut self.sides[..0] {\n                    s.reflect = 0;"
+ },
+ {
+  "name": "hospitality",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "                        let quarter = u32::from(self.mon(ally.0, ally.1).max_hp()) / 4;\n                        self.heal(ally.0, ally.1, quarter);",
+  "new": "                        let quarter = u32::from(self.mon(ally.0, ally.1).max_hp()) / 4;\n                        let _ = quarter;"
+ },
+ {
+  "name": "forewarn-draw",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "                if best.1 > 0 {\n                    self.rng.sample(best.1);\n                }",
+  "new": ""
+ },
+ {
+  "name": "prio-unnerve",
+  "file": "crates/engine/src/turn/mod.rs",
+  "old": "        Ability::Unnerve => Some(1),",
+  "new": "        Ability::Unnerve => Some(0),"
+ },
+ {
+  "name": "prio-order",
+  "file": "crates/engine/src/turn/switching.rs",
+  "old": "        handlers.sort_by_key(|&(priority, rank, sub_order, _, _)| (-priority, rank, sub_order));",
+  "new": "        handlers.sort_by_key(|&(priority, rank, sub_order, _, _)| (rank, -priority, sub_order));"
+ },
+ {
+  "name": "pressure-off",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "        if extra > 0 {\n            let pp = self.pp_mut(side, user, slot);",
+  "new": "        if extra > 99 {\n            let pp = self.pp_mut(side, user, slot);"
+ },
+ {
+  "name": "pressure-mustpressure",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                if data.target == MoveTarget::All || data.flags.has(\"mustpressure\") {",
+  "new": "                if data.target == MoveTarget::All {"
+ },
+ {
+  "name": "illusion-break",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            Ability::Illusion => {",
+  "new": "            Ability::Illusion if false => {"
+ },
+ {
+  "name": "glide-reprio",
+  "file": "crates/engine/src/turn/flow.rs",
+  "old": "                    self.queue.set(i, a);",
+  "new": "                    let mut queued = self.queue.get(i);\n                    queued.speed = a.speed;\n                    self.queue.set(i, queued);"
+ },
+ {
+  "name": "cn-off",
+  "file": "crates/engine/src/turn/field.rs",
+  "old": "                    && self.has_ability(side, p, Ability::CloudNine)",
+  "new": "                    && false"
+ },
+ {
+  "name": "cn-fainted",
+  "file": "crates/engine/src/turn/field.rs",
+  "old": "                    && !self.mon(side, p).fainted()\n                    && self.has_ability(side, p, Ability::CloudNine)",
+  "new": "                    && self.has_ability(side, p, Ability::CloudNine)",
+  "note": "equivalent: ability() already reads a fainted Pokémon's ability as none (a_fainted_cloud_nine_holder_no_longer_suppresses_the_weather pins the behaviour)"
+ },
+ {
+  "name": "cn-start",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "            // Cloud Nine's Start runs eachEvent('WeatherChange').\n            Ability::CloudNine => {\n                self.weather_change();\n            }",
+  "new": "            Ability::CloudNine => {}"
+ },
+ {
+  "name": "cn-end",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "                self.st_mut(side, pokemon).ability_state = 1;\n                self.weather_change();\n            }\n            Ability::Trace => {",
+  "new": "                self.st_mut(side, pokemon).ability_state = 1;\n            }\n            Ability::Trace => {"
+ },
+ {
+  "name": "trace-off",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "        let ability = self.st(s, p).ability;\n        self.set_ability((side, pokemon), ability);",
+  "new": "        let _ = self.st(s, p).ability;"
+ },
+ {
+  "name": "trace-notrace",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "                ability != Ability::NoAbility && !ability_flag(ability, \"notrace\")",
+  "new": "                ability != Ability::NoAbility"
+ },
+ {
+  "name": "trace-seek",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "                    .any(|&(s, p)| self.st(s, p).ability == Ability::NoAbility);",
+  "new": "                    .any(|_| true);"
+ },
+ {
+  "name": "imposter-off",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "            self.transform_into((side, pokemon), (1 - side, target));\n        }\n    }",
+  "new": "            let _ = target;\n        }\n    }"
+ },
+ {
+  "name": "imposter-opposite",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "        let opposite = self.active_per_side() - 1 - slot;",
+  "new": "        let opposite = slot;"
+ },
+ {
+  "name": "mb-off",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "        breaker != 0 && breaker != pokemon_code(side, pokemon) && {",
+  "new": "        false && breaker != pokemon_code(side, pokemon) && {"
+ },
+ {
+  "name": "mb-self",
+  "file": "crates/engine/src/turn/abilities.rs",
+  "old": "        breaker != 0 && breaker != pokemon_code(side, pokemon) && {",
+  "new": "        breaker != 0 && {",
+  "note": "equivalent: the Mold Breaker user's own ability is Mold Breaker for its move, but after a Role Play or Skill Swap that gives it a breakable one; that ability's Update cure (Limber, Insomnia, Own Tempo) then waits for the action's last Update, and nothing reads the status in between (a held cure berry would have been eaten earlier)"
+ },
+ {
+  "name": "called-comeuppance",
+  "file": "crates/engine/src/turn/targets.rs",
+  "old": "        if data.script == Script::MetalBurst\n            && let Some(hit) = self.st(side, user).last_foe_hit()\n        {\n            let (s, position) = slot_from_code(hit.slot());\n            if let Some(p) = self.sides[s].active[position] {\n                return Some((s, p));",
+  "new": "        if false\n            && let Some(hit) = self.st(side, user).last_foe_hit()\n        {\n            let (s, position) = slot_from_code(hit.slot());\n            if let Some(p) = self.sides[s].active[position] {\n                return Some((s, p));"
+ },
+ {
+  "name": "residual-rank",
+  "file": "crates/engine/src/turn/residual.rs",
+  "old": "        sort_by_key_once(&mut handlers, |h| self.residual_rank(&h.effect));\n",
+  "new": ""
+ },
+ {
+  "name": "failroleplay",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": " || ability_flag(theirs, \"failroleplay\")",
+  "new": ""
+ },
+ {
+  "name": "noentrain",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": " || ability_flag(own, \"noentrain\")",
+  "new": ""
+ },
+ {
+  "name": "failskillswap-own",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            || ability_flag(own, \"failskillswap\")\n",
+  "new": ""
+ },
+ {
+  "name": "failskillswap-theirs",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "            || ability_flag(theirs, \"failskillswap\")\n",
+  "new": ""
+ },
+ {
+  "name": "swap-start-order",
+  "file": "crates/engine/src/turn/hit.rs",
+  "old": "        self.ability_start_any_hp(target.0, target.1);\n        self.ability_start_any_hp(source.0, source.1);",
+  "new": "        self.ability_start_any_hp(source.0, source.1);\n        self.ability_start_any_hp(target.0, target.1);"
+ },
+ {
+  "name": "called-last-slot",
+  "file": "crates/engine/src/turn/moves.rs",
+  "old": "                .map_or(CALLED, |i| i as u8)",
+  "new": "                .map_or(CALLED, |_| CALLED)"
+ },
+ {
+  "name": "encore-charge",
+  "file": "crates/engine/src/turn/queue.rs",
+  "old": "            Some(Script::ChillyReception | Script::FocusPunch | Script::BeakBlast)",
+  "new": "            Some(Script::Uproar)"
+ },
+ {
+  "name": "encore-before",
+  "file": "crates/engine/src/turn/queue.rs",
+  "old": "        let before = (script == Some(Script::Counter)).then(|| {",
+  "new": "        let before = (script == Some(Script::Uproar)).then(|| {"
+ }
+]
